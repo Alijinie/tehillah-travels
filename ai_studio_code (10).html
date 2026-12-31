@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tehillah Travels | Uganda Expeditions, Rwenzori Treks & Kakyeera Farm Lodge</title>
+  <meta name="description" content="Explore curated Ugandan safaris, Rwenzori Mountain expeditions (5,109m), and Kakyeera Farm Lodge on the Lake Kakyeera Peninsula." />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Syne', 'sans-serif'],
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            basecamp: {
+              950: '#09100D',
+              900: '#0F1A15',
+              800: '#172820',
+              700: '#223B2F',
+            },
+            savannah: {
+              50: '#FAF8F3',
+              100: '#F2EDE1',
+              200: '#E2D9C5',
+            },
+            ember: {
+              DEFAULT: '#D96B27',
+              hover: '#EA7B35',
+              soft: '#FBE5D4',
+            },
+            emeraldbrand: {
+              DEFAULT: '#2C7A3E',
+              light: '#4B9A5D',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Load existing window.TEHILLAH_DATA (update path if your file is named differently) -->
+  <script src="assets/js/data.js"></script>
+
+  <style>
+    body { background-color: #09100D; color: #FAF8F3; }
+    .glass { background: rgba(15, 26, 21, 0.78); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
+    .topo-grid {
+      background-image: radial-gradient(rgba(75, 154, 93, 0.14) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+  </style>
+</head>
+
+<body class="font-sans antialiased selection:bg-ember selection:text-white pb-20 md:pb-0">
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-ember focus:text-white focus:rounded-lg">Skip to content</a>
+
+  <!-- TOP TELEMETRY BAR -->
+  <div class="hidden md:flex items-center justify-between px-6 py-2 text-xs font-mono bg-basecamp-950 border-b border-white/10 text-savannah-200/80">
+    <div class="flex items-center gap-6">
+      <span class="flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-emeraldbrand-light animate-pulse"></span>
+        BASECAMP ONLINE · MON–SUN 07:00–20:00 EAT
+      </span>
+      <span>LAKE KAKYEERA PENINSULA · LYANTONDE, UGANDA</span>
+    </div>
+    <div class="flex items-center gap-5">
+      <a href="tel:+256774147056" class="hover:text-white transition">+256 774 147 056</a>
+      <a href="mailto:info@tehillahtravels.com" class="hover:text-white transition">info@tehillahtravels.com</a>
+    </div>
+  </div>
+
+  <!-- STICKY APP NAVBAR -->
+  <header class="sticky top-0 z-40 glass border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <a href="#top" class="flex items-center gap-3 group">
+        <img src="favicon.svg" alt="Tehillah Travels" class="w-9 h-9 rounded-lg ring-1 ring-white/15 group-hover:scale-105 transition" />
+        <div>
+          <div class="font-display font-bold tracking-wider text-sm sm:text-base text-white leading-none">TEHILLAH TRAVELS</div>
+          <div class="font-mono text-[10px] tracking-widest text-emeraldbrand-light uppercase mt-1">Uganda Expeditions & Lodge</div>
+        </div>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-1 bg-white/5 p-1 rounded-full border border-white/10 text-sm">
+        <a href="#expeditions" class="px-4 py-1.5 rounded-full hover:bg-white/10 text-savannah-100 transition">Safaris</a>
+        <a href="#rwenzori" class="px-4 py-1.5 rounded-full hover:bg-white/10 text-savannah-100 transition">Rwenzori Lab</a>
+        <a href="#lodge" class="px-4 py-1.5 rounded-full hover:bg-white/10 text-savannah-100 transition">Kakyeera Lodge</a>
+        <a href="#gallery" class="px-4 py-1.5 rounded-full hover:bg-white/10 text-savannah-100 transition">Gallery (15)</a>
+        <a href="#about" class="px-4 py-1.5 rounded-full hover:bg-white/10 text-savannah-100 transition">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5">
+        <button onclick="openTripDrawer()" class="relative flex items-center gap-2 px-3.5 py-2 rounded-full bg-white/10 hover:bg-white/15 border border-white/15 text-xs sm:text-sm font-medium transition">
+          <svg class="w-4 h-4 text-ember" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/></svg>
+          <span>My Trip</span>
+          <span id="tripCountBadge" class="px-1.5 py-0.5 text-[11px] font-mono font-bold rounded-full bg-ember text-white">0</span>
+        </button>
+        <a href="https://wa.me/256774147056?text=Hello%20Tehillah%20Travels%2C%20I%27d%20like%20to%20plan%20a%20Uganda%20adventure." target="_blank" rel="noopener" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-full bg-ember hover:bg-ember-hover text-white text-sm font-semibold shadow-lg shadow-ember/20 transition">
+          Plan via WhatsApp
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+
+    <!-- HERO COMMAND CENTER -->
+    <section id="top" class="relative min-h-[86vh] flex items-end pb-12 pt-16 overflow-hidden">
+      <div class="absolute inset-0 z-0">
+        <img id="heroBackdrop" src="assets/images/safaris/rwenzori-hero.jpg" alt="Uganda Adventure" class="w-full h-full object-cover transition-opacity duration-700" />
+        <div class="absolute inset-0 bg-gradient-to-t from-basecamp-950 via-basecamp-950/65 to-basecamp-950/35"></div>
+        <div class="absolute inset-0 bg-gradient-to-r from-basecamp-950/90 via-basecamp-950/45 to-transparent"></div>
+      </div>
+
+      <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 w-full">
+        <div class="inline-flex flex-wrap items-center gap-2 mb-6 p-1.5 rounded-full glass border border-white/15">
+          <button onclick="setHeroSlide(0)" class="hero-pill px-3.5 py-1.5 rounded-full text-xs font-mono uppercase tracking-wider bg-ember text-white transition">01 · Rwenzori 5,109m</button>
+          <button onclick="setHeroSlide(1)" class="hero-pill px-3.5 py-1.5 rounded-full text-xs font-mono uppercase tracking-wider text-savannah-200 hover:text-white transition">02 · Kakyeera Lodge</button>
+          <button onclick="setHeroSlide(2)" class="hero-pill px-3.5 py-1.5 rounded-full text-xs font-mono uppercase tracking-wider text-savannah-200 hover:text-white transition">03 · Grand Safaris</button>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-8 items-end">
+          <div class="lg:col-span-7 space-y-5">
+            <div id="heroEyebrow" class="font-mono text-xs tracking-[0.2em] uppercase text-emeraldbrand-light">
+              WESTERN UGANDA · EQUATORIAL GLACIERS & SAVANNAH
+            </div>
+            <h1 id="heroTitle" class="font-display text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-white leading-[1.02]">
+              Uganda. <span class="font-serif italic font-semibold text-ember-soft">Unfiltered.</span>
+            </h1>
+            <p id="heroSubtitle" class="text-base sm:text-lg text-savannah-100/85 max-w-xl leading-relaxed">
+              Scale the glaciated peaks of the Mountains of the Moon, paddle past shoebill storks, and wake to roaming zebras at Kakyeera Farm Lodge.
+            </p>
+
+            <!-- Interactive Adventure Search -->
+            <div class="p-2 rounded-2xl glass border border-white/15 flex flex-col sm:flex-row gap-2 max-w-2xl">
+              <div class="flex-1 flex items-center gap-2.5 px-3 py-2">
+                <svg class="w-4 h-4 text-ember shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+                <input id="heroSearch" type="text" placeholder="Search Shoebill, Kidepo, Sipi, Lions, Karamoja..." class="w-full bg-transparent text-sm text-white placeholder:text-savannah-200/50 focus:outline-none" />
+              </div>
+              <select id="heroCategory" class="bg-basecamp-800/90 text-sm text-savannah-100 px-3.5 py-2.5 rounded-xl border border-white/10 focus:outline-none">
+                <option value="all">All Safaris</option>
+                <option value="Day Excursion">Day Excursions</option>
+                <option value="Multi-Day Safari">Multi-Day Safaris</option>
+                <option value="Signature Safari">Signature Safaris</option>
+              </select>
+              <button onclick="applyHeroFinder()" class="px-6 py-2.5 rounded-xl bg-ember hover:bg-ember-hover text-white font-semibold text-sm transition shrink-0">
+                Explore
+              </button>
+            </div>
+          </div>
+
+          <!-- Telemetry HUD -->
+          <div class="lg:col-span-5 grid grid-cols-2 gap-3 p-4 rounded-2xl glass border border-white/15">
+            <div class="p-3 rounded-xl bg-white/5">
+              <div class="font-mono text-[10px] text-savannah-200/60 uppercase">Highest Summit</div>
+              <div class="font-display text-2xl font-bold text-white mt-0.5">5,109m</div>
+              <div class="text-xs text-emeraldbrand-light">Margherita Peak</div>
+            </div>
+            <div class="p-3 rounded-xl bg-white/5">
+              <div class="font-mono text-[10px] text-savannah-200/60 uppercase">Curated Routes</div>
+              <div class="font-display text-2xl font-bold text-white mt-0.5">9 Treks & Safaris</div>
+              <div class="text-xs text-emeraldbrand-light">1 to 12 Days</div>
+            </div>
+            <div class="p-3 rounded-xl bg-white/5">
+              <div class="font-mono text-[10px] text-savannah-200/60 uppercase">Peninsula Birdlife</div>
+              <div class="font-display text-2xl font-bold text-white mt-0.5">100+ Species</div>
+              <div class="text-xs text-savannah-200/80">Lake Kakyeera</div>
+            </div>
+            <div class="p-3 rounded-xl bg-white/5">
+              <div class="font-mono text-[10px] text-savannah-200/60 uppercase">Booking Policy</div>
+              <div class="font-display text-xl font-bold text-white mt-0.5">Zero Upfront</div>
+              <div class="text-xs text-ember-soft">Confirm dates first</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SAFARIS EXPLORER -->
+    <section id="expeditions" class="py-20 bg-basecamp-900 topo-grid border-t border-white/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+          <div>
+            <span class="font-mono text-xs tracking-[0.2em] uppercase text-ember">Curated Safaris</span>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">Choose Your Ugandan Safari</h2>
+            <p class="text-savannah-200/75 mt-2 max-w-xl">Inspect full day-by-day itineraries, inclusions, and highlights—or pin multiple experiences into your custom trip planner.</p>
+          </div>
+
+          <div class="flex flex-wrap gap-2">
+            <button onclick="filterSafaris('all')" data-cat="all" class="safari-pill px-4 py-2 rounded-full text-xs font-semibold bg-ember text-white transition">All Journeys</button>
+            <button onclick="filterSafaris('Day Excursion')" data-cat="Day Excursion" class="safari-pill px-4 py-2 rounded-full text-xs font-semibold bg-white/5 hover:bg-white/10 text-savannah-200 border border-white/10 transition">Day Excursions</button>
+            <button onclick="filterSafaris('Multi-Day Safari')" data-cat="Multi-Day Safari" class="safari-pill px-4 py-2 rounded-full text-xs font-semibold bg-white/5 hover:bg-white/10 text-savannah-200 border border-white/10 transition">Multi-Day Safaris</button>
+            <button onclick="filterSafaris('Signature Safari')" data-cat="Signature Safari" class="safari-pill px-4 py-2 rounded-full text-xs font-semibold bg-white/5 hover:bg-white/10 text-savannah-200 border border-white/10 transition">Signature Safaris</button>
+          </div>
+        </div>
+
+        <div id="safarisGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+        <div id="safarisEmpty" class="hidden text-center py-16 rounded-2xl border border-dashed border-white/15 bg-white/[0.02]">
+          <p class="font-display text-xl text-white">No safaris match your search</p>
+          <button onclick="resetSafariFilters()" class="mt-4 px-5 py-2 rounded-full bg-ember text-white text-sm font-semibold">Reset Filters</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- RWENZORI INTERACTIVE EXPEDITION LAB -->
+    <section id="rwenzori" class="py-20 bg-basecamp-950 border-t border-white/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-8">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+          <div>
+            <span class="font-mono text-xs tracking-[0.2em] uppercase text-emeraldbrand-light">UNESCO World Heritage · Mountains of the Moon</span>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">Rwenzori Expedition Command</h2>
+            <p class="text-savannah-200/75 mt-2 max-w-2xl">Select a trek below to visualize its camp-by-camp elevation gain from Nyakalengija (1,615m) up to the permanent equatorial glaciers.</p>
+          </div>
+
+          <!-- Route Selector Tabs -->
+          <div id="rwenzoriTabs" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <!-- Active Rwenzori Route Cockpit -->
+        <div id="rwenzoriCockpit" class="grid lg:grid-cols-12 gap-8 items-start"></div>
+      </div>
+    </section>
+
+    <!-- KAKYEERA FARM LODGE & WILDLIFE FIELD GUIDE -->
+    <section id="lodge" class="py-20 bg-savannah-50 text-basecamp-950">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6">
+        <div class="grid lg:grid-cols-12 gap-10 items-center mb-16">
+          <div class="lg:col-span-6 space-y-5">
+            <span class="font-mono text-xs tracking-[0.2em] uppercase text-ember font-semibold">Flagship Eco-Lodge · Lake Kakyeera Peninsula</span>
+            <h2 class="font-display text-3xl sm:text-5xl font-bold tracking-tight text-basecamp-950">
+              Wake Wild. <span class="font-serif italic text-emeraldbrand">Dine Fresh.</span>
+            </h2>
+            <p class="text-basecamp-800/80 text-lg leading-relaxed">
+              30 minutes off the Masaka–Mbarara Highway near Lake Mburo’s eastern border. Experience luxury thatched cottages, 300-degree lake vistas, farm-to-table dining, and unfenced zebras and elands right outside your terrace.
+            </p>
+
+            <div class="flex flex-wrap gap-2 pt-2">
+              <button onclick="setCottageView('assets/images/cottages/600x400/cottage-interior.jpg', 'Plush King-Size Bandas — cool thatched roofs with modern interiors')" class="px-4 py-2 rounded-full text-xs font-semibold bg-basecamp-950 text-white">Interior Suite</button>
+              <button onclick="setCottageView('assets/images/cottages/600x400/cottage-view.jpg', 'Panoramic Lake & Garden Views — oriented for sunrise wildlife sightings')" class="px-4 py-2 rounded-full text-xs font-semibold bg-savannah-200 text-basecamp-900 hover:bg-savannah-200/80">Lake Terrace</button>
+              <button onclick="setCottageView('assets/images/cottages/600x400/cottage-night.jpg', 'Lantern-Lit Evenings — peaceful African nights on the peninsula')" class="px-4 py-2 rounded-full text-xs font-semibold bg-savannah-200 text-basecamp-900 hover:bg-savannah-200/80">Night Ambience</button>
+              <button onclick="setCottageView('assets/images/cottages/600x400/bathroom.jpg', 'En-Suite Modern Comfort — crafted for rest after safari trails')" class="px-4 py-2 rounded-full text-xs font-semibold bg-savannah-200 text-basecamp-900 hover:bg-savannah-200/80">En-Suite Bath</button>
+            </div>
+
+            <div class="flex flex-wrap gap-3 pt-2">
+              <button onclick="togglePin('lodge-stay')" id="lodgePinBtn" class="px-6 py-3 rounded-full bg-ember hover:bg-ember-hover text-white font-semibold text-sm shadow-lg shadow-ember/25 transition">
+                + Pin Lodge Stay to My Trip
+              </button>
+              <a href="https://wa.me/256774147056?text=Hello%20Tehillah%20Travels%2C%20I%27d%20like%20to%20check%20cottage%20availability%20at%20Kakyeera%20Farm%20Lodge." target="_blank" rel="noopener" class="px-6 py-3 rounded-full border border-basecamp-950/20 hover:bg-basecamp-950 hover:text-white font-semibold text-sm transition">
+                Check Cottage Dates
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6">
+            <div class="relative rounded-3xl overflow-hidden shadow-2xl border border-basecamp-950/10">
+              <img id="cottagePreview" src="assets/images/cottages/600x400/cottage-interior.jpg" alt="Kakyeera Farm Lodge Cottage" class="w-full h-80 sm:h-[420px] object-cover transition duration-500" />
+              <div class="absolute bottom-0 inset-x-0 p-5 bg-gradient-to-t from-black/85 via-black/45 to-transparent text-white">
+                <p id="cottageCaption" class="text-sm font-medium">Plush King-Size Bandas — cool thatched roofs with modern interiors</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6">
+          <div class="rounded-2xl overflow-hidden bg-white border border-savannah-200 shadow-sm">
+            <img src="assets/images/experiences/1200x800/zebras-grazing.jpg" alt="Zebras grazing at Kakyeera" class="w-full h-48 object-cover" />
+            <div class="p-5">
+              <span class="font-mono text-[10px] uppercase tracking-wider text-emeraldbrand font-bold">Savanna Grazers</span>
+              <h3 class="font-display text-lg font-bold mt-1">Zebras, Elands & Kobs</h3>
+              <p class="text-sm text-basecamp-800/75 mt-2">Unfenced wildlife roaming freely across the peninsula slopes—visible right from your cottage terrace.</p>
+            </div>
+          </div>
+          <div class="rounded-2xl overflow-hidden bg-white border border-savannah-200 shadow-sm">
+            <img src="assets/images/experiences/1200x800/hippos-lake.jpg" alt="Hippos in Lake Kakyeera" class="w-full h-48 object-cover" />
+            <div class="p-5">
+              <span class="font-mono text-[10px] uppercase tracking-wider text-emeraldbrand font-bold">Lakeside Ecology</span>
+              <h3 class="font-display text-lg font-bold mt-1">Hippos & 100+ Bird Species</h3>
+              <p class="text-sm text-basecamp-800/75 mt-2">Hippos surfacing at dusk, African Fish Eagles, Kingfishers, and rare wetland species along Lake Kakyeera.</p>
+            </div>
+          </div>
+          <div class="rounded-2xl overflow-hidden bg-white border border-savannah-200 shadow-sm">
+            <img src="assets/images/experiences/1200x800/coexistence-grazing.jpg" alt="Ankole cattle and zebras grazing together" class="w-full h-48 object-cover" />
+            <div class="p-5">
+              <span class="font-mono text-[10px] uppercase tracking-wider text-emeraldbrand font-bold">Agritourism & Dining</span>
+              <h3 class="font-display text-lg font-bold mt-1">Harmony in Nature</h3>
+              <p class="text-sm text-basecamp-800/75 mt-2">Ankole cattle grazing beside wild zebras on our working farm—plus fresh farm-to-table produce.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FULL 15-PHOTO FIELD GALLERY -->
+    <section id="gallery" class="py-20 bg-basecamp-900 border-t border-white/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+          <div>
+            <span class="font-mono text-xs tracking-[0.2em] uppercase text-ember">Field Dispatches</span>
+            <h2 class="font-display text-3xl font-bold text-white mt-1">Moments Captured</h2>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="filterGallery('all')" data-gcat="all" class="gal-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-ember text-white">All (15)</button>
+            <button onclick="filterGallery('wildlife')" data-gcat="wildlife" class="gal-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/5 text-savannah-200">Wildlife</button>
+            <button onclick="filterGallery('accommodation')" data-gcat="accommodation" class="gal-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/5 text-savannah-200">Lodge & Living</button>
+            <button onclick="filterGallery('scenery')" data-gcat="scenery" class="gal-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/5 text-savannah-200">Landscapes & Vistas</button>
+          </div>
+        </div>
+
+        <div id="galleryGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3"></div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS & CONCIERGE -->
+    <section id="about" class="py-20 bg-basecamp-950 border-t border-white/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-16">
+        <div>
+          <span class="font-mono text-xs tracking-[0.2em] uppercase text-emeraldbrand-light">Guest Memories</span>
+          <h2 class="font-display text-3xl font-bold text-white mt-1 mb-8">Stories from the Shore</h2>
+          <div class="grid md:grid-cols-3 gap-6">
+            <blockquote class="p-6 rounded-2xl bg-basecamp-900 border border-white/10 flex flex-col justify-between gap-4">
+              <p class="text-sm text-savannah-100/85 leading-relaxed">“An absolute dream come true! The safari was incredible, but the wake-up call from zebras grazing outside our cottage was the highlight. The staff treated us like family.”</p>
+              <footer class="flex items-center gap-3 pt-2 border-t border-white/10">
+                <img src="assets/images/avatar.jpg" alt="Sarah Jenkins" class="w-9 h-9 rounded-full object-cover" />
+                <div>
+                  <div class="text-sm font-semibold text-white">Sarah Jenkins</div>
+                  <div class="text-xs font-mono text-savannah-200/60">United Kingdom</div>
+                </div>
+              </footer>
+            </blockquote>
+            <blockquote class="p-6 rounded-2xl bg-basecamp-900 border border-white/10 flex flex-col justify-between gap-4">
+              <p class="text-sm text-savannah-100/85 leading-relaxed">“Professional, knowledgeable, and so warm. Tehillah Travels organized our entire family trip seamlessly. It felt less like a hotel and more like a private retreat.”</p>
+              <footer class="flex items-center gap-3 pt-2 border-t border-white/10">
+                <img src="assets/images/avatar.jpg" alt="Michael Ross" class="w-9 h-9 rounded-full object-cover" />
+                <div>
+                  <div class="text-sm font-semibold text-white">Michael Ross</div>
+                  <div class="text-xs font-mono text-savannah-200/60">USA</div>
+                </div>
+              </footer>
+            </blockquote>
+            <blockquote class="p-6 rounded-2xl bg-basecamp-900 border border-white/10 flex flex-col justify-between gap-4">
+              <p class="text-sm text-savannah-100/85 leading-relaxed">“Uganda is beautiful, and Kakyeera Farm Lodge is its hidden gem. The blend of farm life and wilderness is unique. We left with full hearts.”</p>
+              <footer class="flex items-center gap-3 pt-2 border-t border-white/10">
+                <img src="assets/images/avatar.jpg" alt="David & Emma" class="w-9 h-9 rounded-full object-cover" />
+                <div>
+                  <div class="text-sm font-semibold text-white">David & Emma</div>
+                  <div class="text-xs font-mono text-savannah-200/60">Australia</div>
+                </div>
+              </footer>
+            </blockquote>
+          </div>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-8 items-stretch">
+          <div class="lg:col-span-5 p-8 rounded-3xl bg-basecamp-900 border border-white/10 flex flex-col justify-between">
+            <div class="space-y-4">
+              <span class="font-mono text-xs tracking-widest uppercase text-ember">14+ Years of Ugandan Hospitality</span>
+              <h3 class="font-display text-2xl sm:text-3xl font-bold text-white">From Vision to Destination</h3>
+              <p class="text-sm text-savannah-200/80 leading-relaxed">
+                What began as a Ugandan travel agency has evolved into an expedition & hospitality brand anchored by Kakyeera Farm Lodge—combining warm hospitality, sustainability, community employment, and effortless access 4 hours from Kampala.
+              </p>
+            </div>
+            <div class="mt-8 pt-6 border-t border-white/10 space-y-2 text-sm">
+              <div class="font-mono text-xs text-savannah-200/60">DIRECT CONCIERGE (MON–SUN, 7AM–8PM EAT)</div>
+              <div><a href="tel:+256774147056" class="text-white font-semibold hover:text-ember">+256 774 147 056</a></div>
+              <div><a href="mailto:info@tehillahtravels.com" class="text-emeraldbrand-light hover:underline">info@tehillahtravels.com</a></div>
+              <div class="text-xs text-savannah-200/60">Lake Kakyeera Peninsula, Lyantonde, South Western Uganda</div>
+            </div>
+          </div>
+
+          <form onsubmit="submitDirectEnquiry(event)" class="lg:col-span-7 p-8 rounded-3xl bg-basecamp-900 border border-white/10 space-y-4">
+            <h3 class="font-display text-2xl font-bold text-white">Start a Custom Expedition Request</h3>
+            <div class="grid sm:grid-cols-2 gap-4">
+              <input id="qName" required placeholder="Full Name *" class="px-4 py-3 rounded-xl bg-basecamp-950 border border-white/10 text-sm text-white focus:border-ember focus:outline-none" />
+              <input id="qEmail" type="email" required placeholder="Email Address *" class="px-4 py-3 rounded-xl bg-basecamp-950 border border-white/10 text-sm text-white focus:border-ember focus:outline-none" />
+              <input id="qDate" type="date" class="px-4 py-3 rounded-xl bg-basecamp-950 border border-white/10 text-sm text-white focus:border-ember focus:outline-none" />
+              <input id="qGuests" type="number" min="1" placeholder="Guests (e.g. 2)" class="px-4 py-3 rounded-xl bg-basecamp-950 border border-white/10 text-sm text-white focus:border-ember focus:outline-none" />
+            </div>
+            <textarea id="qMsg" rows="3" required placeholder="Tell us your dream dates, pace, or safari interests *" class="w-full px-4 py-3 rounded-xl bg-basecamp-950 border border-white/10 text-sm text-white focus:border-ember focus:outline-none"></textarea>
+            <div class="flex flex-wrap gap-3">
+              <button type="submit" onclick="window.__enquiryVia='whatsapp'" class="px-6 py-3 rounded-full bg-emeraldbrand hover:bg-emeraldbrand-light text-white text-sm font-semibold transition">Send via WhatsApp</button>
+              <button type="submit" onclick="window.__enquiryVia='email'" class="px-6 py-3 rounded-full bg-white/10 hover:bg-white/15 text-white text-sm font-semibold transition">Send via Email</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-basecamp-950 border-t border-white/10 py-10 text-center text-xs text-savannah-200/60 font-mono">
+    <p>© 2026 Tehillah Travels · Lake Kakyeera Peninsula, Uganda · Where the savannah meets the water.</p>
+  </footer>
+
+  <!-- MOBILE BOTTOM APP DOCK -->
+  <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 glass border-t border-white/15 grid grid-cols-5 h-16 text-[10px] font-mono">
+    <a href="#top" class="flex flex-col items-center justify-center text-savannah-100 hover:text-ember">Explore</a>
+    <a href="#expeditions" class="flex flex-col items-center justify-center text-savannah-100 hover:text-ember">Safaris</a>
+    <a href="#rwenzori" class="flex flex-col items-center justify-center text-savannah-100 hover:text-ember">Rwenzori</a>
+    <a href="#lodge" class="flex flex-col items-center justify-center text-savannah-100 hover:text-ember">Lodge</a>
+    <button onclick="openTripDrawer()" class="flex flex-col items-center justify-center text-ember font-bold">
+      Trip (<span id="mobileTripBadge">0</span>)
+    </button>
+  </nav>
+
+  <!-- SAFARI EXPEDITION DOSSIER MODAL -->
+  <div id="dossierModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
+    <div onclick="closeDossier()" class="absolute inset-0 bg-black/80 backdrop-blur-sm"></div>
+    <div id="dossierContent" class="relative z-10 w-full max-w-3xl max-h-[88vh] overflow-y-auto rounded-3xl bg-basecamp-900 border border-white/15 shadow-2xl"></div>
+  </div>
+
+  <!-- EXPEDITION BAG / TRIP BUILDER SLIDE-OVER -->
+  <div id="tripDrawer" class="hidden fixed inset-0 z-50">
+    <div onclick="closeTripDrawer()" class="absolute inset-0 bg-black/75 backdrop-blur-sm"></div>
+    <aside class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-basecamp-900 border-l border-white/15 p-6 flex flex-col justify-between overflow-y-auto">
+      <div>
+        <div class="flex items-center justify-between pb-4 border-b border-white/10">
+          <div>
+            <span class="font-mono text-[10px] uppercase tracking-widest text-ember">Expedition Planner</span>
+            <h3 class="font-display text-xl font-bold text-white">Your Custom Itinerary</h3>
+          </div>
+          <button onclick="closeTripDrawer()" class="p-2 rounded-full bg-white/10 hover:bg-white/20 text-white">✕</button>
+        </div>
+
+        <div id="tripItemsList" class="py-5 space-y-3"></div>
+
+        <div id="gearBox" class="hidden p-4 rounded-2xl bg-basecamp-950 border border-white/10 space-y-2">
+          <div class="font-mono text-[10px] uppercase tracking-widest text-emeraldbrand-light">Auto-Generated Gear Checklist</div>
+          <ul id="gearList" class="text-xs text-savannah-100/80 space-y-1 list-disc list-inside"></ul>
+        </div>
+      </div>
+
+      <div class="pt-5 border-t border-white/10 space-y-3">
+        <div class="grid grid-cols-2 gap-2">
+          <input id="tripDate" type="date" class="px-3 py-2 rounded-xl bg-basecamp-950 border border-white/10 text-xs text-white" />
+          <input id="tripGuests" type="number" min="1" value="2" placeholder="Guests" class="px-3 py-2 rounded-xl bg-basecamp-950 border border-white/10 text-xs text-white" />
+        </div>
+        <button onclick="dispatchTrip('whatsapp')" class="w-full py-3 rounded-full bg-emeraldbrand hover:bg-emeraldbrand-light text-white font-semibold text-sm transition">
+          Send Itinerary via WhatsApp
+        </button>
+        <button onclick="dispatchTrip('email')" class="w-full py-2.5 rounded-full bg-white/10 hover:bg-white/15 text-white font-semibold text-xs transition">
+          Send via Email (No Payment Online)
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- LIGHTBOX MODAL WITH NEXT / PREV -->
+  <div id="lightbox" class="hidden fixed inset-0 z-50 bg-black/95 flex flex-col items-center justify-center p-4">
+    <button onclick="closeLightbox()" class="absolute top-5 right-5 px-3.5 py-1.5 rounded-full bg-white/15 hover:bg-white/25 text-white text-sm">✕ Close</button>
+    <div class="relative flex items-center justify-center max-w-5xl w-full gap-3">
+      <button onclick="stepLightbox(-1)" class="p-3 rounded-full bg-white/10 hover:bg-white/25 text-white shrink-0">←</button>
+      <img id="lightboxImg" src="" alt="" class="max-h-[78vh] max-w-full rounded-2xl shadow-2xl object-contain" />
+      <button onclick="stepLightbox(1)" class="p-3 rounded-full bg-white/10 hover:bg-white/25 text-white shrink-0">→</button>
+    </div>
+    <div class="mt-4 text-center">
+      <p id="lightboxCaption" class="text-sm text-white font-medium"></p>
+      <p id="lightboxMeta" class="text-xs font-mono text-savannah-200/60 mt-1"></p>
+    </div>
+  </div>
+
+  <script>
+    const DATA = window.TEHILLAH_DATA || { safaris: [], rwenzori: [], gallery: [] };
+    const LODGE_ITEM = {
+      id: 'lodge-stay',
+      title: 'Kakyeera Farm Lodge Retreat',
+      duration: 'Flexible Nights',
+      image: 'assets/images/cottages.jpg',
+      type: 'lodge'
+    };
+
+    const HERO_SLIDES = [
+      {
+        img: 'assets/images/safaris/rwenzori-hero.jpg',
+        eyebrow: 'WESTERN UGANDA · EQUATORIAL GLACIERS & SAVANNAH',
+        title: 'Uganda. <span class="font-serif italic font-semibold text-ember-soft">Unfiltered.</span>',
+        sub: 'Scale the glaciated peaks of the Mountains of the Moon, paddle past shoebill storks, and wake to roaming zebras at Kakyeera Farm Lodge.'
+      },
+      {
+        img: 'assets/images/cottages.jpg',
+        eyebrow: 'LAKE KAKYEERA PENINSULA · PREMIUM ECO-LODGE',
+        title: 'Kakyeera <span class="font-serif italic font-semibold text-ember-soft">Farm Lodge</span>',
+        sub: 'Luxury thatched cottages surrounded by roaming zebras, elands, hippos, and fresh farm-to-table Ugandan hospitality.'
+      },
+      {
+        img: 'assets/images/safaris/karamojong-festival.jpg',
+        eyebrow: 'SIGNATURE GRAND SAFARI · KIDEPO TO MURCHISON',
+        title: 'Wild Uganda <span class="font-serif italic font-semibold text-ember-soft">Awaits.</span>',
+        sub: 'From tree-climbing lions in Ishasha and Sipi Falls to 12 days across Karamoja, Kidepo Valley, and the White Nile.'
+      }
+    ];
+
+    let activeSafariCat = 'all';
+    let safariQuery = '';
+    let activeRwenzoriIdx = 2; // Default to 9-Day Central Circuit
+    let activeGalCat = 'all';
+    let currentGalleryList = DATA.gallery;
+    let lightboxIndex = 0;
+    let tripBag = []; // array of IDs
+
+    function setHeroSlide(idx) {
+      const s = HERO_SLIDES[idx];
+      document.getElementById('heroBackdrop').src = s.img;
+      document.getElementById('heroEyebrow').textContent = s.eyebrow;
+      document.getElementById('heroTitle').innerHTML = s.title;
+      document.getElementById('heroSubtitle').textContent = s.sub;
+      document.querySelectorAll('.hero-pill').forEach((el, i) => {
+        el.className = i === idx
+          ? 'hero-pill px-3.5 py-1.5 rounded-full text-xs font-mono uppercase tracking-wider bg-ember text-white transition'
+          : 'hero-pill px-3.5 py-1.5 rounded-full text-xs font-mono uppercase tracking-wider text-savannah-200 hover:text-white transition';
+      });
+    }
+
+    function applyHeroFinder() {
+      safariQuery = document.getElementById('heroSearch').value.trim().toLowerCase();
+      filterSafaris(document.getElementById('heroCategory').value);
+      document.getElementById('expeditions').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function filterSafaris(cat) {
+      activeSafariCat = cat;
+      document.querySelectorAll('.safari-pill').forEach(btn => {
+        const active = btn.dataset.cat === cat;
+        btn.className = active
+          ? 'safari-pill px-4 py-2 rounded-full text-xs font-semibold bg-ember text-white transition'
+          : 'safari-pill px-4 py-2 rounded-full text-xs font-semibold bg-white/5 hover:bg-white/10 text-savannah-200 border border-white/10 transition';
+      });
+      renderSafaris();
+    }
+
+    function resetSafariFilters() {
+      safariQuery = '';
+      document.getElementById('heroSearch').value = '';
+      filterSafaris('all');
+    }
+
+    function renderSafaris() {
+      const grid = document.getElementById('safarisGrid');
+      const empty = document.getElementById('safarisEmpty');
+      const list = DATA.safaris.filter(s => {
+        const matchCat = activeSafariCat === 'all' || s.category === activeSafariCat;
+        const hay = [s.title, s.subtitle, s.description, s.tag, ...(s.highlights || [])].join(' ').toLowerCase();
+        return matchCat && (!safariQuery || hay.includes(safariQuery));
+      });
+
+      if (!list.length) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+      empty.classList.add('hidden');
+
+      grid.innerHTML = list.map(s => {
+        const idx = DATA.safaris.findIndex(x => x.id === s.id);
+        const pinned = tripBag.includes(s.id);
+        return `
+          <article class="group rounded-3xl overflow-hidden bg-basecamp-950 border border-white/10 hover:border-ember/50 transition flex flex-col">
+            <div class="relative h-56 overflow-hidden cursor-pointer" onclick="openDossier(${idx})">
+              <img src="${s.image}" alt="${s.title}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+              <div class="absolute inset-0 bg-gradient-to-t from-basecamp-950 via-transparent to-black/30"></div>
+              <div class="absolute top-3 left-3 flex gap-2">
+                <span class="px-2.5 py-1 rounded-full text-[11px] font-mono bg-black/75 text-white border border-white/15">${s.duration}</span>
+                <span class="px-2.5 py-1 rounded-full text-[11px] font-mono bg-ember/90 text-white">${s.tag}</span>
+              </div>
+              <div class="absolute bottom-3 left-4 font-mono text-[11px] text-emeraldbrand-light">${s.category}</div>
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+              <div>
+                <h3 class="font-display text-xl font-bold text-white">${s.title}</h3>
+                <p class="text-xs font-serif italic text-ember-soft mt-1">${s.subtitle}</p>
+                <p class="text-sm text-savannah-200/75 mt-2 line-clamp-3 leading-relaxed">${s.description}</p>
+              </div>
+              <div class="flex items-center justify-between pt-3 border-t border-white/10 gap-2">
+                <button onclick="openDossier(${idx})" class="text-xs font-mono text-white hover:text-ember underline underline-offset-4">
+                  ${s.itinerary ? 'Day-by-Day Dossier →' : 'View Details →'}
+                </button>
+                <button onclick="togglePin('${s.id}')" class="px-3.5 py-2 rounded-full text-xs font-semibold transition ${pinned ? 'bg-emeraldbrand text-white' : 'bg-white/10 hover:bg-ember text-white'}">
+                  ${pinned ? '✓ Pinned' : '+ Pin to Trip'}
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function openDossier(idx) {
+      const s = DATA.safaris[idx];
+      if (!s) return;
+      const pinned = tripBag.includes(s.id);
+      const itineraryHtml = s.itinerary ? `
+        <div class="space-y-3">
+          <div class="font-mono text-xs uppercase tracking-widest text-ember">Day-by-Day Expedition Timeline</div>
+          <div class="space-y-3 border-l-2 border-emeraldbrand/50 pl-4">
+            ${s.itinerary.map(step => `
+              <div class="relative">
+                <span class="font-mono text-xs text-emeraldbrand-light font-semibold">${step.day}</span>
+                <h4 class="font-semibold text-white text-sm">${step.title}</h4>
+                <p class="text-xs text-savannah-200/80 mt-0.5 leading-relaxed">${step.detail}</p>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      ` : '';
+
+      document.getElementById('dossierContent').innerHTML = `
+        <div class="relative h-64">
+          <img src="${s.image}" alt="${s.title}" class="w-full h-full object-cover" />
+          <div class="absolute inset-0 bg-gradient-to-t from-basecamp-900 via-basecamp-900/40 to-transparent"></div>
+          <button onclick="closeDossier()" class="absolute top-4 right-4 px-3 py-1.5 rounded-full bg-black/70 text-white text-xs">✕ Close</button>
+          <div class="absolute bottom-4 left-6 right-6">
+            <span class="font-mono text-xs text-ember-soft uppercase">${s.category} · ${s.duration} · ${s.tag}</span>
+            <h3 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">${s.title}</h3>
+          </div>
+        </div>
+        <div class="p-6 space-y-6">
+          <p class="text-sm text-savannah-100/85 leading-relaxed">${s.description}</p>
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div class="p-4 rounded-2xl bg-basecamp-950 border border-white/10">
+              <div class="font-mono text-[10px] uppercase tracking-widest text-emeraldbrand-light mb-2">Highlights</div>
+              <ul class="text-xs text-savannah-100/85 space-y-1.5 list-disc list-inside">
+                ${(s.highlights || []).map(h => `<li>${h}</li>`).join('')}
+              </ul>
+            </div>
+            <div class="p-4 rounded-2xl bg-basecamp-950 border border-white/10">
+              <div class="font-mono text-[10px] uppercase tracking-widest text-emeraldbrand-light mb-2">Included in Expedition</div>
+              <ul class="text-xs text-savannah-100/85 space-y-1.5 list-disc list-inside">
+                ${(s.includes || []).map(i => `<li>${i}</li>`).join('')}
+              </ul>
+            </div>
+          </div>
+          ${itineraryHtml}
+          <div class="flex flex-wrap gap-3 pt-4 border-t border-white/10">
+            <button onclick="togglePin('${s.id}'); openDossier(${idx});" class="px-6 py-2.5 rounded-full text-sm font-semibold ${pinned ? 'bg-emeraldbrand text-white' : 'bg-ember hover:bg-ember-hover text-white'}">
+              ${pinned ? '✓ Pinned to My Trip' : '+ Pin to My Trip'}
+            </button>
+            <a href="https://wa.me/256774147056?text=${encodeURIComponent('Hello Tehillah Travels, I would like to book or enquire about: ' + s.title)}" target="_blank" rel="noopener" class="px-6 py-2.5 rounded-full bg-white/10 hover:bg-white/15 text-white text-sm font-semibold">
+              Ask About This Safari on WhatsApp
+            </a>
+          </div>
+        </div>
+      `;
+      document.getElementById('dossierModal').classList.remove('hidden');
+    }
+    function closeDossier() { document.getElementById('dossierModal').classList.add('hidden'); }
+
+    function extractMaxAlt(str) {
+      const matches = (str || '').match(/\d[\d,]*m/g);
+      if (!matches) return 1615;
+      return Math.max(...matches.map(m => parseInt(m.replace(/[,m]/g, ''), 10)));
+    }
+
+    function renderRwenzori(idx = activeRwenzoriIdx, activeCampIdx = 0) {
+      activeRwenzoriIdx = idx;
+      const routes = DATA.rwenzori;
+      if (!routes.length) return;
+
+      document.getElementById('rwenzoriTabs').innerHTML = routes.map((r, i) => `
+        <button onclick="renderRwenzori(${i}, 0)" class="px-4 py-2 rounded-full text-xs font-semibold transition ${i === idx ? 'bg-ember text-white' : 'bg-white/5 hover:bg-white/10 text-savannah-200 border border-white/10'}">
+          ${r.days} · ${r.name.split('—')[0].trim()}
+        </button>
+      `).join('');
+
+      const r = routes[idx];
+      const pinned = tripBag.includes(r.id);
+      const camps = r.itinerary || [];
+      const selectedCamp = camps[activeCampIdx] || camps[0];
+
+      const barsHtml = camps.map((c, ci) => {
+        const alt = extractMaxAlt(c.camp);
+        const pct = Math.max(22, Math.round((alt / 5109) * 100));
+        const active = ci === activeCampIdx;
+        return `
+          <button onclick="renderRwenzori(${idx}, ${ci})" class="flex-1 flex flex-col items-center justify-end gap-1.5 h-36 group focus:outline-none">
+            <span class="font-mono text-[10px] ${active ? 'text-ember-soft font-bold' : 'text-savannah-200/60'}">${alt}m</span>
+            <div class="w-full max-w-[44px] rounded-t-lg transition-all ${active ? 'bg-ember shadow-lg shadow-ember/30' : 'bg-emeraldbrand/40 group-hover:bg-emeraldbrand/70'}" style="height:${pct}%"></div>
+            <span class="font-mono text-[10px] ${active ? 'text-white font-bold' : 'text-savannah-200/60'}">${c.day}</span>
+          </button>
+        `;
+      }).join('');
+
+      document.getElementById('rwenzoriCockpit').innerHTML = `
+        <div class="lg:col-span-5 rounded-3xl overflow-hidden bg-basecamp-900 border border-white/10">
+          <div class="relative h-60">
+            <img src="${r.image}" alt="${r.name}" class="w-full h-full object-cover" />
+            <div class="absolute inset-0 bg-gradient-to-t from-basecamp-900 via-basecamp-900/30 to-transparent"></div>
+            <div class="absolute top-3 left-3 flex gap-2">
+              <span class="px-2.5 py-1 rounded-full text-[11px] font-mono bg-black/75 text-white">${r.days}</span>
+              <span class="px-2.5 py-1 rounded-full text-[11px] font-mono bg-ember text-white">${r.difficulty}</span>
+            </div>
+            <div class="absolute bottom-3 left-5 right-5">
+              <div class="font-mono text-[11px] text-emeraldbrand-light">${r.maxAlt}</div>
+              <h3 class="font-display text-2xl font-bold text-white">${r.name}</h3>
+            </div>
+          </div>
+          <div class="p-6 space-y-4">
+            <p class="text-xs font-serif italic text-ember-soft">${r.tagline}</p>
+            <p class="text-sm text-savannah-200/80 leading-relaxed">${r.summary}</p>
+            <div class="flex flex-wrap gap-3 pt-2">
+              <button onclick="togglePin('${r.id}'); renderRwenzori(${idx}, ${activeCampIdx});" class="px-5 py-2.5 rounded-full text-xs font-semibold ${pinned ? 'bg-emeraldbrand text-white' : 'bg-ember hover:bg-ember-hover text-white'}">
+                ${pinned ? '✓ Trek Pinned to Trip' : '+ Pin This Trek'}
+              </button>
+              <a href="https://wa.me/256774147056?text=${encodeURIComponent('Hello Tehillah Travels, I am interested in the Rwenzori ' + r.days + ' ' + r.name)}" target="_blank" rel="noopener" class="px-5 py-2.5 rounded-full bg-white/10 hover:bg-white/15 text-white text-xs font-semibold">
+                Ask Rwenzori Guide
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 space-y-5">
+          <!-- Interactive Altitude Profile -->
+          <div class="p-6 rounded-3xl bg-basecamp-900 border border-white/10">
+            <div class="flex items-center justify-between mb-4">
+              <span class="font-mono text-xs uppercase tracking-widest text-emeraldbrand-light">Interactive Camp Elevation Profile (Click Any Day)</span>
+              <span class="font-mono text-xs text-savannah-200/60">Trailhead: 1,615m</span>
+            </div>
+            <div class="flex items-end gap-2 border-b border-white/15 pb-3">${barsHtml}</div>
+            ${selectedCamp ? `
+              <div class="mt-5 p-4 rounded-2xl bg-basecamp-950 border border-white/10">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="font-mono text-xs text-ember font-bold">${selectedCamp.day}</span>
+                  <span class="font-mono text-xs text-emeraldbrand-light">${selectedCamp.camp}</span>
+                </div>
+                <p class="text-sm text-savannah-100/85 mt-2 leading-relaxed">${selectedCamp.detail}</p>
+              </div>
+            ` : ''}
+          </div>
+        </div>
+      `;
+    }
+
+    function setCottageView(src, caption) {
+      document.getElementById('cottagePreview').src = src;
+      document.getElementById('cottageCaption').textContent = caption;
+    }
+
+    function filterGallery(cat) {
+      activeGalCat = cat;
+      document.querySelectorAll('.gal-pill').forEach(btn => {
+        const active = btn.dataset.gcat === cat;
+        btn.className = active
+          ? 'gal-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-ember text-white'
+          : 'gal-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/5 text-savannah-200 hover:bg-white/10';
+      });
+      currentGalleryList = DATA.gallery.filter(g => cat === 'all' || g.category === cat);
+      document.getElementById('galleryGrid').innerHTML = currentGalleryList.map((g, i) => `
+        <button onclick="openLightbox(${i})" class="group relative h-40 sm:h-48 rounded-2xl overflow-hidden border border-white/10 text-left">
+          <img src="${g.thumb}" alt="${g.caption}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-80 group-hover:opacity-100 transition"></div>
+          <div class="absolute bottom-2.5 left-3 right-3">
+            <div class="font-mono text-[9px] uppercase text-emeraldbrand-light">${g.categoryLabel}</div>
+            <div class="text-xs font-medium text-white truncate">${g.caption}</div>
+          </div>
+        </button>
+      `).join('');
+    }
+
+    function openLightbox(idx) {
+      lightboxIndex = idx;
+      renderLightbox();
+      document.getElementById('lightbox').classList.remove('hidden');
+    }
+    function stepLightbox(dir) {
+      lightboxIndex = (lightboxIndex + dir + currentGalleryList.length) % currentGalleryList.length;
+      renderLightbox();
+    }
+    function renderLightbox() {
+      const g = currentGalleryList[lightboxIndex];
+      if (!g) return;
+      document.getElementById('lightboxImg').src = g.full;
+      document.getElementById('lightboxImg').alt = g.caption;
+      document.getElementById('lightboxCaption').textContent = g.caption;
+      document.getElementById('lightboxMeta').textContent = `${g.categoryLabel} · ${lightboxIndex + 1} / ${currentGalleryList.length}`;
+    }
+    function closeLightbox() { document.getElementById('lightbox').classList.add('hidden'); }
+
+    function findItemById(id) {
+      if (id === 'lodge-stay') return LODGE_ITEM;
+      const s = DATA.safaris.find(x => x.id === id);
+      if (s) return { id: s.id, title: s.title, duration: s.duration, image: s.image, type: 'safari' };
+      const r = DATA.rwenzori.find(x => x.id === id);
+      if (r) return { id: r.id, title: `Rwenzori: ${r.name}`, duration: r.days, image: r.image, type: 'rwenzori' };
+      return null;
+    }
+
+    function togglePin(id) {
+      tripBag = tripBag.includes(id) ? tripBag.filter(x => x !== id) : [...tripBag, id];
+      updateTripUI();
+      renderSafaris();
+      renderRwenzori();
+    }
+
+    function updateTripUI() {
+      document.getElementById('tripCountBadge').textContent = tripBag.length;
+      document.getElementById('mobileTripBadge').textContent = tripBag.length;
+
+      const lodgeBtn = document.getElementById('lodgePinBtn');
+      if (lodgeBtn) {
+        const pinned = tripBag.includes('lodge-stay');
+        lodgeBtn.textContent = pinned ? '✓ Lodge Stay Pinned to Trip' : '+ Pin Lodge Stay to My Trip';
+        lodgeBtn.className = pinned
+          ? 'px-6 py-3 rounded-full bg-emeraldbrand text-white font-semibold text-sm shadow-lg transition'
+          : 'px-6 py-3 rounded-full bg-ember hover:bg-ember-hover text-white font-semibold text-sm shadow-lg shadow-ember/25 transition';
+      }
+
+      const list = document.getElementById('tripItemsList');
+      const gearBox = document.getElementById('gearBox');
+      const gearList = document.getElementById('gearList');
+
+      if (!tripBag.length) {
+        list.innerHTML = `<div class="p-6 text-center rounded-2xl border border-dashed border-white/15 text-sm text-savannah-200/70">No expeditions pinned yet. Tap <strong>+ Pin to Trip</strong> on any Safari, Rwenzori Trek, or Kakyeera Lodge stay.</div>`;
+        gearBox.classList.add('hidden');
+        return;
+      }
+
+      const items = tripBag.map(findItemById).filter(Boolean);
+      list.innerHTML = items.map(item => `
+        <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-basecamp-950 border border-white/10">
+          <div class="flex items-center gap-3">
+            <img src="${item.image}" class="w-12 h-12 rounded-lg object-cover" alt="" />
+            <div>
+              <div class="text-sm font-semibold text-white">${item.title}</div>
+              <div class="font-mono text-[11px] text-emeraldbrand-light">${item.duration}</div>
+            </div>
+          </div>
+          <button onclick="togglePin('${item.id}')" class="text-xs text-savannah-200/60 hover:text-ember">Remove</button>
+        </div>
+      `).join('');
+
+      const hasRwenzori = items.some(i => i.type === 'rwenzori');
+      const gear = ['Insect repellent & sunscreen', 'Reusable water bottle & personal first-aid'];
+      if (hasRwenzori) {
+        gear.unshift('Thermal alpine layers (0°C to -10°C above 4,500m)', 'Waterproof hiking boots, gaiters & trekking poles');
+      } else {
+        gear.unshift('Binoculars & zoom lens for birding/wildlife', 'Breathable neutral safari clothing');
+      }
+      gearList.innerHTML = gear.map(g => `<li>${g}</li>`).join('');
+      gearBox.classList.remove('hidden');
+    }
+
+    function openTripDrawer() { document.getElementById('tripDrawer').classList.remove('hidden'); }
+    function closeTripDrawer() { document.getElementById('tripDrawer').classList.add('hidden'); }
+
+    function dispatchTrip(via) {
+      const titles = tripBag.map(id => findItemById(id)?.title).filter(Boolean);
+      const date = document.getElementById('tripDate').value || 'Flexible dates';
+      const guests = document.getElementById('tripGuests').value || '2';
+      const text = `Hello Tehillah Travels!%0A%0AI'd like to plan an expedition:%0A• Experiences: ${titles.length ? encodeURIComponent(titles.join(', ')) : 'Help me choose'}%0A• Preferred Date: ${encodeURIComponent(date)}%0A• Guests: ${encodeURIComponent(guests)}`;
+      if (via === 'whatsapp') {
+        window.open(`https://wa.me/256774147056?text=${text}`, '_blank');
+      } else {
+        window.location.href = `mailto:info@tehillahtravels.com?subject=Custom%20Uganda%20Expedition%20Request&body=${text}`;
+      }
+    }
+
+    function submitDirectEnquiry(e) {
+      e.preventDefault();
+      const name = document.getElementById('qName').value;
+      const email = document.getElementById('qEmail').value;
+      const date = document.getElementById('qDate').value || 'Flexible';
+      const guests = document.getElementById('qGuests').value || 'Not specified';
+      const msg = document.getElementById('qMsg').value;
+      const body = `Name: ${encodeURIComponent(name)}%0AEmail: ${encodeURIComponent(email)}%0ADate: ${encodeURIComponent(date)}%0AGuests: ${encodeURIComponent(guests)}%0AMessage: ${encodeURIComponent(msg)}`;
+      if (window.__enquiryVia === 'email') {
+        window.location.href = `mailto:info@tehillahtravels.com?subject=Expedition%20Enquiry%20from%20${encodeURIComponent(name)}&body=${body}`;
+      } else {
+        window.open(`https://wa.me/256774147056?text=${body}`, '_blank');
+      }
+    }
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') { closeLightbox(); closeTripDrawer(); closeDossier(); }
+      if (!document.getElementById('lightbox').classList.contains('hidden')) {
+        if (e.key === 'ArrowRight') stepLightbox(1);
+        if (e.key === 'ArrowLeft') stepLightbox(-1);
+      }
+    });
+
+    renderSafaris();
+    renderRwenzori(2, 0);
+    filterGallery('all');
+    updateTripUI();
+  </script>
+</body>
+</html>
