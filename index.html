@@ -62,6 +62,28 @@
       background-size: 24px 24px;
     }
   </style>
+  <!-- Leaflet CSS & JS -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+
+<style>
+  /* Prevent Tailwind Preflight from distorting Leaflet tiles */
+  .leaflet-container img.leaflet-tile { max-width: none !important; max-height: none !important; }
+  .tehillah-pin {
+    display: flex; align-items: center; justify-content: center;
+    width: 34px; height: 34px; border-radius: 9999px;
+    border: 2.5px solid #ffffff; color: #ffffff; font-weight: 700; font-size: 13px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+    transition: transform 0.2s ease;
+  }
+  .tehillah-pin:hover { transform: scale(1.15); }
+  .tehillah-pin-lodge { background: #D96B27; }
+  .tehillah-pin-mountain { background: #1b4a27; }
+  .tehillah-pin-safari { background: #2c7a3e; }
+  .tehillah-pin-wetland { background: #0f766e; }
+  .leaflet-popup-content-wrapper { border-radius: 18px; padding: 0; overflow: hidden; }
+  .leaflet-popup-content { margin: 0; width: 260px !important; }
+</style>
 </head>
 
 <body class="font-sans antialiased selection:bg-ember selection:text-white pb-20 md:pb-0">
