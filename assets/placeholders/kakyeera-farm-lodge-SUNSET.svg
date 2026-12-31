@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-label="Sunset over Lake Kakyeera placeholder">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#173b24"/><stop offset="0.55" stop-color="#2c7a3e"/><stop offset="1" stop-color="#1f5a2d"/></linearGradient>
+    <radialGradient id="sun" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#f3d6a5"/><stop offset="0.45" stop-color="#d4a574"/><stop offset="1" stop-color="#d4a574" stop-opacity="0"/></radialGradient>
+    <linearGradient id="lake" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3d5f46"/><stop offset="1" stop-color="#11291a"/></linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#sky)"/>
+  <circle cx="1184" cy="306" r="180" fill="url(#sun)"/>
+  <circle cx="1184" cy="306" r="76" fill="#e8c590"/>
+  <path d="M0 612 Q 352 522 704 612 T 1600 567 V 900 H 0 Z" fill="#1a4a2a"/>
+  <rect y="612" width="1600" height="288" fill="url(#lake)"/>
+  <g opacity="0.55" stroke="#d4a574" stroke-width="3">
+    <path d="M128 684 H 480 M640 712 H 1152 M927 761 H 1440"/>
+  </g>
+  <g transform="translate(224,405) scale(1.5)" fill="#0f2a19" opacity="0.9">
+    <rect x="-8" y="30" width="16" height="100" rx="6"/>
+    <path d="M0 35 C-30 20 -62 8 -88 4 C-46 2 -20 12 0 24 C20 8 48 -2 90 -4 C60 10 26 22 0 35 Z"/>
+    <path d="M0 60 C-24 50 -48 42 -70 40 C-38 38 -16 46 0 54 C18 44 42 36 72 36 C46 46 22 54 0 60 Z"/>
+    <path d="M0 82 C-20 74 -38 70 -58 68 C-30 66 -14 72 0 78 C16 70 32 66 58 66 C38 74 18 80 0 82 Z"/>
+  </g>
+  <g font-family="Inter, Arial, Helvetica, sans-serif" text-anchor="middle">
+    <text x="800" y="108" fill="#e8c590" font-size="32" letter-spacing="7.0" font-weight="700">TEHILLAH TRAVELS</text>
+    <text x="800" y="702" fill="#ffffff" font-size="57" font-weight="800">Sunset over Lake Kakyeera</text>
+    <text x="800" y="774" fill="#ffffff" fill-opacity="0.72" font-size="32">Landscape placeholder · replace before owner launch</text>
+  </g>
+</svg>

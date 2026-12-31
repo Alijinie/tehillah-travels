@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://alijinie.github.io/tehillah-travels/sitemap.xml
