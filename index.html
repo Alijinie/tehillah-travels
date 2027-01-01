@@ -1,11 +1,30 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Tehillah Travels | Uganda Expeditions, Rwenzori Treks & Kakyeera Farm Lodge</title>
   <meta name="description" content="Explore curated Ugandan safaris, Rwenzori Mountain expeditions (5,109m), and Kakyeera Farm Lodge on the Lake Kakyeera Peninsula." />
+  <meta name="theme-color" content="#09100D" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <script>
+    (function () {
+      var map = {
+        home: 'home', top: 'home',
+        facts: 'home', 'uganda-facts': 'home', faq: 'home', faqs: 'home',
+        'expedition-map-section': 'home',
+        safaris: 'safaris', expeditions: 'safaris', 'safari-packages': 'safaris', rwenzori: 'safaris', 'rwenzori-routes': 'safaris',
+        'uganda-weather': 'safaris', 'safari-weather': 'safaris', 'animal-facts': 'safaris', 'safari-faq': 'safaris', 'park-faq': 'safaris',
+        lodge: 'lodge', gallery: 'lodge', cottages: 'lodge', experiences: 'lodge', wildlife: 'lodge', 'farm-experiences': 'lodge', tours: 'lodge',
+        about: 'about', contact: 'about', 'enquiry-section': 'about', booking: 'about'
+      };
+      var raw = (location.hash || '').replace(/^#/, '').toLowerCase();
+      var root = document.documentElement;
+      root.dataset.page = map[raw] || 'home';
+      root.dataset.view = (raw === 'rwenzori' || raw === 'rwenzori-routes') ? 'rwenzori' : 'packages';
+      root.classList.add('js');
+    })();
+  </script>
 
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -69,6 +88,7 @@
 <style>
   /* Prevent Tailwind Preflight from distorting Leaflet tiles */
   .leaflet-container img.leaflet-tile { max-width: none !important; max-height: none !important; }
+  #tehillah-leaflet-map .leaflet-control-attribution { margin: 0 8px 8px 0; border-radius: 8px; padding: 2px 6px; }
   .tehillah-pin {
     display: flex; align-items: center; justify-content: center;
     width: 34px; height: 34px; border-radius: 9999px;
@@ -84,10 +104,845 @@
   .leaflet-popup-content-wrapper { border-radius: 18px; padding: 0; overflow: hidden; }
   .leaflet-popup-content { margin: 0; width: 260px !important; }
 </style>
+
+<!-- SITE SHELL: page chapters, mastheads, transitions and premium menu -->
+<style>
+  :root {
+    --header-h: 64px;
+    --ember: #D96B27;
+    --ivory: #FAF8F3;
+    --ink: #09100D;
+  }
+  @media (min-width: 768px) { :root { --header-h: 72px; } }
+
+  html { scrollbar-gutter: stable; }
+  .site-body { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+  @media (min-width: 1024px) { .site-body { padding-bottom: 0; } }
+
+  [data-page-heading]:focus,
+  [data-page-heading]:focus-visible { outline: none; }
+  a:focus-visible,
+  button:focus-visible,
+  summary:focus-visible { outline: 2px solid #F0A16A; outline-offset: 3px; }
+
+  /* Pre-paint route state. Without JavaScript no data-page exists, so every chapter stays visible. */
+  .site-page[hidden] { display: none !important; }
+  html[data-page="home"] .site-page:not([data-page="home"]),
+  html[data-page="safaris"] .site-page:not([data-page="safaris"]),
+  html[data-page="lodge"] .site-page:not([data-page="lodge"]),
+  html[data-page="about"] .site-page:not([data-page="about"]) { display: none; }
+  html[data-view="packages"] #safari-view-rwenzori,
+  html[data-view="rwenzori"] #safari-view-packages { display: none; }
+  .safari-view[hidden] { display: none !important; }
+
+  #expeditions, #rwenzori, #lodge, #gallery, #about, #cottages, #enquiry-section, #expedition-map-section, #uganda-facts, #faq {
+    scroll-margin-top: var(--header-h);
+  }
+  #uganda-weather, #animal-facts, #safari-faq {
+    scroll-margin-top: calc(var(--header-h) + 4.75rem);
+  }
+  .site-page [data-route-focus]:focus,
+  .site-page [data-route-focus]:focus-visible { outline: none; }
+
+  /* App bar */
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    height: var(--header-h);
+    background: rgba(9, 16, 13, 0.82);
+    backdrop-filter: blur(18px) saturate(145%);
+    -webkit-backdrop-filter: blur(18px) saturate(145%);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  .site-header-inner {
+    max-width: 84rem;
+    height: 100%;
+    margin: 0 auto;
+    padding: 0 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+  @media (min-width: 640px) { .site-header-inner { padding: 0 1.5rem; gap: 1rem; } }
+
+  .site-brand { display: flex; align-items: center; gap: 0.7rem; min-width: 0; flex: none; text-decoration: none; }
+  .site-brand-mark {
+    width: 36px; height: 36px; border-radius: 10px; object-fit: cover; flex: none;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14), 0 8px 20px -10px rgba(0, 0, 0, 0.8);
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .site-brand:hover .site-brand-mark { transform: scale(1.06) rotate(-2deg); }
+  .site-brand-copy { display: flex; flex-direction: column; min-width: 0; }
+  .site-brand-title {
+    font-family: "Syne", sans-serif; font-weight: 700; font-size: 0.75rem; line-height: 1;
+    letter-spacing: 0.07em; color: #fff; white-space: nowrap;
+  }
+  .site-brand-sub {
+    margin-top: 0.3rem; font-family: "JetBrains Mono", monospace; font-size: 0.5rem; line-height: 1;
+    letter-spacing: 0.15em; text-transform: uppercase; color: #6AB57B; white-space: nowrap;
+  }
+  @media (max-width: 480px) { .site-brand-sub { display: none; } }
+  @media (min-width: 640px) {
+    .site-brand { gap: 0.8rem; }
+    .site-brand-mark { width: 40px; height: 40px; }
+    .site-brand-title { font-size: 0.88rem; letter-spacing: 0.09em; }
+    .site-brand-sub { font-size: 0.54rem; }
+  }
+
+  .site-header-actions { display: flex; align-items: center; gap: 0.45rem; flex: none; }
+  @media (min-width: 640px) { .site-header-actions { gap: 0.6rem; } }
+
+  .trip-trigger {
+    display: inline-flex; align-items: center; gap: 0.45rem; height: 40px; padding: 0 0.55rem 0 0.7rem;
+    border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.055); color: rgba(250, 248, 243, 0.9);
+    font-size: 0.72rem; font-weight: 500; white-space: nowrap;
+    transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+  }
+  .trip-trigger:hover { background: rgba(255, 255, 255, 0.1); border-color: rgba(255, 255, 255, 0.24); }
+  .trip-trigger:active { transform: scale(0.97); }
+  .trip-trigger-label { display: none; }
+  @media (min-width: 640px) { .trip-trigger { height: 42px; padding: 0 0.7rem 0 0.9rem; gap: 0.5rem; font-size: 0.76rem; } .trip-trigger-label { display: inline; } }
+  .trip-count {
+    display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 5px;
+    border-radius: 999px; background: linear-gradient(135deg, #E27A35, #C85F1F); color: #fff;
+    font-family: "JetBrains Mono", monospace; font-size: 0.63rem; font-weight: 600;
+    box-shadow: 0 6px 14px -6px rgba(217, 107, 39, 0.7);
+  }
+  .header-wa {
+    display: none; align-items: center; height: 42px; padding: 0 1rem; border-radius: 999px;
+    background: linear-gradient(135deg, #E27A35, #C85F1F); color: #fff; font-size: 0.76rem; font-weight: 600;
+    box-shadow: 0 12px 26px -12px rgba(217, 107, 39, 0.7); text-decoration: none;
+    transition: filter 0.25s ease, transform 0.25s ease;
+  }
+  .header-wa:hover { filter: brightness(1.08); transform: translateY(-1px); }
+  @media (min-width: 1280px) { .header-wa { display: inline-flex; } }
+
+  .menu-toggle {
+    display: none; align-items: center; gap: 0.65rem; height: 42px; padding: 0 0.4rem; border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.035));
+    color: var(--ivory); cursor: pointer; flex: none;
+    transition: border-color 0.3s ease, background 0.3s ease, transform 0.3s ease;
+  }
+  .js .menu-toggle { display: inline-flex; }
+  .menu-toggle:hover { border-color: rgba(217, 107, 39, 0.6); background: rgba(217, 107, 39, 0.1); }
+  .menu-toggle:active { transform: scale(0.96); }
+  .menu-toggle-label {
+    display: none; font-family: "JetBrains Mono", monospace; font-size: 0.57rem; font-weight: 500;
+    letter-spacing: 0.18em; text-transform: uppercase; padding-left: 0.45rem;
+  }
+  @media (min-width: 640px) { .menu-toggle { padding: 0 0.42rem 0 0.7rem; gap: 0.7rem; } .menu-toggle-label { display: inline; } }
+  .menu-toggle-icon {
+    position: relative; width: 32px; height: 32px; border-radius: 999px; background: rgba(217, 107, 39, 0.17);
+    transition: background 0.3s ease;
+  }
+  .menu-toggle:hover .menu-toggle-icon { background: rgba(217, 107, 39, 0.3); }
+  .menu-toggle-icon span {
+    position: absolute; left: 50%; top: 50%; height: 1.5px; border-radius: 2px; background: #fff;
+    transition: width 0.35s cubic-bezier(0.16, 1, 0.3, 1), transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .menu-toggle-icon span:first-child { width: 13px; transform: translate(-50%, calc(-50% - 3px)); }
+  .menu-toggle-icon span:last-child { width: 9px; transform: translate(calc(-50% + 2px), calc(-50% + 3px)); }
+  .menu-toggle:hover .menu-toggle-icon span:first-child { width: 11px; transform: translate(calc(-50% - 1px), calc(-50% - 4px)); }
+  .menu-toggle:hover .menu-toggle-icon span:last-child { width: 13px; transform: translate(calc(-50% - 1px), calc(-50% + 4px)); }
+
+  /* Desktop chapter tabs */
+  .site-tabs {
+    position: relative; display: none; align-items: center; gap: 2px; padding: 4px; border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.1); background: rgba(255, 255, 255, 0.045);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  }
+  @media (min-width: 1024px) { .site-tabs { display: flex; } }
+  .site-tab {
+    position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 0.45rem; height: 38px;
+    padding: 0 0.82rem; border-radius: 999px; font-size: 0.78rem; font-weight: 600; color: rgba(242, 237, 225, 0.66);
+    text-decoration: none; white-space: nowrap; transition: color 0.25s ease;
+  }
+  .site-tab:hover { color: #fff; }
+  .site-tab[aria-current="page"] { color: #fff; }
+  .site-tab-num {
+    font-family: "JetBrains Mono", monospace; font-size: 0.55rem; letter-spacing: 0.06em;
+    color: rgba(242, 237, 225, 0.4); transition: color 0.25s ease;
+  }
+  .site-tab[aria-current="page"] .site-tab-num { color: rgba(255, 255, 255, 0.76); }
+  .site-tab-indicator {
+    position: absolute; z-index: 0; top: 4px; left: 0; width: 0; height: 38px; border-radius: 999px; opacity: 0;
+    background: linear-gradient(135deg, #E27A35 0%, #C85F1F 100%);
+    box-shadow: 0 12px 26px -10px rgba(217, 107, 39, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1), width 0.55s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease;
+    will-change: transform, width;
+  }
+  .site-tab-indicator.is-ready { opacity: 1; }
+
+  /* Floating mobile dock */
+  .mobile-dock {
+    position: fixed; left: 50%; bottom: calc(10px + env(safe-area-inset-bottom)); z-index: 40;
+    width: min(92vw, 440px); transform: translateX(-50%);
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2px; padding: 5px; border-radius: 24px;
+    background: rgba(9, 16, 13, 0.88);
+    backdrop-filter: blur(22px) saturate(160%); -webkit-backdrop-filter: blur(22px) saturate(160%);
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    box-shadow: 0 24px 54px -14px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  }
+  @media (min-width: 1024px) { .mobile-dock { display: none; } }
+  .dock-item {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.24rem;
+    height: 54px; border-radius: 19px; text-decoration: none;
+    font-family: "JetBrains Mono", monospace; font-size: 0.55rem; letter-spacing: 0.05em; text-transform: uppercase;
+    color: rgba(242, 237, 225, 0.54); transition: color 0.25s ease, background 0.35s ease, transform 0.2s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .dock-item svg { width: 18px; height: 18px; color: rgba(242, 237, 225, 0.62); transition: color 0.25s ease, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1); }
+  .dock-item:active { transform: scale(0.95); }
+  .dock-item[aria-current="page"] {
+    color: #fff; background: linear-gradient(135deg, rgba(217, 107, 39, 0.26), rgba(217, 107, 39, 0.08));
+    box-shadow: inset 0 0 0 1px rgba(217, 107, 39, 0.3);
+  }
+  .dock-item[aria-current="page"] svg { color: #F0A16A; transform: translateY(-1px); }
+
+  /* Page transition rule */
+  .page-rule {
+    position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; z-index: 3; pointer-events: none; opacity: 0;
+    transform-origin: left center;
+    background: linear-gradient(90deg, transparent 0%, #D96B27 16%, #FBE5D4 58%, #D96B27 84%, transparent 100%);
+  }
+  .page-rule.is-running { animation: page-rule-sweep 0.72s cubic-bezier(0.16, 1, 0.3, 1) both; }
+  @keyframes page-rule-sweep {
+    0% { transform: scaleX(0); opacity: 0; }
+    12% { opacity: 1; }
+    58% { transform: scaleX(0.8); opacity: 1; }
+    100% { transform: scaleX(1); opacity: 0; }
+  }
+
+  /* Page mastheads */
+  .page-masthead {
+    position: relative; isolation: isolate; overflow: hidden; display: flex; align-items: flex-end;
+    min-height: clamp(320px, 42vh, 430px); background: #0A1410; color: var(--ivory);
+  }
+  .page-masthead-bg { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; transform: scale(1.03); }
+  .page-masthead-shade {
+    position: absolute; inset: 0; z-index: -1;
+    background:
+      linear-gradient(90deg, rgba(9, 16, 13, 0.94) 0%, rgba(9, 16, 13, 0.72) 46%, rgba(9, 16, 13, 0.28) 100%),
+      linear-gradient(180deg, rgba(9, 16, 13, 0.52) 0%, transparent 32%, rgba(9, 16, 13, 0.9) 100%);
+  }
+  .page-masthead-inner {
+    position: relative; z-index: 1; width: 100%; max-width: 80rem; margin: 0 auto;
+    padding: 3rem 1rem 2rem;
+  }
+  @media (min-width: 640px) { .page-masthead-inner { padding: 4rem 1.5rem 2.6rem; } }
+  .page-crumb {
+    display: flex; align-items: center; flex-wrap: wrap; gap: 0.55rem; margin-bottom: clamp(1.8rem, 4vh, 3rem);
+    font-family: "JetBrains Mono", monospace; font-size: 0.58rem; letter-spacing: 0.17em; text-transform: uppercase;
+    color: rgba(250, 248, 243, 0.46);
+  }
+  .page-crumb a { color: rgba(250, 248, 243, 0.72); text-decoration: none; transition: color 0.25s ease; }
+  .page-crumb a:hover { color: #fff; }
+  .page-crumb span[aria-hidden="true"] { opacity: 0.4; }
+  .page-crumb [aria-current="page"] { color: #F0A16A; }
+  .page-masthead-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 2rem; }
+  .page-masthead-eyebrow {
+    display: flex; align-items: center; gap: 0.65rem; margin-bottom: 0.95rem;
+    font-family: "JetBrains Mono", monospace; font-size: 0.6rem; letter-spacing: 0.19em; text-transform: uppercase;
+    color: #F0A16A;
+  }
+  .page-masthead-eyebrow::before { content: ""; width: 30px; height: 1px; background: currentColor; }
+  .page-masthead-title {
+    margin: 0; font-family: "Syne", sans-serif; font-weight: 700; font-size: clamp(2.65rem, 6.4vw, 5.2rem);
+    line-height: 0.94; letter-spacing: -0.045em; color: #fff; text-wrap: balance;
+  }
+  .page-masthead-accent { font-family: "Playfair Display", Georgia, serif; font-style: italic; font-weight: 500; letter-spacing: -0.03em; color: #FBE5D4; }
+  .page-masthead-deck { margin-top: 1.1rem; max-width: 35rem; font-size: 0.95rem; line-height: 1.7; color: rgba(242, 237, 225, 0.8); }
+  @media (min-width: 768px) { .page-masthead-deck { font-size: 1.06rem; } }
+  .page-masthead-index {
+    display: none; align-items: flex-start; gap: 0.4rem; flex: none; padding-bottom: 0.25rem;
+    font-family: "Playfair Display", Georgia, serif; font-style: italic; font-weight: 600; font-size: clamp(5rem, 10vw, 8.4rem);
+    line-height: 0.72; letter-spacing: -0.07em; color: transparent; -webkit-text-stroke: 1px rgba(250, 248, 243, 0.3);
+  }
+  .page-masthead-index small {
+    margin-top: 0.35rem; font-family: "JetBrains Mono", monospace; font-style: normal; font-weight: 400;
+    font-size: 0.58rem; letter-spacing: 0.12em; color: rgba(250, 248, 243, 0.44); -webkit-text-stroke: 0;
+  }
+  @media (min-width: 640px) { .page-masthead-index { display: flex; } }
+
+  /* Safaris internal view switch */
+  .safari-switch-wrap {
+    position: sticky; top: var(--header-h); z-index: 30; padding: 0.9rem 1rem;
+    background: rgba(9, 16, 13, 0.9); backdrop-filter: blur(18px) saturate(140%); -webkit-backdrop-filter: blur(18px) saturate(140%);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08); scroll-margin-top: calc(var(--header-h) + 2px);
+  }
+  .safari-switch-inner { max-width: 80rem; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem; }
+  .safari-switch-label {
+    display: none; align-items: center; gap: 0.6rem; font-family: "JetBrains Mono", monospace;
+    font-size: 0.58rem; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(242, 237, 225, 0.46);
+  }
+  .safari-switch-label::before { content: ""; width: 24px; height: 1px; background: #6AB57B; }
+  @media (min-width: 640px) { .safari-switch-label { display: inline-flex; } }
+  .safari-seg {
+    position: relative; display: inline-flex; align-items: center; gap: 2px; padding: 4px; border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.1); background: rgba(255, 255, 255, 0.045);
+  }
+  .safari-seg-btn {
+    display: inline-flex; align-items: center; gap: 0.45rem; height: 38px; padding: 0 0.95rem; border: 0; border-radius: 999px;
+    background: transparent; color: rgba(242, 237, 225, 0.66); font-family: inherit; font-size: 0.76rem; font-weight: 600;
+    cursor: pointer; white-space: nowrap; transition: color 0.25s ease, background 0.35s ease, box-shadow 0.35s ease;
+  }
+  .safari-seg-btn:hover { color: #fff; }
+  .safari-seg-btn[aria-selected="true"] {
+    color: #fff; background: linear-gradient(135deg, #E27A35 0%, #C85F1F 100%);
+    box-shadow: 0 10px 24px -10px rgba(217, 107, 39, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  }
+  .safari-seg-count { font-family: "JetBrains Mono", monospace; font-size: 0.58rem; opacity: 0.68; }
+
+  /* Next chapter band */
+  .chapter-next { background: #070d0a; border-top: 1px solid rgba(255, 255, 255, 0.08); }
+  .chapter-next-link {
+    position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 1.25rem;
+    max-width: 80rem; margin: 0 auto; padding: 1.9rem 1rem; color: var(--ivory); text-decoration: none; overflow: hidden;
+  }
+  @media (min-width: 640px) { .chapter-next-link { padding: 2.4rem 1.5rem; } }
+  .chapter-next-link::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0;
+    background: linear-gradient(90deg, rgba(217, 107, 39, 0.18) 0%, rgba(217, 107, 39, 0.04) 42%, transparent 72%);
+    transition: opacity 0.45s ease;
+  }
+  .chapter-next-link:hover::before { opacity: 1; }
+  .chapter-next-body { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 0.35rem; min-width: 0; }
+  .chapter-next-label {
+    font-family: "JetBrains Mono", monospace; font-size: 0.58rem; letter-spacing: 0.19em; text-transform: uppercase;
+    color: #D96B27;
+  }
+  .chapter-next-title {
+    font-family: "Syne", sans-serif; font-weight: 700; font-size: clamp(1.55rem, 3.2vw, 2.45rem);
+    line-height: 1.05; letter-spacing: -0.035em; color: #fff; transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .chapter-next-link:hover .chapter-next-title { transform: translateX(7px); }
+  .chapter-next-sub { font-size: 0.78rem; color: rgba(242, 237, 225, 0.5); }
+  .chapter-next-arrow {
+    position: relative; z-index: 1; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.16); color: #FAF8F3; font-size: 1.15rem; flex: none;
+    transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), background 0.35s ease, border-color 0.35s ease;
+  }
+  .chapter-next-link:hover .chapter-next-arrow { background: #D96B27; border-color: #D96B27; transform: translateX(5px); }
+  @media (min-width: 640px) { .chapter-next-arrow { width: 56px; height: 56px; font-size: 1.3rem; } }
+
+  .fact-card {
+    transition: border-color 0.3s ease, transform 0.3s ease, background-color 0.3s ease;
+  }
+  .fact-card:hover { border-color: rgba(217, 107, 39, 0.55); transform: translateY(-2px); }
+  .fact-card-featured:hover { border-color: rgba(240, 161, 106, 0.7); }
+  .fact-title { text-wrap: balance; }
+
+  .fact-card { position: relative; }
+  .fact-card-interactive { cursor: pointer; }
+  .fact-card-interactive > a { pointer-events: none; }
+  .fact-card-interactive:hover .fact-card-cta-affordance,
+  .fact-card-interactive:focus-within .fact-card-cta-affordance { color: #F0A16A; }
+  .fact-card-trigger {
+    position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%;
+    padding: 0; border: 0; border-radius: inherit; background: transparent; cursor: pointer;
+  }
+  .fact-card-trigger:focus-visible { outline: 2px solid #F0A16A; outline-offset: 3px; }
+
+  .fact-modal {
+    position: fixed; inset: 0; width: calc(100% - 2rem); max-width: 48rem;
+    max-height: 88vh; max-height: min(88dvh, 54rem);
+    margin: auto; padding: 0; overflow: hidden; overscroll-behavior: contain;
+    border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 1.5rem;
+    background: #0B1612; color: var(--ivory);
+    box-shadow: 0 32px 90px -24px rgba(0, 0, 0, 0.88), 0 0 0 1px rgba(0, 0, 0, 0.35);
+  }
+  .fact-modal[open] { display: flex; flex-direction: column; }
+  .fact-modal::backdrop {
+    background: rgba(2, 6, 4, 0.78);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    overflow: hidden; overscroll-behavior: contain;
+  }
+  .fact-modal-shell { position: relative; display: flex; flex: 1 1 auto; flex-direction: column; min-height: 0; width: 100%; }
+  .fact-modal-media {
+    position: relative; flex: none; height: clamp(10rem, 26dvh, 16rem);
+    margin: 0; overflow: hidden; background: #07100C;
+  }
+  .fact-modal-media[hidden] { display: none; }
+  .fact-modal-media img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+  .fact-modal-caption {
+    position: absolute; inset: auto 0 0 0; display: flex; flex-wrap: wrap; align-items: flex-end;
+    justify-content: space-between; gap: 0.25rem 1rem;
+    padding: 2.2rem 1rem 0.75rem;
+    background: linear-gradient(to top, rgba(5, 11, 8, 0.94) 0%, rgba(5, 11, 8, 0.58) 58%, transparent 100%);
+    font-family: "JetBrains Mono", monospace; font-size: 0.61rem; line-height: 1.55; letter-spacing: 0.015em;
+    color: rgba(250, 248, 243, 0.86);
+  }
+  .fact-modal-caption-text { flex: 1 1 15rem; color: #fff; }
+  .fact-modal-credit { flex: 0 1 auto; color: rgba(250, 248, 243, 0.64); }
+  .fact-modal-credit[hidden] { display: none; }
+  .fact-modal-credit a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+  .fact-modal-credit a:hover { color: #F0A16A; }
+  .fact-modal-close-form { position: absolute; top: 0.75rem; right: 0.75rem; z-index: 4; margin: 0; }
+  .fact-modal-close {
+    display: grid; place-items: center; width: 48px; height: 48px; padding: 0;
+    border: 1px solid rgba(255, 255, 255, 0.24); border-radius: 999px;
+    background: rgba(7, 16, 12, 0.74); color: #FAF8F3; cursor: pointer;
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+  }
+  .fact-modal-close:hover { background: rgba(217, 107, 39, 0.94); border-color: rgba(240, 161, 106, 0.9); transform: scale(1.04); }
+  .fact-modal-close svg { display: block; width: 18px; height: 18px; }
+  .fact-modal-body {
+    flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain;
+    padding: clamp(1.15rem, 3vw, 1.9rem) clamp(1.15rem, 3vw, 2rem);
+    background:
+      radial-gradient(circle at 100% 0%, rgba(217, 107, 39, 0.13) 0%, transparent 38%),
+      linear-gradient(155deg, #0D1914 0%, #09100D 74%);
+    scrollbar-width: thin; scrollbar-color: rgba(217, 107, 39, 0.45) transparent;
+  }
+  .fact-modal-body:focus-visible { outline: 2px solid #F0A16A; outline-offset: -3px; }
+  .fact-modal-topline { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.4rem 1rem; }
+  .fact-modal-kicker { font-family: "JetBrains Mono", monospace; font-size: 0.62rem; letter-spacing: 0.18em; text-transform: uppercase; color: #F0A16A; }
+  .fact-modal-stat { font-family: "Syne", sans-serif; font-weight: 800; font-size: clamp(1.55rem, 4vw, 2.1rem); line-height: 1; color: #fff; }
+  .fact-modal-title {
+    margin-top: 0.55rem; font-family: "Syne", sans-serif; font-weight: 800;
+    font-size: clamp(1.55rem, 4.5vw, 2.35rem); line-height: 1.08; letter-spacing: -0.025em;
+    color: #fff; text-wrap: balance;
+  }
+  .fact-modal-lead { margin-top: 0.8rem; font-size: 0.975rem; line-height: 1.65; color: rgba(242, 237, 225, 0.88); }
+  .fact-modal-details { display: grid; gap: 0.7rem; margin-top: 0.85rem; }
+  .fact-modal-details p { font-size: 0.875rem; line-height: 1.7; color: rgba(242, 237, 225, 0.72); }
+  .fact-modal-notes {
+    margin-top: 1.15rem; padding: 0.95rem 1rem;
+    border: 1px solid rgba(240, 161, 106, 0.2); border-radius: 1rem; background: rgba(255, 255, 255, 0.035);
+  }
+  .fact-modal-notes-label { font-family: "JetBrains Mono", monospace; font-size: 0.57rem; letter-spacing: 0.17em; text-transform: uppercase; color: #F0A16A; }
+  .fact-modal-notes ul { display: grid; gap: 0.4rem; margin-top: 0.55rem; }
+  .fact-modal-notes li { position: relative; padding-left: 1rem; font-size: 0.82rem; line-height: 1.55; color: rgba(242, 237, 225, 0.76); }
+  .fact-modal-notes li::before {
+    content: ""; position: absolute; left: 0; top: 0.58em; width: 5px; height: 5px;
+    border-radius: 999px; background: #D96B27;
+  }
+  .fact-modal-source {
+    margin-top: 0.8rem; font-family: "JetBrains Mono", monospace; font-size: 0.58rem;
+    line-height: 1.6; letter-spacing: 0.04em; color: rgba(242, 237, 225, 0.46);
+  }
+  .fact-modal-source[hidden] { display: none; }
+  .fact-modal-footer {
+    display: flex; margin-top: 1.15rem; padding-top: 1rem; border-top: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  .fact-modal-cta {
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.55rem;
+    width: 100%; min-height: 46px; padding: 0.65rem 1.2rem; border-radius: 999px;
+    background: linear-gradient(135deg, #E27A35, #C85F1F); color: #fff;
+    font-size: 0.78rem; font-weight: 700; text-decoration: none;
+    box-shadow: 0 14px 28px -16px rgba(217, 107, 39, 0.8);
+    transition: transform 0.25s ease, filter 0.25s ease;
+  }
+  .fact-modal-cta:hover { filter: brightness(1.08); transform: translateY(-1px); }
+  @media (min-width: 480px) { .fact-modal-cta { width: auto; } }
+  @media (max-width: 639px) {
+    .fact-modal { width: calc(100% - 1.25rem); border-radius: 1.25rem; }
+    .fact-modal-media { height: clamp(9rem, 24dvh, 13rem); }
+    .fact-modal-caption { padding: 1.7rem 0.85rem 0.65rem; font-size: 0.58rem; }
+    .fact-modal-body { padding: 1.05rem 1rem 1.15rem; }
+  }
+  @media (max-height: 560px) {
+    .fact-modal-media { height: 8.5rem; }
+    .fact-modal-body { padding-top: 1rem; }
+  }
+
+  .faq-item {
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 1rem;
+    background: rgba(15, 26, 21, 0.72);
+    transition: border-color 0.25s ease, background-color 0.25s ease;
+  }
+  .faq-item[open] { border-color: rgba(217, 107, 39, 0.45); background: #0F1A15; }
+  .faq-trigger {
+    display: flex; align-items: flex-start; gap: 0.85rem;
+    min-height: 56px; padding: 1rem 1.15rem;
+    list-style: none; cursor: pointer; border-radius: 1rem;
+    color: #FAF8F3; font-size: 0.92rem; font-weight: 600; line-height: 1.45;
+  }
+  .faq-trigger::-webkit-details-marker { display: none; }
+  .faq-trigger:hover { color: #fff; }
+  .faq-chevron {
+    width: 1rem; height: 1rem; flex: none; margin-top: 0.18rem; color: #F0A16A;
+    transition: transform 0.25s ease;
+  }
+  .faq-item[open] .faq-chevron { transform: rotate(180deg); }
+  .faq-answer { padding: 0 1.15rem 1.15rem 3rem; }
+  .faq-answer p { font-size: 0.875rem; line-height: 1.7; color: rgba(242, 237, 225, 0.78); }
+  .faq-answer a { color: #FAF8F3; text-decoration: underline; text-underline-offset: 3px; }
+  .faq-answer a:hover { color: #F0A16A; }
+  @supports (interpolate-size: allow-keywords) {
+    .faq-item::details-content {
+      interpolate-size: allow-keywords;
+      overflow: clip;
+      contain: layout;
+    }
+    .faq-item:not([open])::details-content { block-size: 0; }
+    @media (prefers-reduced-motion: no-preference) {
+      .faq-item::details-content {
+        transition-property: block-size, content-visibility, display;
+        transition-duration: 0.28s;
+        transition-timing-function: ease-out;
+        transition-behavior: allow-discrete;
+      }
+    }
+  }
+  @media (max-width: 639px) {
+    .faq-trigger { padding: 0.95rem 1rem; gap: 0.75rem; }
+    .faq-answer { padding: 0 1rem 1rem 2.75rem; }
+  }
+
+  /* Safari field guide: weather iframe and animal fact cards */
+  .weather-frame {
+    position: relative;
+    height: clamp(300px, 46vw, 460px);
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 1rem;
+    background: #07100C;
+  }
+  .weather-frame iframe { display: block; width: 100%; height: 100%; border: 0; }
+  .weather-frame iframe:focus-visible { outline: 3px solid #F0A16A; outline-offset: -3px; }
+
+  .animal-card {
+    position: relative;
+    transition-property: border-color, background-color;
+    transition-duration: 0.3s;
+    transition-timing-function: ease;
+  }
+  .animal-card-interactive { cursor: pointer; }
+  .animal-card-interactive a { pointer-events: none; }
+  .animal-card:hover,
+  .animal-card:focus-within {
+    border-color: rgba(217, 107, 39, 0.55);
+    background-color: rgba(15, 26, 21, 0.86);
+  }
+  .animal-card-media {
+    position: relative;
+    flex: none;
+    margin: 0;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border-radius: 1rem 1rem 0 0;
+    background: #07100C;
+  }
+  .animal-card-media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 58%;
+  }
+  .animal-card-body {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    padding: 1.15rem 1.2rem 1.25rem;
+  }
+  .animal-card-kicker {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.61rem;
+    line-height: 1.4;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #F0A16A;
+  }
+  .animal-card-title {
+    margin-top: 0.45rem;
+    font-family: "Syne", sans-serif;
+    font-weight: 700;
+    font-size: 1.25rem;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    color: #fff;
+    text-wrap: balance;
+  }
+  .animal-card-text {
+    margin-top: 0.55rem;
+    font-size: 0.875rem;
+    line-height: 1.65;
+    color: rgba(242, 237, 225, 0.72);
+  }
+  .animal-card-cta {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    gap: 0.35rem;
+    margin-top: auto;
+    padding-top: 1rem;
+    font-size: 0.74rem;
+    font-weight: 600;
+    line-height: 1.4;
+    color: #FAF8F3;
+    text-decoration: underline;
+    text-decoration-color: rgba(217, 107, 39, 0.7);
+    text-underline-offset: 4px;
+    transition: color 0.25s ease;
+  }
+  .animal-card-interactive:hover .animal-card-cta,
+  .animal-card-interactive:focus-within .animal-card-cta { color: #F0A16A; }
+  @media (prefers-reduced-motion: no-preference) {
+    .animal-card { transition-property: border-color, background-color, transform; }
+    .animal-card:hover { transform: translateY(-3px); }
+    .animal-card-media img {
+      transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .animal-card:hover .animal-card-media img,
+    .animal-card:focus-within .animal-card-media img { transform: scale(1.045); }
+  }
+  @media (max-width: 639px) {
+    .animal-card-body { padding: 1.05rem 1rem 1.15rem; }
+  }
+
+  /* ============================== PREMIUM MENU ============================== */
+  .site-menu {
+    position: fixed; inset: 0; width: 100vw; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0;
+    border: 0; background: transparent; color: var(--ivory); overflow: hidden;
+  }
+  .site-menu[open] { display: block; }
+  .site-menu::backdrop { background: #020604; opacity: 0.72; }
+
+  .site-menu-scroller {
+    display: grid; grid-template-columns: 100% 100%; width: 100vw; height: 100vh; height: 100dvh;
+    overflow-x: scroll; overflow-y: hidden; overscroll-behavior: none; scrollbar-width: none;
+    scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;
+  }
+  .site-menu-scroller::-webkit-scrollbar { display: none; }
+  @media (prefers-reduced-motion: no-preference) { .site-menu-scroller { scroll-behavior: smooth; } html:not(.js) { scroll-behavior: smooth; } }
+
+  .site-menu-sheet {
+    grid-column: 1; grid-row: 1; width: 100vw; height: 100vh; height: 100dvh; overflow: hidden;
+    display: grid; grid-template-columns: minmax(0, 46%) minmax(0, 54%); scroll-snap-align: start; background: #0A1410;
+  }
+  .site-menu-spacer {
+    grid-column: 2; grid-row: 1; width: 100vw; height: 100vh; height: 100dvh;
+    scroll-snap-align: end;
+  }
+
+  .site-menu-visual { position: relative; min-width: 0; min-height: 0; overflow: hidden; background: #060c09; isolation: isolate; }
+  .menu-preview {
+    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.06);
+    transition: opacity 0.75s ease, transform 1.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .menu-preview.is-active { opacity: 1; transform: scale(1); }
+  .site-menu.is-open .menu-preview.is-active { animation: menu-preview-drift 13s ease-in-out infinite alternate; }
+  @keyframes menu-preview-drift {
+    from { transform: scale(1.01) translate3d(0, 0, 0); }
+    to { transform: scale(1.07) translate3d(-1.2%, -1%, 0); }
+  }
+  .menu-visual-shade {
+    position: absolute; inset: 0; z-index: 1;
+    background:
+      linear-gradient(180deg, rgba(5, 11, 8, 0.64) 0%, rgba(5, 11, 8, 0.06) 32%, rgba(5, 11, 8, 0.78) 100%),
+      linear-gradient(90deg, rgba(5, 11, 8, 0.22) 0%, transparent 42%, rgba(9, 16, 13, 0.78) 100%);
+  }
+  .menu-visual-content {
+    position: relative; z-index: 2; height: 100%; display: flex; flex-direction: column;
+    justify-content: space-between; padding: clamp(1.25rem, 3vw, 2.5rem);
+  }
+  .menu-visual-brand {
+    display: flex; align-items: center; gap: 0.75rem; font-family: "JetBrains Mono", monospace;
+    font-size: 0.58rem; line-height: 1.65; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(250, 248, 243, 0.88);
+  }
+  .menu-visual-brand img {
+    width: 34px; height: 34px; border-radius: 10px; flex: none; object-fit: cover;
+    border: 1px solid rgba(255, 255, 255, 0.2); background: rgba(9, 16, 13, 0.42);
+  }
+  .menu-visual-brand small { display: block; font-size: 0.51rem; letter-spacing: 0.14em; color: #F0A16A; }
+  .menu-visual-quote { max-width: 27rem; }
+  .menu-visual-kicker {
+    display: inline-flex; align-items: center; gap: 0.55rem; font-family: "JetBrains Mono", monospace;
+    font-size: 0.57rem; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(250, 248, 243, 0.74);
+  }
+  .menu-visual-kicker::before { content: ""; width: 28px; height: 1px; background: var(--ember); }
+  .menu-visual-quote p {
+    margin-top: 0.9rem; font-family: "Playfair Display", Georgia, serif; font-size: clamp(1.9rem, 3.2vw, 3rem);
+    line-height: 1.02; letter-spacing: -0.025em; color: #fff;
+  }
+  .menu-visual-quote em { display: block; font-weight: 600; color: #FBE5D4; }
+
+  .site-menu-panel {
+    position: relative; min-width: 0; min-height: 0; overflow-y: auto; overscroll-behavior: contain;
+    display: flex; flex-direction: column; padding: clamp(1.25rem, 3.4vw, 2.9rem);
+    background:
+      radial-gradient(circle at 100% 0%, rgba(217, 107, 39, 0.15) 0%, transparent 34%),
+      linear-gradient(155deg, #0D1914 0%, #09100D 62%);
+  }
+  .site-menu-panel::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0.38;
+    background-image: radial-gradient(rgba(75, 154, 93, 0.2) 1px, transparent 1px); background-size: 26px 26px;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 28%, transparent 78%);
+    mask-image: linear-gradient(to bottom, transparent 0%, #000 28%, transparent 78%);
+  }
+  .site-menu-top, .menu-primary, .menu-details, .site-menu-foot { position: relative; z-index: 1; }
+  .site-menu-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; margin-bottom: 0.8rem; }
+  .menu-kicker { font-family: "JetBrains Mono", monospace; font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ember); }
+  .menu-count { display: flex; align-items: baseline; gap: 0.4rem; margin-top: 0.4rem; font-family: "JetBrains Mono", monospace; font-size: 0.66rem; letter-spacing: 0.08em; color: rgba(250, 248, 243, 0.42); }
+  .menu-count #menuActiveIndex { font-family: "Playfair Display", Georgia, serif; font-style: italic; font-size: 1.6rem; line-height: 1; letter-spacing: 0; color: #FBE5D4; }
+  .menu-close {
+    position: relative; width: 46px; height: 46px; flex: none; display: grid; place-items: center; cursor: pointer;
+    border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.16); background: rgba(255, 255, 255, 0.045); color: #FAF8F3;
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), background 0.3s ease, border-color 0.3s ease;
+  }
+  .menu-close:hover { background: rgba(217, 107, 39, 0.18); border-color: rgba(217, 107, 39, 0.55); transform: rotate(90deg); }
+  .menu-close-lines { position: relative; width: 16px; height: 16px; }
+  .menu-close-lines span { position: absolute; left: 0; right: 0; top: 50%; height: 1.5px; border-radius: 2px; background: currentColor; }
+  .menu-close-lines span:first-child { transform: rotate(45deg); }
+  .menu-close-lines span:last-child { transform: rotate(-45deg); }
+
+  .menu-primary { display: flex; flex-direction: column; }
+  .menu-link {
+    display: grid; grid-template-columns: 2.1rem minmax(0, 1fr) auto; align-items: center; gap: 0.4rem;
+    padding: clamp(0.72rem, 1.7vh, 1.08rem) 0; border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    color: rgba(250, 248, 243, 0.74); text-decoration: none; opacity: 0; transform: translateY(20px);
+    transition:
+      opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0s,
+      transform 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0s,
+      color 0.25s ease 0s;
+  }
+  .site-menu.is-open .menu-link {
+    opacity: 1; transform: translateY(0);
+    transition-delay: calc(90ms + var(--i, 0) * 65ms), calc(90ms + var(--i, 0) * 65ms), 0s;
+  }
+  .menu-link-index { align-self: start; padding-top: 0.45rem; font-family: "JetBrains Mono", monospace; font-size: 0.62rem; letter-spacing: 0.08em; color: rgba(240, 161, 106, 0.72); transition: color 0.25s ease; }
+  .menu-link-title {
+    display: block; font-family: "Playfair Display", Georgia, serif; font-weight: 600; font-size: clamp(1.9rem, 3.35vw, 3rem);
+    line-height: 0.98; letter-spacing: -0.03em; color: inherit;
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), color 0.25s ease;
+  }
+  .menu-link-sub { display: block; margin-top: 0.4rem; font-size: 0.68rem; font-weight: 500; letter-spacing: 0.11em; text-transform: uppercase; color: rgba(250, 248, 243, 0.44); transition: color 0.25s ease; }
+  .menu-link-arrow { font-size: 1.3rem; color: rgba(250, 248, 243, 0.35); opacity: 0; transform: translateX(-8px); transition: opacity 0.3s ease, transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), color 0.3s ease; }
+  .menu-link:hover, .menu-link:focus-visible { color: #fff; }
+  .menu-link:hover .menu-link-title, .menu-link:focus-visible .menu-link-title { transform: translateX(7px); color: #fff; }
+  .menu-link:hover .menu-link-sub, .menu-link:focus-visible .menu-link-sub { color: rgba(250, 248, 243, 0.7); }
+  .menu-link:hover .menu-link-arrow, .menu-link:focus-visible .menu-link-arrow { opacity: 1; transform: translateX(0); color: #F0A16A; }
+  .menu-link[aria-current="page"] .menu-link-title { font-style: italic; color: #FBE5D4; }
+  .menu-link[aria-current="page"] .menu-link-index { color: var(--ember); }
+  .menu-link[aria-current="page"] .menu-link-arrow { opacity: 1; transform: none; color: var(--ember); }
+
+  .menu-details { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 1.5rem; margin-top: 1.45rem; }
+  .menu-label { margin-bottom: 0.65rem; font-family: "JetBrains Mono", monospace; font-size: 0.55rem; letter-spacing: 0.19em; text-transform: uppercase; color: rgba(250, 248, 243, 0.37); }
+  .menu-quick-links { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+  .menu-quick-links a {
+    display: inline-flex; align-items: center; gap: 0.4rem; height: 34px; padding: 0 0.8rem; border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.12); background: rgba(255, 255, 255, 0.035);
+    font-size: 0.69rem; font-weight: 500; color: rgba(250, 248, 243, 0.76); text-decoration: none;
+    transition: border-color 0.25s ease, background 0.25s ease, color 0.25s ease;
+  }
+  .menu-quick-links a:hover { color: #fff; border-color: rgba(217, 107, 39, 0.55); background: rgba(217, 107, 39, 0.12); }
+  .menu-quick-links a span { font-family: "JetBrains Mono", monospace; font-size: 0.55rem; letter-spacing: 0.06em; text-transform: uppercase; color: #F0A16A; }
+  .menu-contact a { display: block; font-size: 0.78rem; line-height: 1.85; color: rgba(250, 248, 243, 0.82); text-decoration: none; transition: color 0.25s ease; }
+  .menu-contact a:hover { color: #F0A16A; }
+
+  .site-menu-foot { margin-top: auto; padding-top: 1.45rem; }
+  .menu-ctas { display: grid; grid-template-columns: 1fr 1fr; gap: 0.65rem; }
+  .menu-cta {
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.55rem; height: 48px; padding: 0 1rem;
+    border: 0; border-radius: 999px; font-family: inherit; font-size: 0.75rem; font-weight: 700; white-space: nowrap;
+    text-decoration: none; cursor: pointer;
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease, filter 0.3s ease;
+  }
+  .menu-cta:hover { transform: translateY(-2px); }
+  .menu-cta-light { background: #FAF8F3; color: #09100D; box-shadow: 0 12px 30px -14px rgba(250, 248, 243, 0.5); }
+  .menu-cta-ember { background: linear-gradient(135deg, #E27A35, #C85F1F); color: #fff; box-shadow: 0 14px 30px -14px rgba(217, 107, 39, 0.75); }
+  .menu-cta-ember:hover { filter: brightness(1.08); }
+  .menu-cta-badge { display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px; background: rgba(9, 16, 13, 0.1); font-family: "JetBrains Mono", monospace; font-size: 0.62rem; font-weight: 600; }
+  .menu-footnote { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.4rem 1rem; margin-top: 0.95rem; font-family: "JetBrains Mono", monospace; font-size: 0.53rem; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(250, 248, 243, 0.36); }
+
+  @media (max-width: 899px) {
+    .site-menu-sheet { grid-template-columns: 1fr; grid-template-rows: minmax(154px, 23vh) minmax(0, 1fr); }
+    .site-menu-visual { min-height: 154px; }
+    .menu-visual-content { padding: 1.1rem 1.25rem 0.95rem; }
+    .menu-visual-brand { gap: 0.6rem; font-size: 0.52rem; }
+    .menu-visual-brand img { width: 30px; height: 30px; border-radius: 9px; }
+    .menu-visual-brand small { font-size: 0.45rem; }
+    .menu-visual-kicker { font-size: 0.5rem; }
+    .menu-visual-quote p { margin-top: 0.4rem; font-size: clamp(1.32rem, 5.8vw, 1.7rem); }
+    .menu-visual-quote em { display: inline; }
+    .site-menu-panel { padding: 0.95rem 1.25rem 1.35rem; }
+    .site-menu-top { margin-bottom: 0.3rem; align-items: center; }
+    .menu-count { display: none; }
+    .menu-close { width: 42px; height: 42px; }
+    .menu-link { grid-template-columns: 1.8rem minmax(0, 1fr) auto; padding: 0.7rem 0; }
+    .menu-link-title { font-size: clamp(1.55rem, 7vw, 2.05rem); }
+    .menu-link-sub { margin-top: 0.24rem; font-size: 0.59rem; letter-spacing: 0.09em; }
+    .menu-link-index { padding-top: 0.32rem; }
+    .menu-details { grid-template-columns: 1fr; gap: 1rem; margin-top: 1.05rem; }
+    .menu-contact { display: grid; grid-template-columns: 1fr 1fr; column-gap: 1rem; }
+    .menu-contact .menu-label { grid-column: 1 / -1; }
+    .site-menu-foot { padding-top: 1.1rem; }
+    .menu-cta { height: 46px; font-size: 0.72rem; }
+  }
+  @media (max-width: 380px) {
+    .site-menu-panel { padding-left: 1rem; padding-right: 1rem; }
+    .menu-link-title { font-size: 1.5rem; }
+    .menu-cta { font-size: 0.68rem; padding: 0 0.65rem; }
+  }
+
+  /* Scroll-snap drawer backdrop, driven by the horizontal swipe position. */
+  @supports (animation-timeline: scroll()) {
+    @property --menu-backdrop {
+      syntax: "<number>";
+      inherits: true;
+      initial-value: 1;
+    }
+    .site-menu {
+      timeline-scope: --menu-swipe;
+      animation: menu-backdrop-fade linear both;
+      animation-timeline: --menu-swipe;
+    }
+    .site-menu-scroller { scroll-timeline: --menu-swipe x; }
+    .site-menu::backdrop { opacity: var(--menu-backdrop, 0.72); }
+    @keyframes menu-backdrop-fade {
+      0% { --menu-backdrop: 0.82; }
+      100% { --menu-backdrop: 0; }
+    }
+  }
+
+  /* View Transitions: old page lifts away, new page opens underneath the header. */
+  ::view-transition { background: #09100D; pointer-events: none; }
+  ::view-transition-old(root), ::view-transition-new(root) { mix-blend-mode: normal; width: 100%; height: 100%; }
+  ::view-transition-old(root) { animation: site-page-out 0.3s cubic-bezier(0.4, 0, 1, 1) both; }
+  ::view-transition-new(root) { animation: site-page-in 0.56s cubic-bezier(0.16, 1, 0.3, 1) 0.08s both; }
+  @keyframes site-page-out {
+    from { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+    to { opacity: 0; transform: translateY(-14px) scale(0.995); filter: blur(4px); }
+  }
+  @keyframes site-page-in {
+    from { opacity: 0; transform: translateY(26px) scale(1.006); filter: blur(6px); }
+    to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+  }
+
+  @media (forced-colors: active) {
+    .site-tab-indicator { display: none; }
+    .site-tab[aria-current="page"], .dock-item[aria-current="page"], .menu-link[aria-current="page"], .safari-seg-btn[aria-selected="true"] {
+      outline: 2px solid Highlight; outline-offset: -2px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+    .menu-link { opacity: 1 !important; transform: none !important; }
+    .page-rule { display: none; }
+    ::view-transition-group(*), ::view-transition-image-pair(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+  }
+</style>
 </head>
 
-<body class="font-sans antialiased selection:bg-ember selection:text-white pb-20 md:pb-0">
+<body class="font-sans antialiased selection:bg-ember selection:text-white site-body">
   <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-ember focus:text-white focus:rounded-lg">Skip to content</a>
+  <div id="route-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
 
   <!-- TOP TELEMETRY BAR -->
   <div class="hidden md:flex items-center justify-between px-6 py-2 text-xs font-mono bg-basecamp-950 border-b border-white/10 text-savannah-200/80">
@@ -104,41 +959,157 @@
     </div>
   </div>
 
-  <!-- STICKY APP NAVBAR -->
-  <header class="sticky top-0 z-40 glass border-b border-white/10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-      <a href="#top" class="flex items-center gap-3 group">
-        <img src="favicon.svg" alt="Tehillah Travels" class="w-9 h-9 rounded-lg ring-1 ring-white/15 group-hover:scale-105 transition" />
-        <div>
-          <div class="font-display font-bold tracking-wider text-sm sm:text-base text-white leading-none">TEHILLAH TRAVELS</div>
-          <div class="font-mono text-[10px] tracking-widest text-emeraldbrand-light uppercase mt-1">Uganda Expeditions & Lodge</div>
-        </div>
+  <!-- PERSISTENT APP BAR -->
+  <header id="site-header" class="site-header">
+    <div class="site-header-inner">
+      <a href="#home" class="site-brand" aria-label="Tehillah Travels — home">
+        <img src="favicon.svg" alt="" class="site-brand-mark" width="40" height="40" />
+        <span class="site-brand-copy">
+          <span class="site-brand-title">TEHILLAH TRAVELS</span>
+          <span class="site-brand-sub">Uganda Expeditions &amp; Lodge</span>
+        </span>
       </a>
 
-      <nav class="hidden lg:flex items-center gap-1 bg-white/5 p-1 rounded-full border border-white/10 text-sm">
-        <a href="#expeditions" class="px-4 py-1.5 rounded-full hover:bg-white/10 text-savannah-100 transition">Safaris</a>
-        <a href="#rwenzori" class="px-4 py-1.5 rounded-full hover:bg-white/10 text-savannah-100 transition">Rwenzori Lab</a>
-        <a href="#lodge" class="px-4 py-1.5 rounded-full hover:bg-white/10 text-savannah-100 transition">Kakyeera Lodge</a>
-        <a href="#gallery" class="px-4 py-1.5 rounded-full hover:bg-white/10 text-savannah-100 transition">Gallery (15)</a>
-        <a href="#about" class="px-4 py-1.5 rounded-full hover:bg-white/10 text-savannah-100 transition">Contact</a>
+      <nav class="site-tabs" aria-label="Primary navigation">
+        <span class="site-tab-indicator" aria-hidden="true"></span>
+        <a href="#home" class="site-tab" data-page-link="home" aria-current="page"><span class="site-tab-num">01</span><span>Home</span></a>
+        <a href="#safaris" class="site-tab" data-page-link="safaris"><span class="site-tab-num">02</span><span>Safaris &amp; Treks</span></a>
+        <a href="#lodge" class="site-tab" data-page-link="lodge"><span class="site-tab-num">03</span><span>Lodge</span></a>
+        <a href="#about" class="site-tab" data-page-link="about"><span class="site-tab-num">04</span><span>About</span></a>
       </nav>
 
-      <div class="flex items-center gap-2.5">
-        <button onclick="openTripDrawer()" class="relative flex items-center gap-2 px-3.5 py-2 rounded-full bg-white/10 hover:bg-white/15 border border-white/15 text-xs sm:text-sm font-medium transition">
-          <svg class="w-4 h-4 text-ember" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/></svg>
-          <span>My Trip</span>
-          <span id="tripCountBadge" class="px-1.5 py-0.5 text-[11px] font-mono font-bold rounded-full bg-ember text-white">0</span>
+      <div class="site-header-actions">
+        <button type="button" onclick="openTripDrawer()" class="trip-trigger" aria-label="Open My Trip planner">
+          <svg class="w-4 h-4 text-ember" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/></svg>
+          <span class="trip-trigger-label">My Trip</span>
+          <span id="tripCountBadge" class="trip-count">0</span>
         </button>
-        <a href="https://wa.me/256774147056?text=Hello%20Tehillah%20Travels%2C%20I%27d%20like%20to%20plan%20a%20Uganda%20adventure." target="_blank" rel="noopener" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-full bg-ember hover:bg-ember-hover text-white text-sm font-semibold shadow-lg shadow-ember/20 transition">
+        <a href="https://wa.me/256774147056?text=Hello%20Tehillah%20Travels%2C%20I%27d%20like%20to%20plan%20a%20Uganda%20adventure." target="_blank" rel="noopener" class="header-wa">
           Plan via WhatsApp
         </a>
+        <button id="menu-toggle" type="button" class="menu-toggle" aria-label="Open menu" aria-haspopup="dialog" aria-controls="site-menu" aria-expanded="false">
+          <span class="menu-toggle-label" aria-hidden="true">Menu</span>
+          <span class="menu-toggle-icon" aria-hidden="true"><span></span><span></span></span>
+        </button>
       </div>
     </div>
+    <div id="page-rule" class="page-rule" aria-hidden="true"></div>
   </header>
 
-  <main id="main-content">
+  <!-- FULL-SCREEN SWIPE MENU -->
+  <dialog id="site-menu" class="site-menu" aria-labelledby="site-menu-title" aria-modal="true">
+    <div class="site-menu-scroller" data-menu-scroller>
+      <div class="site-menu-sheet">
+        <div class="site-menu-visual" aria-hidden="true">
+          <img class="menu-preview is-active" data-menu-preview="home" src="assets/images/safaris/rwenzori-hero.jpg" alt="" width="1200" height="800" decoding="async" />
+          <img class="menu-preview" data-menu-preview="safaris" src="assets/images/safaris/queen-elizabeth.jpg" alt="" width="1200" height="800" loading="lazy" decoding="async" />
+          <img class="menu-preview" data-menu-preview="lodge" src="assets/images/lodge/1200x800/lodge-view.jpg" alt="" width="1200" height="800" loading="lazy" decoding="async" />
+          <img class="menu-preview" data-menu-preview="about" src="assets/images/about-hero.jpg" alt="" width="1200" height="800" loading="lazy" decoding="async" />
+          <div class="menu-visual-shade"></div>
+          <div class="menu-visual-content">
+            <div class="menu-visual-brand">
+              <img src="favicon.svg" alt="" width="34" height="34" />
+              <span>Tehillah Travels<small>Lake Kakyeera Peninsula · Uganda</small></span>
+            </div>
+            <div class="menu-visual-quote" data-menu-quote="home">
+              <span class="menu-visual-kicker">Where the savannah meets the water</span>
+              <p>Uganda,<em>unfiltered.</em></p>
+            </div>
+            <div class="menu-visual-quote" data-menu-quote="safaris" hidden>
+              <span class="menu-visual-kicker">Curated journeys across the Pearl of Africa</span>
+              <p>Nine routes.<em>One wild country.</em></p>
+            </div>
+            <div class="menu-visual-quote" data-menu-quote="lodge" hidden>
+              <span class="menu-visual-kicker">Farm life, quiet lake, unfenced wildlife</span>
+              <p>Wake wild.<em>Stay slow.</em></p>
+            </div>
+            <div class="menu-visual-quote" data-menu-quote="about" hidden>
+              <span class="menu-visual-kicker">Fourteen years of Ugandan hospitality</span>
+              <p>Rooted here.<em>Ready for you.</em></p>
+            </div>
+          </div>
+        </div>
 
-    <!-- HERO COMMAND CENTER -->
+        <div class="site-menu-panel">
+          <div class="site-menu-top">
+            <div>
+              <h2 id="site-menu-title" class="menu-kicker">Explore Tehillah</h2>
+              <div class="menu-count" aria-hidden="true"><span id="menuActiveIndex">01</span><span>/ 04</span></div>
+            </div>
+            <button type="button" class="menu-close" data-menu-close aria-label="Close menu">
+              <span class="menu-close-lines" aria-hidden="true"><span></span><span></span></span>
+            </button>
+          </div>
+
+          <nav class="menu-primary" aria-label="Chapters">
+            <a href="#home" class="menu-link" data-menu-link="home" style="--i:0" aria-current="page">
+              <span class="menu-link-index">01</span>
+              <span><span class="menu-link-title">Home</span><span class="menu-link-sub">The atlas &amp; the wild</span></span>
+              <span class="menu-link-arrow" aria-hidden="true">→</span>
+            </a>
+            <a href="#safaris" class="menu-link" data-menu-link="safaris" style="--i:1">
+              <span class="menu-link-index">02</span>
+              <span><span class="menu-link-title">Safaris &amp; Treks</span><span class="menu-link-sub">Savannah odysseys &amp; Rwenzori summits</span></span>
+              <span class="menu-link-arrow" aria-hidden="true">→</span>
+            </a>
+            <a href="#lodge" class="menu-link" data-menu-link="lodge" style="--i:2">
+              <span class="menu-link-index">03</span>
+              <span><span class="menu-link-title">Kakyeera Lodge</span><span class="menu-link-sub">Cottages, farm &amp; lake encounters</span></span>
+              <span class="menu-link-arrow" aria-hidden="true">→</span>
+            </a>
+            <a href="#about" class="menu-link" data-menu-link="about" style="--i:3">
+              <span class="menu-link-index">04</span>
+              <span><span class="menu-link-title">About &amp; Contact</span><span class="menu-link-sub">Guest stories &amp; direct concierge</span></span>
+              <span class="menu-link-arrow" aria-hidden="true">→</span>
+            </a>
+          </nav>
+
+          <div class="menu-details">
+            <div>
+              <div class="menu-label">Jump straight to</div>
+              <div class="menu-quick-links">
+                <a href="#expedition-map-section"><span>Atlas</span> Route map</a>
+                <a href="#uganda-facts"><span>Facts</span> Uganda field notes</a>
+                <a href="#faq"><span>FAQ</span> Good to know</a>
+                <a href="#expeditions"><span>Shop</span> Safari packages</a>
+                <a href="#rwenzori"><span>Trek</span> Rwenzori routes</a>
+                <a href="#cottages"><span>Stay</span> Cottages</a>
+                <a href="#gallery"><span>Look</span> Field gallery</a>
+                <a href="#enquiry-section"><span>Ask</span> Enquire</a>
+              </div>
+            </div>
+            <div class="menu-contact">
+              <div class="menu-label">Concierge</div>
+              <a href="tel:+256774147056">+256 774 147 056</a>
+              <a href="mailto:info@tehillahtravels.com">info@tehillahtravels.com</a>
+              <a href="https://wa.me/256774147056?text=Hello%20Tehillah%20Travels%2C%20I%27d%20like%20to%20plan%20a%20Uganda%20adventure." target="_blank" rel="noopener">WhatsApp the basecamp</a>
+            </div>
+          </div>
+
+          <div class="site-menu-foot">
+            <div class="menu-ctas">
+              <button type="button" class="menu-cta menu-cta-light" data-menu-trip>
+                My Trip <span class="menu-cta-badge" data-menu-trip-count>0</span>
+              </button>
+              <a href="https://wa.me/256774147056?text=Hello%20Tehillah%20Travels%2C%20I%27d%20like%20to%20plan%20a%20Uganda%20adventure." target="_blank" rel="noopener" class="menu-cta menu-cta-ember">
+                Plan via WhatsApp <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+            <div class="menu-footnote">
+              <span>Lake Kakyeera Peninsula · Lyantonde</span>
+              <span>Mon–Sun · 07:00–20:00 EAT</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="site-menu-spacer" aria-hidden="true"></div>
+    </div>
+  </dialog>
+
+  <main id="main-content" tabindex="-1">
+   <div id="home" class="site-page" data-page="home">
+
+    <!-- HOME · CHAPTER 01 -->
     <section id="top" class="relative min-h-[86vh] flex items-end pb-12 pt-16 overflow-hidden">
       <div class="absolute inset-0 z-0">
         <img id="heroBackdrop" src="assets/images/safaris/rwenzori-hero.jpg" alt="Uganda Adventure" class="w-full h-full object-cover transition-opacity duration-700" />
@@ -158,7 +1129,7 @@
             <div id="heroEyebrow" class="font-mono text-xs tracking-[0.2em] uppercase text-emeraldbrand-light">
               WESTERN UGANDA · EQUATORIAL GLACIERS & SAVANNAH
             </div>
-            <h1 id="heroTitle" class="font-display text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-white leading-[1.02]">
+            <h1 id="heroTitle" data-page-heading tabindex="-1" class="font-display text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-white leading-[1.02]">
               Uganda. <span class="font-serif italic font-semibold text-ember-soft">Unfiltered.</span>
             </h1>
             <p id="heroSubtitle" class="text-base sm:text-lg text-savannah-100/85 max-w-xl leading-relaxed">
@@ -210,94 +1181,572 @@
       </div>
     </section>
 
-    <!-- SAFARIS EXPLORER -->
-    <section id="expeditions" class="py-20 bg-basecamp-900 topo-grid border-t border-white/10">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+    <!-- UGANDA ATLAS · HOME OVERVIEW -->
+    <section id="expedition-map-section" class="py-16 sm:py-20 bg-basecamp-950 text-white border-y border-white/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-6">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
           <div>
-            <span class="font-mono text-xs tracking-[0.2em] uppercase text-ember">Curated Safaris</span>
-            <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">Choose Your Ugandan Safari</h2>
-            <p class="text-savannah-200/75 mt-2 max-w-xl">Inspect full day-by-day itineraries, inclusions, and highlights—or pin multiple experiences into your custom trip planner.</p>
+            <div class="text-xs font-mono uppercase tracking-[0.2em] text-ember">Interactive Uganda Atlas</div>
+            <h2 class="font-serif text-3xl sm:text-4xl font-extrabold mt-1">Explore Our Routes &amp; Basecamp</h2>
+            <p class="text-sm text-white/70 mt-2 max-w-2xl">
+              Switch circuits to trace driving &amp; trekking corridors across Uganda—from Lake Kakyeera Peninsula to the glaciers of Margherita Peak (5,109m) and Kidepo Valley.
+            </p>
           </div>
 
-          <div class="flex flex-wrap gap-2">
-            <button onclick="filterSafaris('all')" data-cat="all" class="safari-pill px-4 py-2 rounded-full text-xs font-semibold bg-ember text-white transition">All Journeys</button>
-            <button onclick="filterSafaris('Day Excursion')" data-cat="Day Excursion" class="safari-pill px-4 py-2 rounded-full text-xs font-semibold bg-white/5 hover:bg-white/10 text-savannah-200 border border-white/10 transition">Day Excursions</button>
-            <button onclick="filterSafaris('Multi-Day Safari')" data-cat="Multi-Day Safari" class="safari-pill px-4 py-2 rounded-full text-xs font-semibold bg-white/5 hover:bg-white/10 text-savannah-200 border border-white/10 transition">Multi-Day Safaris</button>
-            <button onclick="filterSafaris('Signature Safari')" data-cat="Signature Safari" class="safari-pill px-4 py-2 rounded-full text-xs font-semibold bg-white/5 hover:bg-white/10 text-savannah-200 border border-white/10 transition">Signature Safaris</button>
+          <!-- Circuit / Layer Controls -->
+          <div class="flex flex-wrap gap-2" id="map-circuit-tabs">
+            <button type="button" data-map-circuit="all" class="map-circuit-btn px-3.5 py-2 rounded-full text-xs font-semibold bg-ember text-white transition">All Destinations</button>
+            <button type="button" data-map-circuit="western" class="map-circuit-btn px-3.5 py-2 rounded-full text-xs font-semibold bg-white/10 hover:bg-white/20 text-white transition">Western Circuit</button>
+            <button type="button" data-map-circuit="grand" class="map-circuit-btn px-3.5 py-2 rounded-full text-xs font-semibold bg-white/10 hover:bg-white/20 text-white transition">12-Day Grand Safari</button>
+            <button type="button" data-map-circuit="victoria" class="map-circuit-btn px-3.5 py-2 rounded-full text-xs font-semibold bg-white/10 hover:bg-white/20 text-white transition">Lake Victoria Day Trips</button>
           </div>
         </div>
 
-        <div id="safarisGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        <!-- Map + Waypoints Layout -->
+        <div class="grid lg:grid-cols-12 gap-5 items-stretch">
+          <!-- Waypoint Sidebar -->
+          <div id="map-waypoints" class="lg:col-span-4 space-y-2.5 max-h-[500px] overflow-y-auto pr-1"></div>
 
-        <div id="safarisEmpty" class="hidden text-center py-16 rounded-2xl border border-dashed border-white/15 bg-white/[0.02]">
-          <p class="font-display text-xl text-white">No safaris match your search</p>
-          <button onclick="resetSafariFilters()" class="mt-4 px-5 py-2 rounded-full bg-ember text-white text-sm font-semibold">Reset Filters</button>
+          <!-- Leaflet Map Canvas -->
+          <div class="lg:col-span-8 relative rounded-3xl overflow-hidden border border-white/15 shadow-2xl min-h-[420px] lg:min-h-[500px]">
+            <div id="tehillah-leaflet-map" class="w-full h-full min-h-[420px] lg:min-h-[500px] z-10"></div>
+
+            <!-- Basemap Style Switcher -->
+            <div class="absolute top-3 right-3 z-[400] flex gap-1.5 bg-black/75 backdrop-blur-md p-1 rounded-full border border-white/15">
+              <button type="button" data-basemap="topo" class="basemap-btn px-3 py-1 rounded-full text-[11px] font-mono bg-ember text-white">Terrain</button>
+              <button type="button" data-basemap="dark" class="basemap-btn px-3 py-1 rounded-full text-[11px] font-mono text-white/80 hover:text-white">Night</button>
+              <button type="button" data-basemap="sat" class="basemap-btn px-3 py-1 rounded-full text-[11px] font-mono text-white/80 hover:text-white">Satellite</button>
+            </div>
+          </div>
         </div>
       </div>
     </section>
-<section id="expedition-map-section" class="py-16 sm:py-20 bg-basecamp-950 text-white border-y border-white/10">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-6">
-    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
-      <div>
-        <div class="text-xs font-mono uppercase tracking-[0.2em] text-ember">Interactive Uganda Atlas</div>
-        <h2 class="font-serif text-3xl sm:text-4xl font-extrabold mt-1">Explore Our Routes & Basecamp</h2>
-        <p class="text-sm text-white/70 mt-2 max-w-2xl">
-          Switch circuits to trace driving & trekking corridors across Uganda—from Lake Kakyeera Peninsula to the glaciers of Margherita Peak (5,109m) and Kidepo Valley.
-        </p>
-      </div>
 
-      <!-- Circuit / Layer Controls -->
-      <div class="flex flex-wrap gap-2" id="map-circuit-tabs">
-        <button type="button" data-map-circuit="all" class="map-circuit-btn px-3.5 py-2 rounded-full text-xs font-semibold bg-ember text-white transition">All Destinations</button>
-        <button type="button" data-map-circuit="western" class="map-circuit-btn px-3.5 py-2 rounded-full text-xs font-semibold bg-white/10 hover:bg-white/20 text-white transition">Western Circuit</button>
-        <button type="button" data-map-circuit="grand" class="map-circuit-btn px-3.5 py-2 rounded-full text-xs font-semibold bg-white/10 hover:bg-white/20 text-white transition">12-Day Grand Safari</button>
-        <button type="button" data-map-circuit="victoria" class="map-circuit-btn px-3.5 py-2 rounded-full text-xs font-semibold bg-white/10 hover:bg-white/20 text-white transition">Lake Victoria Day Trips</button>
-      </div>
-    </div>
-
-    <!-- Map + Waypoints Layout -->
-    <div class="grid lg:grid-cols-12 gap-5 items-stretch">
-      <!-- Waypoint Sidebar -->
-      <div id="map-waypoints" class="lg:col-span-4 space-y-2.5 max-h-[500px] overflow-y-auto pr-1"></div>
-
-      <!-- Leaflet Map Canvas -->
-      <div class="lg:col-span-8 relative rounded-3xl overflow-hidden border border-white/15 shadow-2xl min-h-[420px] lg:min-h-[500px]">
-        <div id="tehillah-leaflet-map" class="w-full h-full min-h-[420px] lg:min-h-[500px] z-10"></div>
-
-        <!-- Basemap Style Switcher -->
-        <div class="absolute top-3 right-3 z-[400] flex gap-1.5 bg-black/75 backdrop-blur-md p-1 rounded-full border border-white/15">
-          <button type="button" data-basemap="topo" class="basemap-btn px-3 py-1 rounded-full text-[11px] font-mono bg-ember text-white">Terrain</button>
-          <button type="button" data-basemap="dark" class="basemap-btn px-3 py-1 rounded-full text-[11px] font-mono text-white/80 hover:text-white">Night</button>
-          <button type="button" data-basemap="sat" class="basemap-btn px-3 py-1 rounded-full text-[11px] font-mono text-white/80 hover:text-white">Satellite</button>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-    <!-- RWENZORI INTERACTIVE EXPEDITION LAB -->
-    <section id="rwenzori" class="py-20 bg-basecamp-950 border-t border-white/10">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-8">
-        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+    <section id="uganda-facts" class="relative py-16 sm:py-20 bg-basecamp-900 topo-grid" aria-labelledby="uganda-facts-title">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-8 sm:mb-10">
           <div>
-            <span class="font-mono text-xs tracking-[0.2em] uppercase text-emeraldbrand-light">UNESCO World Heritage · Mountains of the Moon</span>
-            <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">Rwenzori Expedition Command</h2>
-            <p class="text-savannah-200/75 mt-2 max-w-2xl">Select a trek below to visualize its camp-by-camp elevation gain from Nyakalengija (1,615m) up to the permanent equatorial glaciers.</p>
+            <p class="font-mono text-xs uppercase tracking-[0.2em] text-ember">Uganda · Field Notes</p>
+            <h2 id="uganda-facts-title" class="font-serif text-3xl sm:text-4xl font-extrabold text-white mt-1">Uganda, Beyond the Guidebook</h2>
+            <p class="text-sm sm:text-base text-savannah-200/75 mt-3 max-w-2xl leading-relaxed">Winston Churchill famously called Uganda the “Pearl of Africa”. Beyond the headline wildlife, these seven field notes reveal what makes the country so singular.</p>
           </div>
-
-          <!-- Route Selector Tabs -->
-          <div id="rwenzoriTabs" class="flex flex-wrap gap-2"></div>
+          <p class="font-mono text-[10px] leading-relaxed tracking-wide text-savannah-200/65 lg:text-right">Country figures: Uganda Wildlife Authority.</p>
         </div>
 
-        <!-- Active Rwenzori Route Cockpit -->
-        <div id="rwenzoriCockpit" class="grid lg:grid-cols-12 gap-8 items-start"></div>
+        <ul role="list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <li class="sm:col-span-2">
+            <article class="fact-card fact-card-featured h-full flex flex-col rounded-3xl border border-ember/40 bg-gradient-to-br from-ember/20 via-basecamp-950 to-basecamp-950 p-6 sm:p-7" data-fact="gorillas">
+              <p class="font-mono text-[10px] uppercase tracking-[0.16em] text-[#F0A16A]">01 · Primates</p>
+              <p class="font-display text-4xl sm:text-5xl font-extrabold leading-none text-white mt-5">50%<span class="text-ember">+</span></p>
+              <h3 class="fact-title font-display text-xl sm:text-2xl font-bold leading-snug text-white mt-3">of the world’s mountain gorillas live in Uganda</h3>
+              <p class="text-sm text-savannah-200/75 leading-relaxed mt-3 max-w-xl">They are protected across Bwindi Impenetrable and Mgahinga Gorilla National Parks—one of conservation’s great comeback stories.</p>
+              <a href="#enquiry-section" class="mt-auto pt-5 self-start inline-flex items-center gap-1.5 text-xs font-semibold text-white underline underline-offset-4 decoration-ember/70 transition hover:text-ember-soft">Ask about a custom Uganda journey <span aria-hidden="true">→</span></a>
+            </article>
+          </li>
+          <li>
+            <article class="fact-card h-full flex flex-col rounded-2xl border border-white/10 bg-basecamp-950/70 p-5 sm:p-6" data-fact="rwenzori">
+              <p class="font-mono text-[10px] uppercase tracking-[0.16em] text-[#F0A16A]">02 · Mountains</p>
+              <p class="font-display text-3xl sm:text-4xl font-extrabold leading-none text-white mt-5">5,109<span class="text-lg text-ember">m</span></p>
+              <h3 class="fact-title font-display text-lg font-bold leading-snug text-white mt-3">Glaciers on the equator</h3>
+              <p class="text-sm text-savannah-200/75 leading-relaxed mt-2">Margherita Peak in the Rwenzori is Africa’s third-highest point, reached through forest, bamboo, heather and afro-alpine bog.</p>
+              <a href="#rwenzori" class="mt-auto pt-4 self-start inline-flex items-center gap-1.5 text-xs font-semibold text-white underline underline-offset-4 decoration-ember/70 transition hover:text-ember-soft">Explore Rwenzori treks <span aria-hidden="true">→</span></a>
+            </article>
+          </li>
+          <li>
+            <article class="fact-card h-full flex flex-col rounded-2xl border border-white/10 bg-basecamp-950/70 p-5 sm:p-6" data-fact="birds">
+              <p class="font-mono text-[10px] uppercase tracking-[0.16em] text-[#F0A16A]">03 · Birdlife</p>
+              <p class="font-display text-3xl sm:text-4xl font-extrabold leading-none text-white mt-5">1,070<span class="text-lg text-ember">+</span></p>
+              <h3 class="fact-title font-display text-lg font-bold leading-snug text-white mt-3">Bird species recorded</h3>
+              <p class="text-sm text-savannah-200/75 leading-relaxed mt-2">Uganda holds one of Africa’s richest bird lists—and Mabamba’s papyrus wetlands are a favourite hunting ground for the shoebill.</p>
+              <a href="#expeditions" class="mt-auto pt-4 self-start inline-flex items-center gap-1.5 text-xs font-semibold text-white underline underline-offset-4 decoration-ember/70 transition hover:text-ember-soft">Find the shoebill safari <span aria-hidden="true">→</span></a>
+            </article>
+          </li>
+          <li>
+            <article class="fact-card h-full flex flex-col rounded-2xl border border-white/10 bg-basecamp-950/70 p-5 sm:p-6" data-fact="nile">
+              <p class="font-mono text-[10px] uppercase tracking-[0.16em] text-[#F0A16A]">04 · Rivers &amp; lakes</p>
+              <p class="font-display text-3xl sm:text-4xl font-extrabold leading-none text-white mt-5">Jinja</p>
+              <h3 class="fact-title font-display text-lg font-bold leading-snug text-white mt-3">Where the Nile sets out</h3>
+              <p class="text-sm text-savannah-200/75 leading-relaxed mt-2">Africa’s largest lake drains north from Jinja as the Victoria Nile, then forces through a narrow rock gap at Murchison Falls.</p>
+              <a href="#expeditions" class="mt-auto pt-4 self-start inline-flex items-center gap-1.5 text-xs font-semibold text-white underline underline-offset-4 decoration-ember/70 transition hover:text-ember-soft">See the Grand Safari <span aria-hidden="true">→</span></a>
+            </article>
+          </li>
+          <li>
+            <article class="fact-card h-full flex flex-col rounded-2xl border border-white/10 bg-basecamp-950/70 p-5 sm:p-6" data-fact="lions">
+              <p class="font-mono text-[10px] uppercase tracking-[0.16em] text-[#F0A16A]">05 · Wildlife</p>
+              <p class="font-display text-3xl sm:text-4xl font-extrabold leading-none text-white mt-5">Ishasha</p>
+              <h3 class="fact-title font-display text-lg font-bold leading-snug text-white mt-3">Lions in the fig trees</h3>
+              <p class="text-sm text-savannah-200/75 leading-relaxed mt-2">Queen Elizabeth National Park’s Ishasha sector is known for lions resting in ancient fig trees—an unusual sight on the open savanna.</p>
+              <a href="#expeditions" class="mt-auto pt-4 self-start inline-flex items-center gap-1.5 text-xs font-semibold text-white underline underline-offset-4 decoration-ember/70 transition hover:text-ember-soft">Meet Queen Elizabeth <span aria-hidden="true">→</span></a>
+            </article>
+          </li>
+          <li>
+            <article class="fact-card h-full flex flex-col rounded-2xl border border-white/10 bg-basecamp-950/70 p-5 sm:p-6" data-fact="parks">
+              <p class="font-mono text-[10px] uppercase tracking-[0.16em] text-[#F0A16A]">06 · Conservation</p>
+              <p class="font-display text-3xl sm:text-4xl font-extrabold leading-none text-white mt-5">10 + 12</p>
+              <h3 class="fact-title font-display text-lg font-bold leading-snug text-white mt-3">National parks &amp; reserves</h3>
+              <p class="text-sm text-savannah-200/75 leading-relaxed mt-2">Uganda protects 10 national parks and 12 wildlife reserves, from Kidepo’s arid plains to the glaciers of the Rwenzori.</p>
+              <a href="#expedition-map-section" class="mt-auto pt-4 self-start inline-flex items-center gap-1.5 text-xs font-semibold text-white underline underline-offset-4 decoration-ember/70 transition hover:text-ember-soft">Open the interactive atlas <span aria-hidden="true">→</span></a>
+            </article>
+          </li>
+          <li>
+            <article class="fact-card h-full flex flex-col rounded-2xl border border-white/10 bg-basecamp-950/70 p-5 sm:p-6" data-fact="kakyeera">
+              <p class="font-mono text-[10px] uppercase tracking-[0.16em] text-[#F0A16A]">07 · Lake Kakyeera</p>
+              <p class="font-display text-2xl sm:text-3xl font-extrabold leading-none text-white mt-5">Zebras</p>
+              <h3 class="fact-title font-display text-lg font-bold leading-snug text-white mt-3">Wild neighbours at breakfast</h3>
+              <p class="text-sm text-savannah-200/75 leading-relaxed mt-2">At Kakyeera Farm Lodge, wild zebras and elands graze beside Ankole cattle on a working farm on the Lake Kakyeera Peninsula.</p>
+              <a href="#lodge" class="mt-auto pt-4 self-start inline-flex items-center gap-1.5 text-xs font-semibold text-white underline underline-offset-4 decoration-ember/70 transition hover:text-ember-soft">Discover the lodge <span aria-hidden="true">→</span></a>
+            </article>
+          </li>
+        </ul>
       </div>
     </section>
 
-    <!-- KAKYEERA FARM LODGE & WILDLIFE FIELD GUIDE -->
-    <section id="lodge" class="py-20 bg-savannah-50 text-basecamp-950">
+    <section id="faq" class="py-16 sm:py-20 bg-basecamp-950 border-t border-white/10" aria-labelledby="faq-title">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6">
+        <div class="max-w-2xl">
+          <p class="font-mono text-xs uppercase tracking-[0.2em] text-ember">Before You Go · FAQ</p>
+          <h2 id="faq-title" class="font-serif text-3xl sm:text-4xl font-extrabold text-white mt-1">Good to Know</h2>
+          <p class="text-sm sm:text-base text-savannah-200/75 mt-3 leading-relaxed">Quick answers on timing, fitness, packing and shaping a trip around your dates.</p>
+        </div>
+
+        <div class="mt-8 sm:mt-10 space-y-3">
+          <details class="faq-item">
+            <summary class="faq-trigger">
+              <svg class="faq-chevron" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 7.5 10 12.5 15 7.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>When is the best time to visit Uganda?</span>
+            </summary>
+            <div class="faq-answer">
+              <p>Uganda is a year-round destination. The drier windows—December to February and June to September—are the most popular for safaris and Rwenzori treks. March to May and October to November bring greener landscapes, fewer visitors and short, heavy showers. Share your dates and interests and we’ll match the route to the season.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-trigger">
+              <svg class="faq-chevron" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 7.5 10 12.5 15 7.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>How do I start planning a trip?</span>
+            </summary>
+            <div class="faq-answer">
+              <p>Send your dates, group size and interests by WhatsApp, email or the <a href="#enquiry-section">enquiry form</a>. No upfront payment is needed to start planning—the team confirms availability first, then sends a tailored itinerary and quote. Full booking and cancellation terms are confirmed in writing with your quote.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-trigger">
+              <svg class="faq-chevron" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 7.5 10 12.5 15 7.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>What is the difference between a safari package and a Rwenzori trek?</span>
+            </summary>
+            <div class="faq-answer">
+              <p>Safari packages run from one-day excursions to our 12-day Grand Safari, exploring Uganda’s savannahs, wetlands, waterfalls and cultures. Rwenzori treks are 4-, 5-, 7- or 9-day mountain expeditions, graded from Moderate to Strenuous/Expedition. Compare both under <a href="#expeditions">Safaris &amp; Treks</a> or jump to <a href="#rwenzori">Rwenzori routes</a>.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-trigger">
+              <svg class="faq-chevron" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 7.5 10 12.5 15 7.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>How fit do I need to be for the Rwenzori?</span>
+            </summary>
+            <div class="faq-answer">
+              <p>The 4-day Bujuku Trek is rated Moderate, the 5-day Mount Speke trek Challenging, the 7-day route Strenuous and the 9-day Central Circuit Strenuous/Expedition. Regular hill walking, long days on uneven ground and training with a daypack will help you prepare; guides and porters accompany every step. Tell us your experience and we’ll help match the route.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-trigger">
+              <svg class="faq-chevron" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 7.5 10 12.5 15 7.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>Where do I fly into, and how far is Kakyeera Farm Lodge?</span>
+            </summary>
+            <div class="faq-answer">
+              <p>Most visitors fly into Entebbe International Airport (EBB). Kakyeera Farm Lodge sits on the Lake Kakyeera Peninsula near Lyantonde in South Western Uganda—about four hours by road from Kampala and 30 minutes off the Masaka–Mbarara Highway. Listed safaris include airport transfers; for a lodge-only stay, ask the concierge about transfer options.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-trigger">
+              <svg class="faq-chevron" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 7.5 10 12.5 15 7.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>What should I pack?</span>
+            </summary>
+            <div class="faq-answer">
+              <p>For savanna and lodge days, bring neutral layers, a rain shell, sun protection, insect repellent and binoculars. For the Rwenzori, add broken-in waterproof boots, trekking poles, warm high-altitude layers and a dry bag. Modest clothing is appreciated for cultural and community visits; we’ll send a route-specific checklist with your itinerary.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-trigger">
+              <svg class="faq-chevron" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 7.5 10 12.5 15 7.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>Can trips be customised or combined with a lodge stay?</span>
+            </summary>
+            <div class="faq-answer">
+              <p>Yes. Share your dates, pace and priorities, and the team can build a custom request around safari packages, Rwenzori treks and a stay at Kakyeera Farm Lodge. If you already know what you’d like, pin items to My Trip or message us directly.</p>
+            </div>
+          </details>
+        </div>
+
+        <div class="mt-8 rounded-2xl border border-white/10 bg-basecamp-900 p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <p class="font-mono text-[10px] uppercase tracking-[0.18em] text-[#F0A16A]">Still have a question?</p>
+            <p class="text-sm text-savannah-200/75 mt-1">Talk to the concierge and we’ll help you shape the right journey.</p>
+          </div>
+          <div class="flex flex-wrap gap-2 shrink-0">
+            <a href="https://wa.me/256774147056?text=Hello%20Tehillah%20Travels%2C%20I%27d%20like%20to%20plan%20a%20Uganda%20adventure." target="_blank" rel="noopener" class="inline-flex items-center justify-center rounded-full bg-ember hover:bg-ember-hover px-4 py-2.5 text-xs font-semibold text-white transition">WhatsApp the team</a>
+            <a href="#enquiry-section" class="inline-flex items-center justify-center rounded-full border border-white/15 hover:border-white/30 px-4 py-2.5 text-xs font-semibold text-savannah-100 hover:text-white transition">Send an enquiry</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter-next" aria-label="Next chapter">
+      <a href="#safaris" class="chapter-next-link">
+        <span class="chapter-next-body">
+          <span class="chapter-next-label">Next chapter · 02</span>
+          <span class="chapter-next-title">Safaris &amp; Treks</span>
+          <span class="chapter-next-sub">From day excursions to twelve-day odysseys</span>
+        </span>
+        <span class="chapter-next-arrow" aria-hidden="true">→</span>
+      </a>
+    </section>
+   </div><!-- /home -->
+
+    <!-- SAFARIS & TREKS · CHAPTER 02 -->
+    <div id="safaris" class="site-page" data-page="safaris">
+      <header class="page-masthead">
+        <img class="page-masthead-bg" src="assets/images/safaris/queen-elizabeth.jpg" alt="" width="1200" height="800" decoding="async" />
+        <div class="page-masthead-shade" aria-hidden="true"></div>
+        <div class="page-masthead-inner">
+          <nav class="page-crumb" aria-label="Breadcrumb">
+            <a href="#home">Home</a><span aria-hidden="true">/</span><span aria-current="page">Safaris &amp; Treks</span>
+          </nav>
+          <div class="page-masthead-row">
+            <div>
+              <div class="page-masthead-eyebrow">Chapter 02 · Curated journeys</div>
+              <h1 id="page-title-safaris" data-page-heading tabindex="-1" class="page-masthead-title">Safaris <span class="page-masthead-accent">&amp; Treks</span></h1>
+              <p class="page-masthead-deck">From day excursions to twelve-day odysseys—trace Uganda’s savannahs, wetlands and glaciers with a guide who knows every mile.</p>
+            </div>
+            <div class="page-masthead-index" aria-hidden="true">02<small>/ 04</small></div>
+          </div>
+        </div>
+      </header>
+
+      <div id="safariSwitchBar" class="safari-switch-wrap">
+        <div class="safari-switch-inner">
+          <span class="safari-switch-label">Choose your kind of journey</span>
+          <div class="safari-seg" role="tablist" aria-label="Safaris and treks views">
+            <button type="button" id="safari-tab-packages" class="safari-seg-btn" role="tab" aria-selected="true" aria-controls="safari-view-packages" tabindex="0" data-safari-view="packages">Safari Packages <span class="safari-seg-count">01</span></button>
+            <button type="button" id="safari-tab-rwenzori" class="safari-seg-btn" role="tab" aria-selected="false" aria-controls="safari-view-rwenzori" tabindex="-1" data-safari-view="rwenzori">Rwenzori Treks <span class="safari-seg-count">02</span></button>
+          </div>
+        </div>
+      </div>
+
+      <div id="safari-view-packages" class="safari-view" role="tabpanel" aria-labelledby="safari-tab-packages">
+        <!-- SAFARIS EXPLORER -->
+        <section id="expeditions" class="py-20 bg-basecamp-900 topo-grid">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+              <div>
+                <span class="font-mono text-xs tracking-[0.2em] uppercase text-ember">Curated Safaris</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">Choose Your Ugandan Safari</h2>
+                <p class="text-savannah-200/75 mt-2 max-w-xl">Inspect full day-by-day itineraries, inclusions, and highlights—or pin multiple experiences into your custom trip planner.</p>
+              </div>
+
+              <div class="flex flex-wrap gap-2">
+                <button onclick="filterSafaris('all')" data-cat="all" class="safari-pill px-4 py-2 rounded-full text-xs font-semibold bg-ember text-white transition">All Journeys</button>
+                <button onclick="filterSafaris('Day Excursion')" data-cat="Day Excursion" class="safari-pill px-4 py-2 rounded-full text-xs font-semibold bg-white/5 hover:bg-white/10 text-savannah-200 border border-white/10 transition">Day Excursions</button>
+                <button onclick="filterSafaris('Multi-Day Safari')" data-cat="Multi-Day Safari" class="safari-pill px-4 py-2 rounded-full text-xs font-semibold bg-white/5 hover:bg-white/10 text-savannah-200 border border-white/10 transition">Multi-Day Safaris</button>
+                <button onclick="filterSafaris('Signature Safari')" data-cat="Signature Safari" class="safari-pill px-4 py-2 rounded-full text-xs font-semibold bg-white/5 hover:bg-white/10 text-savannah-200 border border-white/10 transition">Signature Safaris</button>
+              </div>
+            </div>
+
+            <div id="safarisGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+            <div id="safarisEmpty" class="hidden text-center py-16 rounded-2xl border border-dashed border-white/15 bg-white/[0.02]">
+              <p class="font-display text-xl text-white">No safaris match your search</p>
+              <button onclick="resetSafariFilters()" class="mt-4 px-5 py-2 rounded-full bg-ember text-white text-sm font-semibold">Reset Filters</button>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div id="safari-view-rwenzori" class="safari-view" role="tabpanel" aria-labelledby="safari-tab-rwenzori">
+        <!-- RWENZORI INTERACTIVE EXPEDITION LAB -->
+        <section id="rwenzori" class="py-20 bg-basecamp-950">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-8">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+              <div>
+                <span class="font-mono text-xs tracking-[0.2em] uppercase text-emeraldbrand-light">UNESCO World Heritage · Mountains of the Moon</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">Rwenzori Expedition Command</h2>
+                <p class="text-savannah-200/75 mt-2 max-w-2xl">Select a trek below to visualize its camp-by-camp elevation gain from Nyakalengija (1,615m) up to the permanent equatorial glaciers.</p>
+              </div>
+
+              <!-- Route Selector Tabs -->
+              <div id="rwenzoriTabs" class="flex flex-wrap gap-2"></div>
+            </div>
+
+            <!-- Active Rwenzori Route Cockpit -->
+            <div id="rwenzoriCockpit" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start"></div>
+          </div>
+        </section>
+      </div>
+
+      <!-- SAFARI FIELD GUIDE · SHARED ACROSS PACKAGES AND RWENZORI VIEWS -->
+      <section id="uganda-weather" class="py-16 sm:py-20 bg-basecamp-950 border-t border-white/10" aria-labelledby="uganda-weather-title">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+          <div class="max-w-3xl mb-8 sm:mb-10">
+            <p class="font-mono text-xs uppercase tracking-[0.2em] text-ember">Safari Field Guide · Weather</p>
+            <h2 id="uganda-weather-title" class="font-serif text-3xl sm:text-4xl font-extrabold text-white mt-1">Uganda Weather &amp; Safari Seasons</h2>
+            <p class="text-sm sm:text-base text-savannah-200/75 mt-3 leading-relaxed">Check the live rain forecast across Uganda before you choose dates, then compare the two drier windows—December to February and June to September—with the greener months in between.</p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 lg:gap-6 items-stretch">
+            <div class="lg:col-span-2 min-w-0">
+              <div class="weather-frame">
+                <iframe
+                  title="Live Windy weather map centered on Uganda, showing rain forecast with Kampala detail"
+                  src="https://embed.windy.com/embed2.html?lat=1.3733&amp;lon=32.2903&amp;detailLat=0.3476&amp;detailLon=32.5825&amp;zoom=6&amp;level=surface&amp;overlay=rain&amp;product=ecmwf&amp;menu=&amp;message=&amp;marker=true&amp;calendar=now&amp;pressure=&amp;type=map&amp;location=coordinates&amp;detail=true&amp;metricWind=km%2Fh&amp;metricTemp=%C2%B0C&amp;radarRange=-1"
+                  loading="lazy"
+                  allowfullscreen
+                  referrerpolicy="strict-origin-when-cross-origin"></iframe>
+              </div>
+              <div class="mt-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+                <p class="font-mono text-[10px] leading-relaxed tracking-wide text-savannah-200/60">Live forecast via Windy.com · pan, zoom and tap the map for local details. Requires internet.</p>
+                <a href="https://www.windy.com/?rain,1.373,32.290,6" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-[44px] items-center gap-1.5 text-xs font-semibold text-white underline underline-offset-4 decoration-ember/70 transition hover:text-ember-soft">Open the full forecast on Windy <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+
+            <aside class="rounded-2xl border border-white/10 bg-basecamp-900/80 p-5 sm:p-6" aria-labelledby="uganda-seasons-title">
+              <p class="font-mono text-[10px] uppercase tracking-[0.18em] text-[#F0A16A]">When to go</p>
+              <h3 id="uganda-seasons-title" class="font-display text-xl font-bold text-white mt-1.5">Two drier windows</h3>
+              <ul class="mt-4 space-y-3 text-sm text-savannah-200/75 leading-relaxed">
+                <li><strong class="font-semibold text-white">December to February:</strong> sunny savanna days and good conditions for Queen Elizabeth, Kidepo and Murchison Falls.</li>
+                <li><strong class="font-semibold text-white">June to September:</strong> another classic safari window, with thinner bush and wildlife gathering around water.</li>
+                <li><strong class="font-semibold text-white">March to May &amp; October to November:</strong> lush green season, fewer visitors and dramatic afternoon showers—pack a rain shell.</li>
+                <li><strong class="font-semibold text-white">Rwenzori:</strong> mountain weather changes fast at any time of year; expect mud and rain, and bring waterproof layers.</li>
+              </ul>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section id="animal-facts" class="py-16 sm:py-20 bg-basecamp-900 topo-grid border-t border-white/10" aria-labelledby="animal-facts-title">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-8 sm:mb-10">
+            <div class="max-w-3xl">
+              <p class="font-mono text-xs uppercase tracking-[0.2em] text-ember">Safari Field Guide · Wildlife</p>
+              <h2 id="animal-facts-title" class="font-serif text-3xl sm:text-4xl font-extrabold text-white mt-1">Animal Facts</h2>
+              <p class="text-sm sm:text-base text-savannah-200/75 mt-3 leading-relaxed">Six species to look for on a Ugandan safari. Open any card for a closer look, field notes and where to find each animal.</p>
+            </div>
+            <p class="font-mono text-[10px] leading-relaxed tracking-wide text-savannah-200/65 lg:text-right">Species and park references: Uganda Wildlife Authority.</p>
+          </div>
+
+          <ul role="list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 auto-rows-fr gap-4 sm:gap-5">
+            <li>
+              <article class="animal-card h-full flex flex-col rounded-2xl border border-white/10 bg-basecamp-950/70" data-animal="gorilla">
+                <figure class="animal-card-media">
+                  <img src="assets/images/facts/mountain-gorilla-bwindi.jpg" alt="A mountain gorilla sitting among dense green foliage in Bwindi Impenetrable National Park" width="1920" height="1280" loading="lazy" decoding="async" />
+                </figure>
+                <div class="animal-card-body">
+                  <p class="animal-card-kicker">01 · Primates</p>
+                  <h3 class="animal-card-title">Mountain gorilla</h3>
+                  <p class="animal-card-text">The world’s largest living primate lives in the mist-wrapped forests of Bwindi and Mgahinga.</p>
+                  <a class="animal-card-cta" href="#enquiry-section">Plan a gorilla journey <span aria-hidden="true">→</span></a>
+                </div>
+              </article>
+            </li>
+            <li>
+              <article class="animal-card h-full flex flex-col rounded-2xl border border-white/10 bg-basecamp-950/70" data-animal="shoebill">
+                <figure class="animal-card-media">
+                  <img src="assets/images/safaris/mabamba-shoebill.jpg" alt="A shoebill stork standing among wetland vegetation at Mabamba Swamp" width="1200" height="851" loading="lazy" decoding="async" />
+                </figure>
+                <div class="animal-card-body">
+                  <p class="animal-card-kicker">02 · Wetlands</p>
+                  <h3 class="animal-card-title">Shoebill</h3>
+                  <p class="animal-card-text">A statue-still hunter with a boot-shaped bill, found in Uganda’s papyrus swamps.</p>
+                  <a class="animal-card-cta" href="#expeditions">Explore the Mabamba Shoebill Expedition <span aria-hidden="true">→</span></a>
+                </div>
+              </article>
+            </li>
+            <li>
+              <article class="animal-card h-full flex flex-col rounded-2xl border border-white/10 bg-basecamp-950/70" data-animal="lion">
+                <figure class="animal-card-media">
+                  <img src="assets/images/safaris/queen-elizabeth.jpg" alt="Lionesses resting on a thick branch of a fig tree in Queen Elizabeth National Park" width="1500" height="1000" loading="lazy" decoding="async" />
+                </figure>
+                <div class="animal-card-body">
+                  <p class="animal-card-kicker">03 · Big cats</p>
+                  <h3 class="animal-card-title">Tree-climbing lions</h3>
+                  <p class="animal-card-text">In Queen Elizabeth’s Ishasha sector, lions drape themselves across fig branches above the savanna.</p>
+                  <a class="animal-card-cta" href="#expeditions">Meet Queen Elizabeth <span aria-hidden="true">→</span></a>
+                </div>
+              </article>
+            </li>
+            <li>
+              <article class="animal-card h-full flex flex-col rounded-2xl border border-white/10 bg-basecamp-950/70" data-animal="chimpanzee">
+                <figure class="animal-card-media">
+                  <img src="assets/images/safaris/ngamba-island-chimps.jpg" alt="Chimpanzees resting and grooming in a grassy clearing at Ngamba Island Chimpanzee Sanctuary" width="1200" height="1200" loading="lazy" decoding="async" />
+                </figure>
+                <div class="animal-card-body">
+                  <p class="animal-card-kicker">04 · Rainforest</p>
+                  <h3 class="animal-card-title">Chimpanzee</h3>
+                  <p class="animal-card-text">Our closest living relatives live in Kibale’s rainforest and at Ngamba Island’s sanctuary.</p>
+                  <a class="animal-card-cta" href="#expeditions">Find the Ngamba Island day trip <span aria-hidden="true">→</span></a>
+                </div>
+              </article>
+            </li>
+            <li>
+              <article class="animal-card h-full flex flex-col rounded-2xl border border-white/10 bg-basecamp-950/70" data-animal="hippo">
+                <figure class="animal-card-media">
+                  <img src="assets/images/experiences/1200x800/hippos-lake.jpg" alt="A hippopotamus standing at the edge of a lake while a pod wallows behind it" width="1200" height="800" loading="lazy" decoding="async" />
+                </figure>
+                <div class="animal-card-body">
+                  <p class="animal-card-kicker">05 · Waterways</p>
+                  <h3 class="animal-card-title">Hippopotamus</h3>
+                  <p class="animal-card-text">The “river horse” spends its days half-submerged in lakes and channels, grazing on shore at dusk.</p>
+                  <a class="animal-card-cta" href="#expeditions">Meet Queen Elizabeth <span aria-hidden="true">→</span></a>
+                </div>
+              </article>
+            </li>
+            <li>
+              <article class="animal-card h-full flex flex-col rounded-2xl border border-white/10 bg-basecamp-950/70" data-animal="zebra">
+                <figure class="animal-card-media">
+                  <img src="assets/images/1200x800/zebras.jpg" alt="Plains zebras grazing on lakeside grass beside a cottage on the Lake Kakyeera Peninsula" width="1200" height="800" loading="lazy" decoding="async" />
+                </figure>
+                <div class="animal-card-body">
+                  <p class="animal-card-kicker">06 · Grasslands</p>
+                  <h3 class="animal-card-title">Plains zebra</h3>
+                  <p class="animal-card-text">Each zebra’s stripes are unique, and Uganda’s western grasslands are a fine place to watch them graze.</p>
+                  <a class="animal-card-cta" href="#lodge">Discover the lodge <span aria-hidden="true">→</span></a>
+                </div>
+              </article>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="safari-faq" class="py-16 sm:py-20 bg-basecamp-950 border-t border-white/10" aria-labelledby="safari-faq-title">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6">
+          <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 max-w-2xl">
+            <div>
+              <p class="font-mono text-xs uppercase tracking-[0.2em] text-ember">Safari Field Guide · FAQ</p>
+              <h2 id="safari-faq-title" class="font-serif text-3xl sm:text-4xl font-extrabold text-white mt-1">Parks, Reserves &amp; Conservation</h2>
+              <p class="text-sm sm:text-base text-savannah-200/75 mt-3 leading-relaxed">How Uganda’s protected areas fit together—and what that means for your safari.</p>
+            </div>
+          </div>
+
+          <div class="mt-8 sm:mt-10 space-y-3">
+            <details class="faq-item">
+              <summary class="faq-trigger">
+                <svg class="faq-chevron" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 7.5 10 12.5 15 7.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span>What is the difference between a national park, a wildlife reserve and a conservation area?</span>
+              </summary>
+              <div class="faq-answer">
+                <p>National parks are strictly protected areas managed by the Uganda Wildlife Authority (UWA) for wildlife, habitats and tourism. Wildlife reserves are also gazetted protected areas managed by UWA, often acting as buffer zones, corridors or community-use areas alongside parks. “Conservation area” is a broader term: it can include forest reserves, wetlands, community wildlife areas, wildlife management areas and private sanctuaries, each with its own rules.</p>
+              </div>
+            </details>
+            <details class="faq-item">
+              <summary class="faq-trigger">
+                <svg class="faq-chevron" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 7.5 10 12.5 15 7.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span>How many national parks and wildlife reserves does Uganda protect?</span>
+              </summary>
+              <div class="faq-answer">
+                <p>UWA manages 10 national parks and 12 wildlife reserves. Beyond these are forest reserves, Ramsar wetlands and community or private conservation areas, making Uganda’s wider protected-area network significantly larger than the national-park system alone.</p>
+              </div>
+            </details>
+            <details class="faq-item">
+              <summary class="faq-trigger">
+                <svg class="faq-chevron" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 7.5 10 12.5 15 7.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span>Which national parks and reserves can I visit on a Tehillah itinerary?</span>
+              </summary>
+              <div class="faq-answer">
+                <p>Our listed safaris visit Queen Elizabeth National Park, including the Kazinga Channel and Ishasha, as well as Kidepo Valley and Murchison Falls on the 12-Day Grand Safari. The 4-Day Sipi Falls &amp; Eastern Uganda Explorer stays around Sipi and Mount Elgon, and our <a href="#rwenzori">Rwenzori treks</a> head into Rwenzori Mountains National Park. Day trips reach Mabamba Swamp and Ngamba Island sanctuary, while Bwindi, Mgahinga, Kibale and Lake Mburo can be built into a custom journey—see <a href="#expeditions">Safari Packages</a> or send an enquiry.</p>
+              </div>
+            </details>
+            <details class="faq-item">
+              <summary class="faq-trigger">
+                <svg class="faq-chevron" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 7.5 10 12.5 15 7.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span>Do I need permits or pay park entry fees?</span>
+              </summary>
+              <div class="faq-answer">
+                <p>National park entry and activities such as guided walks, boat cruises and gorilla or chimpanzee tracking require permits or activity fees set by UWA and park management. Rates vary by park, residency status and season, and primate permits are limited. Any park and permit costs that apply to your itinerary are itemised in your tailored quote so there are no surprises, with fees confirmed at the time of booking.</p>
+              </div>
+            </details>
+            <details class="faq-item">
+              <summary class="faq-trigger">
+                <svg class="faq-chevron" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 7.5 10 12.5 15 7.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span>Where can I see gorillas, chimpanzees and tree-climbing lions?</span>
+              </summary>
+              <div class="faq-answer">
+                <p>Mountain gorillas are tracked in Bwindi Impenetrable and Mgahinga Gorilla National Parks. Chimpanzees can be tracked in Kibale National Park or visited at Ngamba Island Chimpanzee Sanctuary, and tree-climbing lions are famously seen in the Ishasha sector of southern Queen Elizabeth National Park. Gorilla permits are limited and should be arranged early; we can build any of these into a custom itinerary.</p>
+              </div>
+            </details>
+            <details class="faq-item">
+              <summary class="faq-trigger">
+                <svg class="faq-chevron" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 7.5 10 12.5 15 7.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span>What are community conservancies and why do they matter?</span>
+              </summary>
+              <div class="faq-answer">
+                <p>Community conservancies—including community wildlife areas and wildlife management areas—set aside land where local communities share in conservation benefits through tourism, sustainable grazing, fishing or craft livelihoods. They buffer national parks, create wildlife corridors and help people benefit directly from living alongside wildlife. Community and cultural visits, such as the Karimojong kraal and Ikland community on the 12-Day Grand Safari, can be included at a pace that suits your journey.</p>
+              </div>
+            </details>
+            <details class="faq-item">
+              <summary class="faq-trigger">
+                <svg class="faq-chevron" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 7.5 10 12.5 15 7.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span>What rules apply inside Uganda’s national parks and reserves?</span>
+              </summary>
+              <div class="faq-answer">
+                <p>Follow your UWA guide or ranger, stay on designated tracks and in authorised vehicles, and never drive off-road inside a park. Do not feed wildlife, play loud audio, disturb vegetation or leave litter behind. Keep wildlife interactions calm and follow ranger guidance—for primate encounters that includes keeping to the permitted distance and time. Drones require UWA authorisation, and specific rules vary by park and activity; we’ll send the details for your route with your itinerary.</p>
+              </div>
+            </details>
+            <details class="faq-item">
+              <summary class="faq-trigger">
+                <svg class="faq-chevron" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 7.5 10 12.5 15 7.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span>How do park visits support conservation?</span>
+              </summary>
+              <div class="faq-answer">
+                <p>Park entry fees and activity permits help fund UWA ranger patrols, wildlife monitoring, habitat management and community engagement. Choosing licensed guides and porters, supporting community-run tourism enterprises and staying at lodges that employ locally spreads income to the people who live alongside wildlife—strengthening the incentive to protect these landscapes for the long term. Responsible visitor behaviour is part of that partnership too.</p>
+              </div>
+            </details>
+          </div>
+
+          <div class="mt-8 rounded-2xl border border-white/10 bg-basecamp-900 p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <p class="font-mono text-[10px] uppercase tracking-[0.18em] text-[#F0A16A]">Planning around a park or season?</p>
+              <p class="text-sm text-savannah-200/75 mt-1">Tell us your dates and priorities and we’ll recommend the right parks, permits and pace.</p>
+            </div>
+            <div class="flex flex-wrap gap-2 shrink-0">
+              <a href="https://wa.me/256774147056?text=Hello%20Tehillah%20Travels%2C%20I%27d%20like%20to%20plan%20a%20Uganda%20adventure." target="_blank" rel="noopener" class="inline-flex items-center justify-center rounded-full bg-ember hover:bg-ember-hover px-4 py-2.5 text-xs font-semibold text-white transition">WhatsApp the team</a>
+              <a href="#enquiry-section" class="inline-flex items-center justify-center rounded-full border border-white/15 hover:border-white/30 px-4 py-2.5 text-xs font-semibold text-savannah-100 hover:text-white transition">Send an enquiry</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="chapter-next" aria-label="Next chapter">
+        <a href="#lodge" class="chapter-next-link">
+          <span class="chapter-next-body">
+            <span class="chapter-next-label">Next chapter · 03</span>
+            <span class="chapter-next-title">Kakyeera Farm Lodge</span>
+            <span class="chapter-next-sub">Wake wild on the Lake Kakyeera Peninsula</span>
+          </span>
+          <span class="chapter-next-arrow" aria-hidden="true">→</span>
+        </a>
+      </section>
+    </div>
+
+    <!-- KAKYEERA FARM LODGE · CHAPTER 03 -->
+    <div id="page-lodge" class="site-page" data-page="lodge">
+      <header class="page-masthead">
+        <img class="page-masthead-bg" src="assets/images/cottages.jpg" alt="" width="1200" height="800" decoding="async" />
+        <div class="page-masthead-shade" aria-hidden="true"></div>
+        <div class="page-masthead-inner">
+          <nav class="page-crumb" aria-label="Breadcrumb">
+            <a href="#home">Home</a><span aria-hidden="true">/</span><span aria-current="page">Kakyeera Farm Lodge</span>
+          </nav>
+          <div class="page-masthead-row">
+            <div>
+              <div class="page-masthead-eyebrow">Chapter 03 · Flagship eco-lodge</div>
+              <h1 id="page-title-lodge" data-page-heading tabindex="-1" class="page-masthead-title">Kakyeera <span class="page-masthead-accent">Farm Lodge</span></h1>
+              <p class="page-masthead-deck">A working farm, a quiet lake and unfenced wildlife at your terrace—thirty minutes off the Masaka–Mbarara Highway.</p>
+            </div>
+            <div class="page-masthead-index" aria-hidden="true">03<small>/ 04</small></div>
+          </div>
+        </div>
+      </header>
+
+      <!-- KAKYEERA FARM LODGE & WILDLIFE FIELD GUIDE -->
+      <section id="lodge" class="py-20 bg-savannah-50 text-basecamp-950">
       <div class="max-w-7xl mx-auto px-4 sm:px-6">
-        <div class="grid lg:grid-cols-12 gap-10 items-center mb-16">
+        <div id="cottages" class="grid lg:grid-cols-12 gap-10 items-center mb-16">
           <div class="lg:col-span-6 space-y-5">
             <span class="font-mono text-xs tracking-[0.2em] uppercase text-ember font-semibold">Flagship Eco-Lodge · Lake Kakyeera Peninsula</span>
             <h2 class="font-display text-3xl sm:text-5xl font-bold tracking-tight text-basecamp-950">
@@ -383,8 +1832,40 @@
       </div>
     </section>
 
-    <!-- TESTIMONIALS & CONCIERGE -->
-    <section id="about" class="py-20 bg-basecamp-950 border-t border-white/10">
+      <section class="chapter-next" aria-label="Next chapter">
+        <a href="#about" class="chapter-next-link">
+          <span class="chapter-next-body">
+            <span class="chapter-next-label">Next chapter · 04</span>
+            <span class="chapter-next-title">About &amp; Contact</span>
+            <span class="chapter-next-sub">Our story, guest memories and direct concierge</span>
+          </span>
+          <span class="chapter-next-arrow" aria-hidden="true">→</span>
+        </a>
+      </section>
+    </div><!-- /lodge -->
+
+    <!-- ABOUT & CONTACT · CHAPTER 04 -->
+    <div id="page-about" class="site-page" data-page="about">
+      <header class="page-masthead">
+        <img class="page-masthead-bg" src="assets/images/about-hero.jpg" alt="" width="1200" height="800" decoding="async" />
+        <div class="page-masthead-shade" aria-hidden="true"></div>
+        <div class="page-masthead-inner">
+          <nav class="page-crumb" aria-label="Breadcrumb">
+            <a href="#home">Home</a><span aria-hidden="true">/</span><span aria-current="page">About &amp; Contact</span>
+          </nav>
+          <div class="page-masthead-row">
+            <div>
+              <div class="page-masthead-eyebrow">Chapter 04 · Our story &amp; concierge</div>
+              <h1 id="page-title-about" data-page-heading tabindex="-1" class="page-masthead-title">About <span class="page-masthead-accent">&amp; Contact</span></h1>
+              <p class="page-masthead-deck">Fourteen years of Ugandan hospitality, told through the guests who travelled with us—and the team ready to plan your escape.</p>
+            </div>
+            <div class="page-masthead-index" aria-hidden="true">04<small>/ 04</small></div>
+          </div>
+        </div>
+      </header>
+
+      <!-- TESTIMONIALS & CONCIERGE -->
+      <section id="about" class="py-20 bg-basecamp-950">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-16">
         <div>
           <span class="font-mono text-xs tracking-[0.2em] uppercase text-emeraldbrand-light">Guest Memories</span>
@@ -440,7 +1921,7 @@
             </div>
           </div>
 
-          <form onsubmit="submitDirectEnquiry(event)" class="lg:col-span-7 p-8 rounded-3xl bg-basecamp-900 border border-white/10 space-y-4">
+          <form id="enquiry-section" onsubmit="submitDirectEnquiry(event)" class="lg:col-span-7 p-8 rounded-3xl bg-basecamp-900 border border-white/10 space-y-4">
             <h3 class="font-display text-2xl font-bold text-white">Start a Custom Expedition Request</h3>
             <div class="grid sm:grid-cols-2 gap-4">
               <input id="qName" required placeholder="Full Name *" class="px-4 py-3 rounded-xl bg-basecamp-950 border border-white/10 text-sm text-white focus:border-ember focus:outline-none" />
@@ -457,21 +1938,42 @@
         </div>
       </div>
     </section>
+
+      <section class="chapter-next" aria-label="Back to the beginning">
+        <a href="#home" class="chapter-next-link">
+          <span class="chapter-next-body">
+            <span class="chapter-next-label">Back to chapter · 01</span>
+            <span class="chapter-next-title">Home</span>
+            <span class="chapter-next-sub">Return to the atlas and start planning</span>
+          </span>
+          <span class="chapter-next-arrow" aria-hidden="true">↑</span>
+        </a>
+      </section>
+    </div><!-- /about -->
   </main>
 
   <footer class="bg-basecamp-950 border-t border-white/10 py-10 text-center text-xs text-savannah-200/60 font-mono">
     <p>© 2026 Tehillah Travels · Lake Kakyeera Peninsula, Uganda · Where the savannah meets the water.</p>
   </footer>
 
-  <!-- MOBILE BOTTOM APP DOCK -->
-  <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 glass border-t border-white/15 grid grid-cols-5 h-16 text-[10px] font-mono">
-    <a href="#top" class="flex flex-col items-center justify-center text-savannah-100 hover:text-ember">Explore</a>
-    <a href="#expeditions" class="flex flex-col items-center justify-center text-savannah-100 hover:text-ember">Safaris</a>
-    <a href="#rwenzori" class="flex flex-col items-center justify-center text-savannah-100 hover:text-ember">Rwenzori</a>
-    <a href="#lodge" class="flex flex-col items-center justify-center text-savannah-100 hover:text-ember">Lodge</a>
-    <button onclick="openTripDrawer()" class="flex flex-col items-center justify-center text-ember font-bold">
-      Trip (<span id="mobileTripBadge">0</span>)
-    </button>
+  <!-- FLOATING CHAPTER DOCK -->
+  <nav class="mobile-dock" aria-label="Chapter navigation">
+    <a href="#home" class="dock-item" data-page-link="home" aria-current="page">
+      <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5M5.25 9v11.25h13.5V9"/></svg>
+      <span>Home</span>
+    </a>
+    <a href="#safaris" class="dock-item" data-page-link="safaris">
+      <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" stroke-linejoin="round" d="M15.5 8.5l-2 5-5 2 2-5 5-2z"/></svg>
+      <span>Safaris</span>
+    </a>
+    <a href="#lodge" class="dock-item" data-page-link="lodge">
+      <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 18v-7.5h18V18M3 18v2M21 18v2M6.75 10.5V6h10.5v4.5M7.5 14h2M14.5 14h2"/></svg>
+      <span>Lodge</span>
+    </a>
+    <a href="#about" class="dock-item" data-page-link="about">
+      <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 5.25h16v11.5H9l-5 3.5V5.25zM8 9.5h8M8 12.75h5"/></svg>
+      <span>About</span>
+    </a>
   </nav>
 
   <!-- SAFARI EXPEDITION DOSSIER MODAL -->
@@ -530,6 +2032,40 @@
     </div>
   </div>
 
+  <dialog id="fact-modal" class="fact-modal" closedby="any" aria-labelledby="fact-modal-title" aria-describedby="fact-modal-lead">
+    <div class="fact-modal-shell">
+      <figure class="fact-modal-media" id="fact-modal-media">
+        <img id="fact-modal-image" alt="" width="1600" height="900" decoding="async">
+        <figcaption class="fact-modal-caption">
+          <span class="fact-modal-caption-text" id="fact-modal-caption"></span>
+          <span class="fact-modal-credit" id="fact-modal-credit" hidden></span>
+        </figcaption>
+      </figure>
+      <form method="dialog" class="fact-modal-close-form">
+        <button type="submit" class="fact-modal-close" aria-label="Close fact details" autofocus>
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+      </form>
+      <div class="fact-modal-body" id="fact-modal-body" role="region" aria-label="Fact details" tabindex="0">
+        <div class="fact-modal-topline">
+          <span class="fact-modal-kicker" id="fact-modal-kicker"></span>
+          <span class="fact-modal-stat" id="fact-modal-stat"></span>
+        </div>
+        <h1 class="fact-modal-title" id="fact-modal-title"></h1>
+        <p class="fact-modal-lead" id="fact-modal-lead"></p>
+        <div class="fact-modal-details" id="fact-modal-details"></div>
+        <div class="fact-modal-notes">
+          <p class="fact-modal-notes-label">Field notes</p>
+          <ul id="fact-modal-notes-list"></ul>
+        </div>
+        <p class="fact-modal-source" id="fact-modal-source" hidden></p>
+        <div class="fact-modal-footer">
+          <a class="fact-modal-cta" id="fact-modal-cta" href="#home"></a>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
   <script>
     const DATA = window.TEHILLAH_DATA || { safaris: [], rwenzori: [], gallery: [] };
     const LODGE_ITEM = {
@@ -585,7 +2121,11 @@
     function applyHeroFinder() {
       safariQuery = document.getElementById('heroSearch').value.trim().toLowerCase();
       filterSafaris(document.getElementById('heroCategory').value);
-      document.getElementById('expeditions').scrollIntoView({ behavior: 'smooth' });
+      if (typeof window.tehillahGoTo === 'function') {
+        window.tehillahGoTo('#expeditions');
+      } else {
+        document.getElementById('expeditions').scrollIntoView({ behavior: 'smooth' });
+      }
     }
 
     function filterSafaris(cat) {
@@ -863,7 +2403,7 @@
 
     function updateTripUI() {
       document.getElementById('tripCountBadge').textContent = tripBag.length;
-      document.getElementById('mobileTripBadge').textContent = tripBag.length;
+      document.querySelectorAll('[data-menu-trip-count]').forEach(el => { el.textContent = tripBag.length; });
 
       const lodgeBtn = document.getElementById('lodgePinBtn');
       if (lodgeBtn) {
@@ -952,5 +2492,1043 @@
     filterGallery('all');
     updateTripUI();
   </script>
+
+  <script>
+    (function () {
+      'use strict';
+
+      if ('scrollRestoration' in window.history) window.history.scrollRestoration = 'manual';
+
+      var root = document.documentElement;
+      var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+      var PAGE_ROOT = { home: 'home', safaris: 'safaris', lodge: 'page-lodge', about: 'page-about' };
+      var MENU_ORDER = ['home', 'safaris', 'lodge', 'about'];
+      var VIEW_IDS = { packages: 'safari-view-packages', rwenzori: 'safari-view-rwenzori' };
+
+      var PAGE_META = {
+        home: {
+          label: 'Home',
+          title: 'Tehillah Travels | Uganda Expeditions, Rwenzori Treks & Kakyeera Farm Lodge',
+          description: 'Explore curated Ugandan safaris, Rwenzori Mountain expeditions (5,109m), and Kakyeera Farm Lodge on the Lake Kakyeera Peninsula.'
+        },
+        safaris: {
+          label: 'Safaris & Treks',
+          title: 'Safaris & Treks | Tehillah Travels',
+          description: 'Compare curated Uganda safari packages—from Lake Victoria day excursions to twelve-day grand safaris across Kidepo, Murchison and Queen Elizabeth.'
+        },
+        lodge: {
+          label: 'Kakyeera Farm Lodge',
+          title: 'Kakyeera Farm Lodge | Tehillah Travels',
+          description: 'Stay in thatched cottages on the Lake Kakyeera Peninsula—farm-to-table dining, roaming zebras and quiet lake encounters in western Uganda.'
+        },
+        about: {
+          label: 'About & Contact',
+          title: 'About & Contact | Tehillah Travels',
+          description: 'Meet the team behind Tehillah Travels and Kakyeera Farm Lodge, read guest stories and send a direct enquiry to plan your Uganda journey.'
+        }
+      };
+
+      var RWENZORI_META = {
+        label: 'Rwenzori Treks',
+        title: 'Rwenzori Treks | Tehillah Travels',
+        description: 'Explore Rwenzori expedition routes from day treks to the 9-day Central Circuit and Margherita Peak (5,109m).'
+      };
+
+      var ROUTES = {
+        home: { page: 'home', view: 'packages', target: null },
+        top: { page: 'home', view: 'packages', target: 'top' },
+        safaris: { page: 'safaris', view: 'packages', target: null },
+        expeditions: { page: 'safaris', view: 'packages', target: 'expeditions' },
+        'safari-packages': { page: 'safaris', view: 'packages', target: 'expeditions' },
+        rwenzori: { page: 'safaris', view: 'rwenzori', target: 'rwenzori' },
+        'rwenzori-routes': { page: 'safaris', view: 'rwenzori', target: 'rwenzori' },
+        'uganda-weather': { page: 'safaris', view: 'packages', target: 'uganda-weather' },
+        'safari-weather': { page: 'safaris', view: 'packages', target: 'uganda-weather' },
+        'animal-facts': { page: 'safaris', view: 'packages', target: 'animal-facts' },
+        'safari-faq': { page: 'safaris', view: 'packages', target: 'safari-faq' },
+        'park-faq': { page: 'safaris', view: 'packages', target: 'safari-faq' },
+        lodge: { page: 'lodge', view: 'packages', target: null },
+        gallery: { page: 'lodge', view: 'packages', target: 'gallery' },
+        cottages: { page: 'lodge', view: 'packages', target: 'cottages' },
+        experiences: { page: 'lodge', view: 'packages', target: 'cottages' },
+        wildlife: { page: 'lodge', view: 'packages', target: 'cottages' },
+        'farm-experiences': { page: 'lodge', view: 'packages', target: 'cottages' },
+        tours: { page: 'lodge', view: 'packages', target: 'cottages' },
+        about: { page: 'about', view: 'packages', target: null },
+        contact: { page: 'about', view: 'packages', target: null },
+        'enquiry-section': { page: 'about', view: 'packages', target: 'enquiry-section' },
+        booking: { page: 'about', view: 'packages', target: 'enquiry-section' },
+        'expedition-map-section': { page: 'home', view: 'packages', target: 'expedition-map-section' },
+        'uganda-facts': { page: 'home', view: 'packages', target: 'uganda-facts' },
+        facts: { page: 'home', view: 'packages', target: 'uganda-facts' },
+        faq: { page: 'home', view: 'packages', target: 'faq' },
+        faqs: { page: 'home', view: 'packages', target: 'faq' }
+      };
+
+      var currentPage = PAGE_ROOT[root.dataset.page] ? root.dataset.page : 'home';
+      var currentView = (currentPage === 'safaris' && root.dataset.view === 'rwenzori') ? 'rwenzori' : 'packages';
+      var navToken = 0;
+      var lastKnownHash = location.hash;
+      var activeFallbackAnimation = null;
+      var announceTimer = 0;
+      var announcer = document.getElementById('route-announcer');
+      var metaDescription = document.querySelector('meta[name="description"]');
+      var pageRule = document.getElementById('page-rule');
+
+      function decodeHash(hash) {
+        var raw = String(hash || '').replace(/^#/, '');
+        try { raw = decodeURIComponent(raw); } catch (err) {}
+        return raw.trim();
+      }
+
+      function routeFor(raw) {
+        var key = String(raw || '').toLowerCase();
+        if (!key) return routeFrom(ROUTES.home);
+        if (ROUTES[key]) return routeFrom(ROUTES[key]);
+        if (key === 'main-content') return null;
+        var el = document.getElementById(raw);
+        if (!el) return null;
+        var pageEl = el.closest ? el.closest('.site-page') : null;
+        if (!pageEl || !pageEl.dataset.page) return null;
+        return routeFrom({
+          page: pageEl.dataset.page,
+          view: el.closest('#safari-view-rwenzori') ? 'rwenzori' : 'packages',
+          target: el.id
+        });
+      }
+
+      function routeFrom(value) {
+        return { page: value.page, view: value.view, target: value.target };
+      }
+
+      function normalizeRoute(value) {
+        if (!value) return null;
+        var page = PAGE_ROOT[value.page] ? value.page : 'home';
+        var view = (page === 'safaris' && value.view === 'rwenzori') ? 'rwenzori' : 'packages';
+        var targetEl = value.target ? document.getElementById(value.target) : null;
+        return { page: page, view: view, target: targetEl ? value.target : null };
+      }
+
+      function setCurrentLinks(page) {
+        var links = document.querySelectorAll('[data-page-link], [data-menu-link]');
+        for (var i = 0; i < links.length; i++) {
+          var link = links[i];
+          var linkPage = link.hasAttribute('data-page-link') ? link.dataset.pageLink : link.dataset.menuLink;
+          if (linkPage === page) link.setAttribute('aria-current', 'page');
+          else link.removeAttribute('aria-current');
+        }
+      }
+
+      function updateMeta(route) {
+        var meta = PAGE_META[route.page];
+        if (route.page === 'safaris' && route.view === 'rwenzori') meta = RWENZORI_META;
+        document.title = meta.title;
+        if (metaDescription) metaDescription.setAttribute('content', meta.description);
+      }
+
+      function applyRoute(route) {
+        currentPage = route.page;
+        currentView = route.view;
+        root.dataset.page = route.page;
+        root.dataset.view = route.view;
+
+        for (var page in PAGE_ROOT) {
+          if (!Object.prototype.hasOwnProperty.call(PAGE_ROOT, page)) continue;
+          var el = document.getElementById(PAGE_ROOT[page]);
+          if (el) el.hidden = page !== route.page;
+        }
+
+        var rwActive = route.view === 'rwenzori';
+        var packagesView = document.getElementById(VIEW_IDS.packages);
+        var rwenzoriView = document.getElementById(VIEW_IDS.rwenzori);
+        if (packagesView) packagesView.hidden = rwActive;
+        if (rwenzoriView) rwenzoriView.hidden = !rwActive;
+
+        var tabs = document.querySelectorAll('[data-safari-view]');
+        for (var i = 0; i < tabs.length; i++) {
+          var selected = tabs[i].dataset.safariView === route.view;
+          tabs[i].setAttribute('aria-selected', String(selected));
+          tabs[i].tabIndex = selected ? 0 : -1;
+        }
+
+        setCurrentLinks(route.page);
+        updateMeta(route);
+      }
+
+      function scrollToDestination(route, behavior) {
+        var smooth = behavior === 'smooth' && !reducedMotion.matches;
+        var previous = root.style.scrollBehavior;
+        if (!smooth) root.style.scrollBehavior = 'auto';
+        if (route.target && route.target !== 'top') {
+          var target = document.getElementById(route.target);
+          if (target) {
+            target.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'start' });
+            if (!smooth) root.style.scrollBehavior = previous;
+            return;
+          }
+        }
+        window.scrollTo({ top: 0, left: 0, behavior: smooth ? 'smooth' : 'auto' });
+        if (!smooth) root.style.scrollBehavior = previous;
+      }
+
+      function targetLabel(target) {
+        if (!target) return '';
+        var heading = target.matches('h1,h2,h3,h4,h5,h6') ? target : target.querySelector('h1,h2,h3,h4,h5,h6');
+        if (!heading) {
+          var section = target.closest('section');
+          heading = section ? section.querySelector('h1,h2,h3,h4,h5,h6') : null;
+        }
+        var label = heading ? heading.textContent : target.id.replace(/-/g, ' ');
+        return label.replace(/\s+/g, ' ').trim();
+      }
+
+      function focusDestination(route) {
+        var focusEl = null;
+        if (route.target && route.target !== 'top') {
+          var target = document.getElementById(route.target);
+          if (target) {
+            focusEl = target.matches('h1,h2,h3,h4,h5,h6') ? target : target.querySelector('h1,h2,h3,h4,h5,h6');
+            if (!focusEl) focusEl = target;
+          }
+        }
+        if (!focusEl) {
+          var pageEl = document.getElementById(PAGE_ROOT[route.page]);
+          focusEl = pageEl ? pageEl.querySelector('[data-page-heading]') : null;
+        }
+        if (!focusEl) return;
+        if (!focusEl.hasAttribute('tabindex')) focusEl.setAttribute('tabindex', '-1');
+        focusEl.setAttribute('data-route-focus', '');
+        focusEl.focus({ preventScroll: true });
+      }
+
+      function announceRoute(route) {
+        if (!announcer) return;
+        var meta = (route.page === 'safaris' && route.view === 'rwenzori') ? RWENZORI_META : PAGE_META[route.page];
+        var message = meta.label;
+        if (route.page === 'safaris' && route.view === 'rwenzori') message = 'Safaris & Treks — Rwenzori Treks';
+        if (route.target && route.target !== 'top') {
+          var label = targetLabel(document.getElementById(route.target));
+          if (label) message += ' — ' + label;
+        }
+        window.clearTimeout(announceTimer);
+        announcer.textContent = '';
+        announceTimer = window.setTimeout(function () {
+          announcer.textContent = message;
+        }, 50);
+      }
+
+      function syncTabIndicator() {
+        var nav = document.querySelector('.site-tabs');
+        if (!nav) return;
+        var indicator = nav.querySelector('.site-tab-indicator');
+        var active = nav.querySelector('.site-tab[aria-current="page"]');
+        if (!indicator) return;
+        if (!active || active.offsetWidth === 0 || window.getComputedStyle(nav).display === 'none') {
+          indicator.classList.remove('is-ready');
+          return;
+        }
+        indicator.style.width = active.offsetWidth + 'px';
+        indicator.style.transform = 'translate3d(' + active.offsetLeft + 'px, 0, 0)';
+        indicator.classList.add('is-ready');
+      }
+
+      function runPageRule() {
+        if (!pageRule || reducedMotion.matches) return;
+        pageRule.classList.remove('is-running');
+        void pageRule.offsetWidth;
+        pageRule.classList.add('is-running');
+      }
+
+      function navigate(input, opts) {
+        opts = opts || {};
+        var route = normalizeRoute(input);
+        if (!route) return false;
+
+        document.dispatchEvent(new CustomEvent('tehillah:navigate', {
+          detail: { page: route.page, view: route.view, target: route.target }
+        }));
+
+        var token = ++navToken;
+        var samePage = route.page === currentPage;
+        var viewChanged = route.view !== currentView;
+        var hashStr = opts.hashStr !== undefined ? opts.hashStr : (route.target ? '#' + route.target : '#' + route.page);
+        var nextHash = hashStr === '#' ? '' : hashStr;
+
+        if (opts.push) {
+          var nextUrl = location.pathname + location.search + nextHash;
+          var currentUrl = location.pathname + location.search + location.hash;
+          if (nextUrl !== currentUrl) window.history.pushState({ tehillah: true }, '', nextUrl);
+        }
+        lastKnownHash = location.hash;
+
+        if (activeFallbackAnimation) {
+          activeFallbackAnimation.cancel();
+          activeFallbackAnimation = null;
+        }
+
+        var shouldScroll = opts.scroll !== false;
+
+        function finalize() {
+          if (token !== navToken) return;
+          syncTabIndicator();
+          if (!opts.initial) {
+            if (!opts.keepFocus) focusDestination(route);
+            announceRoute(route);
+          }
+          document.dispatchEvent(new CustomEvent('tehillah:route', {
+            detail: { page: route.page, view: route.view, target: route.target }
+          }));
+        }
+
+        function apply() {
+          applyRoute(route);
+          if (shouldScroll) {
+            var behavior = (samePage && !opts.initial && !opts.instant && !reducedMotion.matches) ? 'smooth' : 'auto';
+            scrollToDestination(route, behavior);
+          }
+        }
+
+        if (!opts.initial && (!samePage || viewChanged)) runPageRule();
+
+        if (samePage) {
+          apply();
+          var settled = Promise.resolve();
+          if (viewChanged && route.page === 'safaris' && !opts.initial && !reducedMotion.matches) {
+            var shown = document.getElementById(VIEW_IDS[route.view]);
+            if (shown && shown.animate) {
+              var viewAnim = shown.animate(
+                [
+                  { opacity: 0, transform: 'translateY(12px)' },
+                  { opacity: 1, transform: 'translateY(0)' }
+                ],
+                { duration: 380, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' }
+              );
+              activeFallbackAnimation = viewAnim;
+              settled = viewAnim.finished.catch(function () {}).then(function () {
+                if (activeFallbackAnimation === viewAnim) activeFallbackAnimation = null;
+              });
+            }
+          }
+          settled.then(finalize);
+          return true;
+        }
+
+        var supportsViewTransitions = typeof document.startViewTransition === 'function';
+        if (supportsViewTransitions && !reducedMotion.matches && !opts.instant) {
+          var transition;
+          try {
+            transition = document.startViewTransition(function () {
+              if (token !== navToken) return;
+              apply();
+            });
+          } catch (err) {
+            apply();
+            finalize();
+            return true;
+          }
+          if (transition && transition.finished) {
+            transition.ready.catch(function () {});
+            transition.finished.catch(function () {}).then(finalize);
+          } else {
+            finalize();
+          }
+          return true;
+        }
+
+        apply();
+        var pageEl = document.getElementById(PAGE_ROOT[route.page]);
+        if (pageEl && pageEl.animate && !reducedMotion.matches && !opts.instant) {
+          var pageAnim = pageEl.animate(
+            [
+              { opacity: 0, transform: 'translateY(20px)' },
+              { opacity: 1, transform: 'translateY(0)' }
+            ],
+            { duration: 420, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' }
+          );
+          activeFallbackAnimation = pageAnim;
+          pageAnim.finished.catch(function () {}).then(function () {
+            if (activeFallbackAnimation === pageAnim) activeFallbackAnimation = null;
+            finalize();
+          });
+        } else {
+          finalize();
+        }
+        return true;
+      }
+
+      var menu = document.getElementById('site-menu');
+      var menuToggle = document.getElementById('menu-toggle');
+      var menuLabel = menuToggle ? menuToggle.querySelector('.menu-toggle-label') : null;
+      var scroller = menu ? menu.querySelector('[data-menu-scroller]') : null;
+      var menuCloseButton = menu ? menu.querySelector('[data-menu-close]') : null;
+      var menuLinks = menu ? Array.prototype.slice.call(menu.querySelectorAll('[data-menu-link]')) : [];
+      var previews = menu ? Array.prototype.slice.call(menu.querySelectorAll('[data-menu-preview]')) : [];
+      var quotes = menu ? Array.prototype.slice.call(menu.querySelectorAll('[data-menu-quote]')) : [];
+      var menuActiveIndex = document.getElementById('menuActiveIndex');
+      var menuReturnFocus = null;
+      var menuSuppressFocus = false;
+      var snapTimer = 0;
+
+      function setMenuPreview(page) {
+        if (MENU_ORDER.indexOf(page) === -1) page = 'home';
+        previews.forEach(function (preview) {
+          preview.classList.toggle('is-active', preview.dataset.menuPreview === page);
+        });
+        quotes.forEach(function (quote) {
+          quote.hidden = quote.dataset.menuQuote !== page;
+        });
+        if (menuActiveIndex) menuActiveIndex.textContent = ('0' + (MENU_ORDER.indexOf(page) + 1)).slice(-2);
+      }
+
+      function resetMenuScroll() {
+        if (!scroller) return;
+        scroller.style.scrollBehavior = 'auto';
+        scroller.scrollLeft = 0;
+        scroller.style.scrollBehavior = '';
+      }
+
+      function openMenu() {
+        if (!menu || menu.open) return;
+        menuReturnFocus = document.activeElement && document.activeElement.focus ? document.activeElement : menuToggle;
+        menuSuppressFocus = false;
+        menu.showModal();
+        resetMenuScroll();
+        setMenuPreview(currentPage);
+        menu.classList.add('is-open');
+        if (menuToggle) {
+          menuToggle.setAttribute('aria-expanded', 'true');
+          menuToggle.setAttribute('aria-label', 'Close menu');
+        }
+        if (menuLabel) menuLabel.textContent = 'Close';
+        root.style.overflow = 'hidden';
+        window.requestAnimationFrame(function () {
+          if (!menu.open) return;
+          var activeLink = menu.querySelector('[data-menu-link="' + currentPage + '"]');
+          if (activeLink) activeLink.focus({ preventScroll: true });
+          else if (menuCloseButton) menuCloseButton.focus({ preventScroll: true });
+        });
+      }
+
+      function closeMenu(opts) {
+        if (!menu || !menu.open) return;
+        menuSuppressFocus = !opts || opts.returnFocus === false;
+        menu.close();
+      }
+
+      if (menu) {
+        menu.addEventListener('close', function () {
+          var shouldRestoreFocus = !menuSuppressFocus;
+          menuSuppressFocus = false;
+          menu.classList.remove('is-open');
+          resetMenuScroll();
+          root.style.overflow = '';
+          if (menuToggle) {
+            menuToggle.setAttribute('aria-expanded', 'false');
+            menuToggle.setAttribute('aria-label', 'Open menu');
+          }
+          if (menuLabel) menuLabel.textContent = 'Menu';
+          var returnTarget = menuReturnFocus || menuToggle;
+          menuReturnFocus = null;
+          if (shouldRestoreFocus && returnTarget && document.contains(returnTarget)) {
+            returnTarget.focus({ preventScroll: true });
+          }
+        });
+
+        menu.addEventListener('cancel', function (e) {
+          e.preventDefault();
+          closeMenu();
+        });
+
+        if (menuCloseButton) {
+          menuCloseButton.addEventListener('click', function () { closeMenu(); });
+        }
+
+        menuLinks.forEach(function (link) {
+          var page = link.dataset.menuLink;
+          link.addEventListener('mouseenter', function () { setMenuPreview(page); });
+          link.addEventListener('focus', function () { setMenuPreview(page); });
+        });
+
+        var menuTrip = menu.querySelector('[data-menu-trip]');
+        if (menuTrip) {
+          menuTrip.addEventListener('click', function () {
+            var openDrawer = function () {
+              if (typeof window.openTripDrawer === 'function') window.openTripDrawer();
+            };
+            menu.addEventListener('close', function () {
+              window.requestAnimationFrame(openDrawer);
+            }, { once: true });
+            closeMenu({ returnFocus: false });
+          });
+        }
+
+        menu.addEventListener('keydown', function (e) {
+          if (e.key !== 'Tab') return;
+          var focusables = Array.prototype.slice.call(menu.querySelectorAll('a[href], button:not([disabled])'));
+          focusables = focusables.filter(function (el) {
+            return el.tabIndex !== -1 && !el.hidden && el.getClientRects().length > 0;
+          });
+          if (!focusables.length) return;
+          var first = focusables[0];
+          var last = focusables[focusables.length - 1];
+          if (e.shiftKey && document.activeElement === first) {
+            e.preventDefault();
+            last.focus();
+          } else if (!e.shiftKey && document.activeElement === last) {
+            e.preventDefault();
+            first.focus();
+          }
+        });
+
+        if (scroller) {
+          scroller.addEventListener('scroll', function () {
+            window.clearTimeout(snapTimer);
+            snapTimer = window.setTimeout(function () {
+              if (!menu.open || !scroller.clientWidth) return;
+              if (scroller.scrollLeft > scroller.clientWidth * 0.6) closeMenu();
+            }, 140);
+          }, { passive: true });
+        }
+
+        if (menuToggle) menuToggle.addEventListener('click', openMenu);
+      }
+
+      function activateSafariView(view, opts) {
+        opts = opts || {};
+        if (view !== 'packages' && view !== 'rwenzori') return;
+        if (currentPage === 'safaris' && currentView === view) return;
+        navigate(
+          { page: 'safaris', view: view, target: null },
+          {
+            hashStr: view === 'rwenzori' ? '#rwenzori' : '#safari-packages',
+            push: opts.push !== false,
+            scroll: false,
+            keepFocus: true
+          }
+        );
+      }
+
+      var safariTabs = document.querySelectorAll('[data-safari-view]');
+      for (var t = 0; t < safariTabs.length; t++) {
+        safariTabs[t].addEventListener('click', function () {
+          activateSafariView(this.dataset.safariView);
+        });
+      }
+
+      var safariTablist = document.querySelector('.safari-seg');
+      if (safariTablist) {
+        safariTablist.addEventListener('keydown', function (e) {
+          var tabs = Array.prototype.slice.call(safariTablist.querySelectorAll('[role="tab"]'));
+          var idx = tabs.indexOf(document.activeElement);
+          if (idx === -1) return;
+          var next = null;
+          if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next = (idx + 1) % tabs.length;
+          else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') next = (idx - 1 + tabs.length) % tabs.length;
+          else if (e.key === 'Home') next = 0;
+          else if (e.key === 'End') next = tabs.length - 1;
+          else return;
+          e.preventDefault();
+          tabs[next].focus();
+          activateSafariView(tabs[next].dataset.safariView);
+        });
+      }
+
+      document.addEventListener('click', function (e) {
+        if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        var link = e.target.closest ? e.target.closest('a[href]') : null;
+        if (!link || link.hasAttribute('download')) return;
+        if (link.target && link.target !== '_self') return;
+        var url;
+        try { url = new URL(link.href, location.href); } catch (err) { return; }
+        if (url.origin !== location.origin || url.pathname !== location.pathname || url.search !== location.search) return;
+        if (!url.hash || url.hash === '#') return;
+        var route = routeFor(decodeHash(url.hash));
+        if (!route) return;
+        e.preventDefault();
+        if (menu && menu.open && menu.contains(link)) closeMenu({ returnFocus: false });
+        navigate(route, { hashStr: url.hash, push: true });
+      });
+
+      function syncFromLocation() {
+        if (location.hash === lastKnownHash) return;
+        lastKnownHash = location.hash;
+        var route = routeFor(decodeHash(location.hash));
+        if (!route) return;
+        if (menu && menu.open) closeMenu({ returnFocus: false });
+        navigate(normalizeRoute(route), { hashStr: location.hash, push: false });
+      }
+
+      window.addEventListener('popstate', syncFromLocation);
+      window.addEventListener('hashchange', syncFromLocation);
+
+      window.tehillahGoTo = function (hash, opts) {
+        var hashStr = !hash ? '' : (String(hash).charAt(0) === '#' ? String(hash) : '#' + hash);
+        var route = routeFor(decodeHash(hashStr));
+        if (!route) return false;
+        if (menu && menu.open) closeMenu({ returnFocus: false });
+        var options = Object.assign({}, opts || {});
+        options.hashStr = hashStr;
+        if (options.push === undefined) options.push = true;
+        return navigate(route, options);
+      };
+
+      var resizeFrame = 0;
+      window.addEventListener('resize', function () {
+        window.cancelAnimationFrame(resizeFrame);
+        resizeFrame = window.requestAnimationFrame(syncTabIndicator);
+      });
+
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(function () { syncTabIndicator(); });
+      }
+
+      var initialRoute = normalizeRoute(routeFor(decodeHash(location.hash)) || ROUTES.home);
+      navigate(initialRoute, { hashStr: location.hash, push: false, initial: true, instant: true });
+      lastKnownHash = location.hash;
+
+      var initialToken = navToken;
+      var initialInteracted = false;
+      function markInitialInteraction() { initialInteracted = true; }
+      window.addEventListener('wheel', markInitialInteraction, { passive: true, once: true });
+      window.addEventListener('touchstart', markInitialInteraction, { passive: true, once: true });
+      window.addEventListener('keydown', markInitialInteraction, { once: true });
+      function settleInitialScroll() {
+        if (navToken !== initialToken || initialInteracted || (menu && menu.open)) return;
+        scrollToDestination(initialRoute, 'instant');
+        syncTabIndicator();
+      }
+      window.requestAnimationFrame(settleInitialScroll);
+      if (document.readyState === 'complete') window.setTimeout(settleInitialScroll, 0);
+      else window.addEventListener('load', settleInitialScroll, { once: true });
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(settleInitialScroll);
+    })();
+  </script>
+  <script>
+    (function () {
+      var FACTS = {
+        gorillas: {
+          kicker: '01 · Primates',
+          stat: '50%+',
+          title: 'Half the world’s mountain gorillas live in Uganda',
+          lead: 'They are protected across Bwindi Impenetrable and Mgahinga Gorilla National Parks—one of conservation’s great comeback stories.',
+          details: [
+            'Bwindi’s steep, mist-wrapped forest and the bamboo zones of Mgahinga offer two very different settings for a gorilla encounter. Treks are led by rangers and trackers who read the forest each morning before small groups set out.',
+            'Mountain gorilla families are led by a silverback. Encounters are deliberately quiet and brief—typically up to an hour with a habituated group, with no feeding or touching—so the visit never disrupts the troop’s routine.'
+          ],
+          notes: [
+            'Where to look: Bwindi Impenetrable and Mgahinga Gorilla National Parks.',
+            'Good to know: gorilla permits are limited and usually shape the itinerary, so share your dates early.',
+            'Best paired with: savanna or Rwenzori days on a custom Uganda journey.'
+          ],
+          source: 'Country figures: Uganda Wildlife Authority.',
+          image: 'assets/images/facts/mountain-gorilla-bwindi.jpg',
+          imageAlt: 'A mountain gorilla sitting among dense green foliage in Bwindi Impenetrable National Park',
+          imageCaption: 'A mountain gorilla in Bwindi Impenetrable National Park.',
+          imageCredit: {
+            author: 'Thomas Fuhrmann',
+            sourceLabel: 'Wikimedia Commons',
+            sourceUrl: 'https://commons.wikimedia.org/wiki/File:A_Mountain_gorilla_(Gorilla_beringei_beringei)_in_Bwindi_Impenetrable_02.jpg',
+            licenseLabel: 'CC BY-SA 4.0',
+            licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+            note: 'cropped'
+          },
+          cta: { label: 'Ask about a custom Uganda journey', href: '#enquiry-section' }
+        },
+        rwenzori: {
+          kicker: '02 · Mountains',
+          stat: '5,109m',
+          title: 'Glaciers on the equator',
+          lead: 'Margherita Peak in the Rwenzori is Africa’s third-highest point, reached through forest, bamboo, heather and afro-alpine bog.',
+          details: [
+            'The Rwenzori is not one peak but a range of jagged summits, including Mount Stanley’s Margherita Peak—Uganda’s highest point. Trails climb through rainforest, bamboo, heather and giant lobelias, then afro-alpine bog and bare rock.',
+            'At altitude the weather can turn quickly and nights are cold, so the final climb to Margherita Peak involves glacier travel with ropes and guides. Shorter treks reach the valleys and high camps; longer itineraries allow more time to acclimatise and attempt the peaks.'
+          ],
+          notes: [
+            'Where to look: Rwenzori Mountains National Park, along Uganda’s western border.',
+            'Trail character: steep, wet and cold at altitude; waterproof boots and warm layers matter.',
+            'Best paired with: a Queen Elizabeth safari or a rest day at Kakyeera Farm Lodge.'
+          ],
+          source: 'Country figures: Uganda Wildlife Authority.',
+          image: 'assets/images/safaris/rwenzori-glaciers.jpg',
+          imageAlt: 'Glaciers and snow on the peaks of the Rwenzori Mountains',
+          imageCaption: 'The Rwenzori’s equatorial glaciers and high peaks.',
+          cta: { label: 'Explore Rwenzori treks', href: '#rwenzori' }
+        },
+        birds: {
+          kicker: '03 · Birdlife',
+          stat: '1,070+',
+          title: 'More than 1,070 bird species recorded',
+          lead: 'Uganda holds one of Africa’s richest bird lists—and Mabamba’s papyrus wetlands are a favourite hunting ground for the shoebill.',
+          details: [
+            'That total reflects how many habitats fit inside one country: papyrus swamps, Rift Valley lakes, rainforest, open savanna and high montane forest. A birding route can change character completely from one stop to the next.',
+            'The shoebill is the headline draw, but a good local guide also reads calls and behaviour to find kingfishers, turacos, bee-eaters and raptors. In Mabamba, a quiet dugout canoe and a patient paddler often make the difference between a glimpse and a proper sighting.'
+          ],
+          notes: [
+            'Signature species: shoebill, African fish eagle and Rwenzori turaco.',
+            'Where to look: Mabamba Swamp for shoebills; Bwindi, Queen Elizabeth and Murchison Falls for forest and savanna birding.',
+            'Best paired with: the Mabamba Shoebill Expedition or a Lake Victoria day extension.'
+          ],
+          source: 'Country figures: Uganda Wildlife Authority.',
+          image: 'assets/images/safaris/mabamba-shoebill.jpg',
+          imageAlt: 'A shoebill stork standing among wetland vegetation at Mabamba Swamp',
+          imageCaption: 'A shoebill stork at Mabamba Swamp.',
+          cta: { label: 'Find the shoebill safari', href: '#expeditions' }
+        },
+        nile: {
+          kicker: '04 · Rivers & lakes',
+          stat: 'Jinja',
+          title: 'Where the Nile sets out',
+          lead: 'Africa’s largest lake drains north from Jinja as the Victoria Nile, then forces through a narrow rock gap at Murchison Falls.',
+          details: [
+            'Lake Victoria, Africa’s largest lake by area, slips north into the Victoria Nile at Jinja. Follow the river west and it gathers pace through Lake Kyoga before reaching Murchison Falls, where it is squeezed through a gap barely six metres wide and drops about 43 metres into a spray-filled gorge.',
+            'That geography gives Uganda two very different Nile experiences: source-of-the-Nile boat rides and lakeside sunsets around Jinja, and a launch cruise beneath Murchison’s thundering falls in the northwest.'
+          ],
+          notes: [
+            'Where to look: Jinja at the source of the Nile; Murchison Falls National Park for the falls and river cruise.',
+            'Look for: hippos, crocodiles, waterbirds and the rainbows that often hang in the spray at Murchison.',
+            'Best paired with: the 12-Day Grand Safari, which ends with a Nile cruise at Murchison Falls.'
+          ],
+          source: 'Country figures: Uganda Wildlife Authority.',
+          image: 'assets/images/facts/murchison-falls-nile.jpg',
+          imageAlt: 'Murchison Falls forcing through a narrow rock gorge with a rainbow in the spray',
+          imageCaption: 'The Victoria Nile squeezing through Murchison Falls.',
+          imageCredit: {
+            author: 'Jedesto',
+            sourceLabel: 'Wikimedia Commons',
+            sourceUrl: 'https://commons.wikimedia.org/wiki/File:Murchison_Falls_(19615).jpg',
+            licenseLabel: 'CC BY-SA 4.0',
+            licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+            note: 'cropped'
+          },
+          cta: { label: 'See the Grand Safari', href: '#expeditions' }
+        },
+        lions: {
+          kicker: '05 · Wildlife',
+          stat: 'Ishasha',
+          title: 'Lions in the fig trees',
+          lead: 'Queen Elizabeth National Park’s Ishasha sector is known for lions resting in ancient fig trees—an unusual sight on the open savanna.',
+          details: [
+            'The Ishasha sector lies in the far south of Queen Elizabeth National Park, where open savanna meets riverine woodland along the Ishasha River. Fig trees give lions shade, a breeze and a clear view over the plains—and a habit of draping themselves along the branches.',
+            'Tree-climbing is not unique to Ishasha, but the sight of a pride sprawled across a fig tree is one of Uganda’s signature wildlife moments. The lions move naturally: one game drive may find several in the branches, another may find them resting in the grass.'
+          ],
+          notes: [
+            'Where to look: Ishasha sector, southern Queen Elizabeth National Park.',
+            'Look for: lions in fig trees, elephants, buffalo and Uganda kob on the surrounding plains.',
+            'Best paired with: a Kazinga Channel boat cruise and game drives in the park’s northern sector.'
+          ],
+          source: 'Country figures: Uganda Wildlife Authority.',
+          image: 'assets/images/safaris/queen-elizabeth.jpg',
+          imageAlt: 'Lions resting on a tree branch in Queen Elizabeth National Park',
+          imageCaption: 'Tree-climbing lions in Queen Elizabeth’s Ishasha sector.',
+          cta: { label: 'Meet Queen Elizabeth', href: '#expeditions' }
+        },
+        parks: {
+          kicker: '06 · Conservation',
+          stat: '10 + 12',
+          title: 'National parks & reserves',
+          lead: 'Uganda protects 10 national parks and 12 wildlife reserves, from Kidepo’s arid plains to the glaciers of the Rwenzori.',
+          details: [
+            'Uganda’s protected areas are deliberately varied: the savannas of Murchison Falls and Kidepo, the forests of Bwindi and Kibale, the glaciers of the Rwenzori, and the lakes and wetlands of Lake Mburo and Mount Elgon. Together, the 10 national parks and 12 wildlife reserves form the backbone of that network.',
+            'The wildlife reserves add buffer zones and corridors alongside the national parks, linking landscapes from the northeastern borderlands to the southwest. For travellers, that means a single trip can move from big-game plains to primate forest to high mountain without crossing a border.'
+          ],
+          notes: [
+            'Where to look: Kidepo, Murchison Falls, Queen Elizabeth, Bwindi, Rwenzori and Mount Elgon are among the best-known parks.',
+            'Good to know: the interactive atlas plots key destinations; tap a pin for route ideas and details.',
+            'Best paired with: a custom itinerary that links parks by landscape rather than trying to cover them all at once.'
+          ],
+          source: 'Country figures: Uganda Wildlife Authority.',
+          image: 'assets/images/safaris/sipi-falls.webp',
+          imageAlt: 'Sipi Falls cascading over a cliff on the slopes of Mount Elgon in eastern Uganda',
+          imageCaption: 'Sipi Falls on the slopes of Mount Elgon.',
+          cta: { label: 'Open the interactive atlas', href: '#expedition-map-section' }
+        },
+        kakyeera: {
+          kicker: '07 · Lake Kakyeera',
+          stat: 'Zebras',
+          title: 'Wild neighbours at breakfast',
+          lead: 'At Kakyeera Farm Lodge, wild zebras and elands graze beside Ankole cattle on a working farm on the Lake Kakyeera Peninsula.',
+          details: [
+            'Kakyeera Farm Lodge sits on the Lake Kakyeera Peninsula, where a working farm shares its grasslands with wild zebras, elands and other antelope. Ankole cattle move through the same fields, making the farm itself part of the wildlife experience.',
+            'Days can be as slow or active as you like: birdwatching around the lake, lakeside moments, farm-to-table meals and easy access to southwestern Uganda’s safari circuit. The peninsula is about four hours by road from Kampala and thirty minutes off the Masaka–Mbarara Highway.'
+          ],
+          notes: [
+            'Where to look: Lake Kakyeera Peninsula, near Lyantonde in South Western Uganda.',
+            'Look for: zebras, elands, hippos and Ankole cattle around the lake, with 100+ bird species recorded.',
+            'Best paired with: a safari circuit on the way to or from Queen Elizabeth National Park.'
+          ],
+          source: 'Lodge details: Kakyeera Farm Lodge.',
+          image: 'assets/images/experiences/1200x800/coexistence-grazing.jpg',
+          imageAlt: 'Ankole cattle, zebras and elands grazing together on the Lake Kakyeera Peninsula',
+          imageCaption: 'Zebras, elands and Ankole cattle sharing the grasslands at Kakyeera.',
+          cta: { label: 'Discover the lodge', href: '#lodge' }
+        }
+      };
+
+      var ANIMAL_FACTS = {
+        gorilla: {
+          kicker: '01 · Primates',
+          stat: 'Bwindi',
+          title: 'Mountain gorilla',
+          lead: 'The world’s largest living primate lives in the mist-wrapped forests of Bwindi and Mgahinga.',
+          details: [
+            'Mountain gorillas live in tight family groups led by a silverback, moving through the forest in search of leaves, shoots, roots and fruit. Their day is unhurried—feeding, resting, playing and building fresh nests each evening.',
+            'Bwindi Impenetrable National Park and Mgahinga Gorilla National Park protect Uganda’s mountain gorilla populations. Treks are guided by rangers and trackers who find each habituated group early, so visitors can observe quietly without disrupting the family’s routine.'
+          ],
+          notes: [
+            'Where to look: Bwindi Impenetrable and Mgahinga Gorilla National Parks.',
+            'Good to know: gorilla permits are limited and usually shape the itinerary; share your dates early.',
+            'Best paired with: a savanna safari or a custom Uganda journey.'
+          ],
+          source: 'Species and park references: Uganda Wildlife Authority.',
+          image: 'assets/images/facts/mountain-gorilla-bwindi.jpg',
+          imageAlt: 'A mountain gorilla sitting among dense green foliage in Bwindi Impenetrable National Park',
+          imageCaption: 'A mountain gorilla in Bwindi Impenetrable National Park.',
+          imageCredit: {
+            author: 'Thomas Fuhrmann',
+            sourceLabel: 'Wikimedia Commons',
+            sourceUrl: 'https://commons.wikimedia.org/wiki/File:A_Mountain_gorilla_(Gorilla_beringei_beringei)_in_Bwindi_Impenetrable_02.jpg',
+            licenseLabel: 'CC BY-SA 4.0',
+            licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+            note: 'cropped'
+          },
+          cta: { label: 'Plan a gorilla journey', href: '#enquiry-section' }
+        },
+        shoebill: {
+          kicker: '02 · Wetlands',
+          stat: 'Mabamba',
+          title: 'Shoebill',
+          lead: 'With a boot-shaped bill and a statue-still hunting pose, the shoebill is one of Africa’s most extraordinary birds.',
+          details: [
+            'Shoebills inhabit freshwater marshes and papyrus swamps, where they stand motionless for long stretches before lunging at lungfish and other fish. Their massive, hooked bill is built for gripping slippery prey—and their stare has been compared to something prehistoric.',
+            'Mabamba Swamp, on the edge of Lake Victoria, is a reliable place to look for them by dugout canoe. Because shoebills often disappear into tall papyrus, a local guide who knows their favourite channels makes all the difference.'
+          ],
+          notes: [
+            'Where to look: Mabamba Swamp, with additional wetland habitat in Murchison Falls and the Albert Nile.',
+            'How to watch: a slow, quiet canoe trip gives the best chance of a sighting without disturbing the bird.',
+            'Best paired with: the Mabamba Shoebill Expedition.'
+          ],
+          source: 'Species and park references: Uganda Wildlife Authority.',
+          image: 'assets/images/safaris/mabamba-shoebill.jpg',
+          imageAlt: 'A shoebill stork standing among wetland vegetation at Mabamba Swamp',
+          imageCaption: 'A shoebill stork at Mabamba Swamp.',
+          cta: { label: 'Explore the Mabamba Shoebill Expedition', href: '#expeditions' }
+        },
+        lion: {
+          kicker: '03 · Big cats',
+          stat: 'Ishasha',
+          title: 'Tree-climbing lions',
+          lead: 'In Queen Elizabeth’s Ishasha sector, lions climb into large fig trees to rest above the savanna.',
+          details: [
+            'The Ishasha sector lies in the far south of Queen Elizabeth National Park, where open grassland meets riverine woodland along the Ishasha River. Fig trees offer shade, a breeze and a wide view of passing buffalo, elephants and Uganda kob.',
+            'Climbing is learned behaviour rather than something every lion does daily. Guides check the traditional fig trees on morning and afternoon game drives, but the cats move freely—one outing may find several sprawled along a branch, another only long grass.'
+          ],
+          notes: [
+            'Where to look: Ishasha sector, southern Queen Elizabeth National Park.',
+            'Look for: lions in the fig trees, elephants, buffalo and Uganda kob on the surrounding plains.',
+            'Best paired with: a Kazinga Channel boat cruise and game drives in the park’s northern sector.'
+          ],
+          source: 'Species and park references: Uganda Wildlife Authority.',
+          image: 'assets/images/safaris/queen-elizabeth.jpg',
+          imageAlt: 'Lionesses resting on a thick branch of a fig tree in Queen Elizabeth National Park',
+          imageCaption: 'Lions resting in the fig trees of Queen Elizabeth’s Ishasha sector.',
+          cta: { label: 'Meet Queen Elizabeth', href: '#expeditions' }
+        },
+        chimpanzee: {
+          kicker: '04 · Rainforest',
+          stat: 'Kibale',
+          title: 'Chimpanzee',
+          lead: 'Our closest living relatives live in Uganda’s rainforests, from Kibale’s tracked communities to rescued chimps at Ngamba Island.',
+          details: [
+            'Chimpanzees are highly social and intelligent, living in large communities that split into smaller parties to forage for fruit, leaves and insects. They use tools, build sleeping nests and communicate through calls, gestures and expressions.',
+            'Kibale National Park is one of Africa’s best destinations for tracking habituated chimpanzees, while Ngamba Island Chimpanzee Sanctuary on Lake Victoria cares for rescued chimpanzees. Both offer a close look at primate behaviour and the importance of protecting forest habitat.'
+          ],
+          notes: [
+            'Where to look: Kibale National Park for forest tracking; Ngamba Island Chimpanzee Sanctuary for a Lake Victoria day visit.',
+            'Look for: grooming, tool use and nest building—let a guide know if you want to focus on primate behaviour.',
+            'Best paired with: a custom Uganda itinerary linking Kibale with Queen Elizabeth or Bwindi.'
+          ],
+          source: 'Species and park references: Uganda Wildlife Authority.',
+          image: 'assets/images/safaris/ngamba-island-chimps.jpg',
+          imageAlt: 'Chimpanzees resting and grooming in a grassy clearing at Ngamba Island Chimpanzee Sanctuary',
+          imageCaption: 'Chimpanzees at Ngamba Island Chimpanzee Sanctuary.',
+          cta: { label: 'Find the Ngamba Island day trip', href: '#expeditions' }
+        },
+        hippo: {
+          kicker: '05 · Waterways',
+          stat: 'Kazinga',
+          title: 'Hippopotamus',
+          lead: 'The name means “river horse”, but the hippopotamus is most at home half-submerged in Uganda’s lakes and channels.',
+          details: [
+            'Hippos spend the day wallowing in shallow water and emerge at dusk to graze on grass. Despite their heavy, peaceable look, they are fast on land and fiercely territorial in water, so viewing from a boat with an experienced guide is the safest way to see them.',
+            'The Kazinga Channel connects Lake Edward and Lake George through Queen Elizabeth National Park and supports one of the densest concentrations of hippos in the world. Elsewhere they gather in Lake Mburo, Lake Kakyeera and along the Victoria Nile.'
+          ],
+          notes: [
+            'Where to look: Kazinga Channel, Lake Mburo, Lake Kakyeera and the Nile at Murchison Falls.',
+            'Look for: pods sheltering in shallow water by day, then grazing on shorelines at dusk.',
+            'Best paired with: the Queen Elizabeth National Park Safari and a Kazinga Channel boat cruise.'
+          ],
+          source: 'Species and park references: Uganda Wildlife Authority.',
+          image: 'assets/images/experiences/1200x800/hippos-lake.jpg',
+          imageAlt: 'A hippopotamus standing at the edge of a lake while a pod wallows behind it',
+          imageCaption: 'A hippo crossing the shoreline as a pod wallows behind it.',
+          cta: { label: 'Meet Queen Elizabeth', href: '#expeditions' }
+        },
+        zebra: {
+          kicker: '06 · Grasslands',
+          stat: 'Lake Mburo',
+          title: 'Plains zebra',
+          lead: 'Each plains zebra carries a stripe pattern as individual as a fingerprint, and Uganda’s western grasslands are a fine place to watch them graze.',
+          details: [
+            'Plains zebras are grazers that thrive on open grassland near water. They live in family groups led by a stallion, often joining wildebeest and other herbivores to benefit from different eyes, ears and noses watching for predators.',
+            'Lake Mburo National Park is one of the best places to see zebras in Uganda, and wild zebras also graze beside Ankole cattle at Kakyeera Farm Lodge. The photo here was taken at Kakyeera, where they wander the lakeside grasslands between meals and quiet mornings at the lodge.'
+          ],
+          notes: [
+            'Where to look: Lake Mburo National Park and the Lake Kakyeera Peninsula.',
+            'Look for: family groups grazing together; stripes help confuse predators and deter biting flies.',
+            'Best paired with: Lake Mburo or a stay at Kakyeera Farm Lodge on the way to western Uganda.'
+          ],
+          source: 'Species references: Uganda Wildlife Authority. Lodge details: Kakyeera Farm Lodge.',
+          image: 'assets/images/1200x800/zebras.jpg',
+          imageAlt: 'Plains zebras grazing on lakeside grass beside a cottage on the Lake Kakyeera Peninsula',
+          imageCaption: 'Zebras grazing on the Lake Kakyeera Peninsula.',
+          cta: { label: 'Discover the lodge', href: '#lodge' }
+        }
+      };
+
+      var dialog = document.getElementById('fact-modal');
+      if (!dialog || typeof dialog.showModal !== 'function') return;
+
+      var body = document.getElementById('fact-modal-body');
+      var media = document.getElementById('fact-modal-media');
+      var image = document.getElementById('fact-modal-image');
+      var caption = document.getElementById('fact-modal-caption');
+      var credit = document.getElementById('fact-modal-credit');
+      var kicker = document.getElementById('fact-modal-kicker');
+      var stat = document.getElementById('fact-modal-stat');
+      var title = document.getElementById('fact-modal-title');
+      var lead = document.getElementById('fact-modal-lead');
+      var details = document.getElementById('fact-modal-details');
+      var notes = document.getElementById('fact-modal-notes-list');
+      var source = document.getElementById('fact-modal-source');
+      var cta = document.getElementById('fact-modal-cta');
+      if (!body || !media || !image || !caption || !credit || !kicker || !stat || !title || !lead || !details || !notes || !source || !cta) return;
+
+      function renderCredit(data) {
+        credit.replaceChildren();
+        credit.hidden = !data;
+        if (!data) return;
+        credit.appendChild(document.createTextNode('Photo: ' + data.author + ' / '));
+        var sourceLink = document.createElement('a');
+        sourceLink.href = data.sourceUrl;
+        sourceLink.target = '_blank';
+        sourceLink.rel = 'noopener noreferrer';
+        sourceLink.textContent = data.sourceLabel;
+        credit.appendChild(sourceLink);
+        credit.appendChild(document.createTextNode(' · '));
+        var licenseLink = document.createElement('a');
+        licenseLink.href = data.licenseUrl;
+        licenseLink.target = '_blank';
+        licenseLink.rel = 'noopener noreferrer';
+        licenseLink.textContent = data.licenseLabel;
+        credit.appendChild(licenseLink);
+        if (data.note) credit.appendChild(document.createTextNode(' · ' + data.note));
+      }
+
+      function renderFact(fact) {
+        kicker.textContent = fact.kicker;
+        stat.textContent = fact.stat;
+        title.textContent = fact.title;
+        lead.textContent = fact.lead;
+        details.replaceChildren();
+        fact.details.forEach(function (text) {
+          var paragraph = document.createElement('p');
+          paragraph.textContent = text;
+          details.appendChild(paragraph);
+        });
+        notes.replaceChildren();
+        fact.notes.forEach(function (text) {
+          var item = document.createElement('li');
+          item.textContent = text;
+          notes.appendChild(item);
+        });
+        source.textContent = fact.source || '';
+        source.hidden = !fact.source;
+        caption.textContent = fact.imageCaption;
+        media.hidden = false;
+        image.alt = fact.imageAlt;
+        image.src = fact.image;
+        renderCredit(fact.imageCredit);
+        cta.href = fact.cta.href;
+        cta.replaceChildren();
+        cta.appendChild(document.createTextNode(fact.cta.label + ' '));
+        var arrow = document.createElement('span');
+        arrow.setAttribute('aria-hidden', 'true');
+        arrow.textContent = '→';
+        cta.appendChild(arrow);
+        body.scrollTop = 0;
+      }
+
+      function openFact(key) {
+        var fact = FACTS[key] || ANIMAL_FACTS[key];
+        if (!fact) return;
+        dialog.dataset.fact = key;
+        renderFact(fact);
+        if (!dialog.open) dialog.showModal();
+      }
+
+      image.addEventListener('error', function () { media.hidden = true; });
+      dialog.addEventListener('close', function () { dialog.returnValue = ''; });
+      cta.addEventListener('click', function () {
+        if (dialog.open) dialog.close();
+      });
+      document.addEventListener('tehillah:navigate', function () {
+        if (dialog.open) dialog.close();
+      });
+      document.addEventListener('tehillah:route', function () {
+        if (dialog.open) dialog.close();
+      });
+
+      if (!('closedBy' in HTMLDialogElement.prototype)) {
+        var pressedOutside = false;
+        function isOutside(event) {
+          var rect = dialog.getBoundingClientRect();
+          return event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom;
+        }
+        dialog.addEventListener('pointerdown', function (event) { pressedOutside = isOutside(event); });
+        dialog.addEventListener('pointerup', function (event) {
+          if (pressedOutside && isOutside(event)) dialog.close();
+        });
+      }
+
+      function enhanceCards(selector, dataKey, facts, interactiveClass, ariaPrefix) {
+        Array.prototype.forEach.call(document.querySelectorAll(selector), function (card) {
+          var key = card.dataset[dataKey];
+          var fact = facts[key];
+          if (!fact) return;
+
+          Array.prototype.forEach.call(card.querySelectorAll('a'), function (link) {
+            var affordance = document.createElement('span');
+            affordance.className = link.className + ' fact-card-cta-affordance';
+            affordance.setAttribute('aria-hidden', 'true');
+            while (link.firstChild) affordance.appendChild(link.firstChild);
+            link.replaceWith(affordance);
+          });
+
+          var trigger = document.createElement('button');
+          trigger.type = 'button';
+          trigger.className = 'fact-card-trigger';
+          trigger.setAttribute('aria-label', ariaPrefix + fact.title);
+          trigger.addEventListener('click', function () { openFact(key); });
+          card.appendChild(trigger);
+          card.classList.add(interactiveClass);
+        });
+      }
+
+      enhanceCards('#uganda-facts .fact-card[data-fact]', 'fact', FACTS, 'fact-card-interactive', 'Read the full fact: ');
+      enhanceCards('#animal-facts .animal-card[data-animal]', 'animal', ANIMAL_FACTS, 'animal-card-interactive', 'Read the animal fact: ');
+    })();
+  </script>
+  <script src="assets/js/map.js"></script>
 </body>
 </html>

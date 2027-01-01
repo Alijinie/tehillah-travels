@@ -8,13 +8,13 @@ Static, single-page website for **Tehillah Travels** and **Kakyeera Farm Lodge**
 
 ## Pages and Features
 
-The site is a single-page app with four hash-routed tabs:
+The site is a single-page app with four hash-routed page chapters:
 
 | Tab | Hash | Highlights |
 | --- | --- | --- |
-| Home | `#home` | Hero carousel, lodge overview, safari adventures, experiences, testimonials |
-| Lodge | `#lodge` | Cottages, wildlife, dining, farm experiences, unique experiences, filterable gallery |
-| Safaris & Treks | `#safaris` | Searchable/filterable safari packages, Rwenzori trekking routes |
+| Home | `#home` | Hero carousel, interactive expedition atlas, Amazing Uganda facts, FAQ |
+| Safaris & Treks | `#safaris` | Searchable/filterable safari packages and Rwenzori trekking routes (internal Packages / Rwenzori tabs), plus a shared Safari Field Guide with weather, animal facts and conservation FAQs |
+| Kakyeera Farm Lodge | `#lodge` | Cottages, wildlife, dining, farm experiences, unique experiences, filterable gallery |
 | About & Contact | `#about` | Story, mission/vision, values, contact details, enquiry form |
 
 Other features:
@@ -22,15 +22,20 @@ Other features:
 - Booking modal with WhatsApp or email submission; no backend or payment collection.
 - Enquiry form that opens WhatsApp or the visitor's email app with a pre-filled message.
 - Safari search/category filters and 15-image gallery with lightbox and keyboard controls.
-- Mobile drawer, fixed mobile bottom navigation, floating WhatsApp button.
+- Desktop page tabs and a fixed mobile dock, plus a premium full-screen hamburger menu (page image previews, quick links, concierge contact, My Trip handoff, swipe-to-dismiss, Escape/cancel handling and focus return).
+- Native `<dialog>` menu and ARIA tabs with keyboard support; route changes update the title, meta description, focus target and screen-reader announcement. Deep links, aliases, back/forward and manual scroll restoration are handled by the router in `index.html`.
+- Route transitions use the View Transitions API with a reduced-motion-aware fallback. Without JavaScript, all four chapters, both Safari views and the enquiry form remain visible; the menu button and dock stay hidden.
 - Staging SEO metadata, Open Graph/Twitter tags, JSON-LD `TravelAgency` schema.
 - Static `404.html` that redirects known legacy routes to the matching hash route.
+- Home includes “Uganda, Beyond the Guidebook” fact cards (`#uganda-facts`, aliases `#facts`) that open an accessible native `<dialog>` detail modal with a relevant photo, caption/credit, expanded story, field notes, source link and related-safari CTA. The modal closes on its button, Escape, backdrop click, CTA activation or route change, and returns focus to the card that opened it. Without JavaScript, each card remains a functional link to its related section. A native `<details>`/`<summary>` FAQ (`#faq`, aliases `#faqs`) sits below the cards; both are linked from the menu quick links and registered in the router, and FAQ items allow multiple open panels and support keyboard toggling and deep links.
+- Shared **Safari Field Guide** below both Safari views (inside `#safaris`): a live Uganda rain-forecast embed from Windy (`#uganda-weather`, aliases `#safari-weather`) with a seasonal comparison and external full-forecast link; six photo-led **Animal Facts** cards (`#animal-facts`) for the mountain gorilla, shoebill, tree-climbing lions, chimpanzee, hippopotamus and plains zebra. The cards reuse the Home `#fact-modal`, its focus handling and CTA-to-route behaviour, with copy, images, credits and CTAs stored in `ANIMAL_FACTS`. Without JavaScript they remain ordinary links to the relevant safari, lodge or enquiry section. Below them, an eight-question native `<details>` FAQ (`#safari-faq`, alias `#park-faq`) covers protected-area types, UWA’s park/reserve network, itinerary parks, permits, wildlife locations, community conservancies, park rules and conservation funding. All three sections are anchored for deep links (`#uganda-weather`, `#animal-facts`, `#safari-faq` with the aliases above), show in both Packages and Rwenzori views, and offset scroll targets for the sticky header and Safari switch bar.
+- Interactive Leaflet expedition atlas on Home (`#expedition-map-section`) with nine Uganda waypoints, circuit filters (All Destinations, Western Circuit, 12-Day Grand Safari, Lake Victoria Day Trips), sidebar fly-to, three basemaps (Terrain, Night, Satellite), and popup actions for the lodge, safari dossiers, Rwenzori treks and WhatsApp enquiries. It is initialized lazily by `assets/js/map.js` when Home becomes visible, so direct deep links to other chapters do not create a zero-size map. The Night basemap uses CARTO raster tiles and requires the client-side API key configured as `CARTO_API_KEY` at the top of `assets/js/map.js`; use a separate key restricted to `localhost`/`127.0.0.1` for local testing, and restrict the production key to the deployed site host in the CARTO dashboard. Keep the CARTO and OpenStreetMap attribution visible. Map tiles require JavaScript and an internet connection.
 
 ## Project Structure
 
 ```text
 .
-├── index.html                  # All page markup, styles config, modals and scripts
+├── index.html                  # Page markup, inline styles, modals, router, menu and scripts
 ├── 404.html                    # Branded not-found page + legacy path redirects
 ├── favicon.svg                 # Temporary TT favicon
 ├── robots.txt
@@ -38,7 +43,8 @@ Other features:
 ├── assets/
 │   ├── css/custom.css          # Custom utilities, sheets, drawer, gallery, buttons
 │   ├── js/data.js              # Safari packages, Rwenzori routes, gallery items
-│   ├── js/app.js               # Routing, sliders, modals, forms, filters, lightbox
+│   ├── js/map.js               # Lazy-initialized Leaflet expedition atlas
+│   ├── js/app.js               # Rendering, sliders, modals, forms, filters, lightbox
 │   ├── images/                 # Downloaded real imagery used across the site
 │   └── placeholders/           # Branded SVGs for missing original photos
 └── README.md
@@ -57,7 +63,12 @@ Then open <http://localhost:8000/>. Use a local server rather than opening `inde
 ## Editing Content
 
 - **Safari packages, Rwenzori routes and gallery items:** edit `assets/js/data.js` (`window.TEHILLAH_DATA`). Keep `id`, `category`, image paths and array order consistent; cards, filters, modals and gallery render from this file.
-- **Page copy, anchors and contact details:** edit `index.html`.
+- **Page copy, anchors, routing aliases, menu and contact details:** edit `index.html`.
+- **Amazing Uganda facts:** card summaries and no-JavaScript links live inside `#uganda-facts` on Home. Expanded modal copy lives in the `FACTS` object in the inline script near the end of `index.html`; each card's `data-fact` key must match a `FACTS` entry, including its `image`, `imageAlt`, optional `credit`, and `cta`. Update Uganda Wildlife Authority figures in both places, and keep each CTA aligned with the related package anchors.
+- **FAQ:** static markup lives inside `#faq` on Home. Keep FAQ answers aligned with package durations, Rwenzori grades, transfer arrangements and booking terms elsewhere in the site.
+- **Safari Field Guide weather:** markup and iframe URL live in `#uganda-weather` inside `#safaris`. The live map is a third-party Windy embed and needs an internet connection; update the iframe coordinates/overlay and the matching `windy.com` fallback link together. Seasonal notes sit alongside it and should stay consistent with the Uganda climate description and safari itineraries. If Windy is unavailable, the external link remains usable.
+- **Safari Animal Facts:** card markup lives in `#animal-facts`; expanded copy lives in the `ANIMAL_FACTS` object in the inline script near the end of `index.html`. Each card’s `data-animal` key must match an `ANIMAL_FACTS` entry, including `title`, `image`, `imageAlt`, `href`, `cta`, and the optional `credit` fields. Cards and modals share the existing `enhanceCards()` / `openFact()` flow with Home facts. The mountain gorilla image credit (Thomas Fuhrmann, CC BY-SA 4.0) must stay visible in both places; other animal cards reuse existing local photography with no new downloads.
+- **Safari FAQ:** static markup lives inside `#safari-faq` and covers parks, reserves, conservation areas, permits, wildlife, community conservancies, visitor rules and conservation funding. Keep it aligned with current Uganda Wildlife Authority figures and the itinerary descriptions in `assets/js/data.js`; do not add exact permit prices, visa, health or medical advice unless those details are verified and maintained. The shared sections are visible in both Packages and Rwenzori views, so update them in one place rather than duplicating them per view.
 - **Phones, WhatsApp number and email:** contact data is repeated in `assets/js/app.js` (`CONTACT`), `index.html` (links/labels), `404.html` and the SEO/JSON-LD block. Update every occurrence if the numbers change.
 - **Social links:** the footer has three placeholder social anchors (Facebook, Instagram, X/Twitter) with `href="#"` and `data-placeholder-social="..."`. In the current build, clicking them opens a "coming soon" toast. Replace `href` with the real profile URL and **remove** the `data-placeholder-social` attribute so the click handler no longer intercepts it.
 - **Contact details to confirm:** `+256 774 147 056` (WhatsApp/phone), `info@tehillahtravels.com`, Kakyeera Farm Lodge, Lake Kakyeera Peninsula, South Western Uganda.
@@ -95,6 +106,15 @@ Replace `favicon.svg` with the owner's final logo when supplied.
 - **Typos/link fixes applied:** "Experiences ultimate comfort" → "Experience ultimate comfort"; "Escape to nature and experiences the wild" → "experience the wild"; "Rwenzori turraco" → "Rwenzori Turaco". Broken legacy links are handled through hash aliases and `404.html`.
 - **Imagery:** images were downloaded from the original site. Confirm rights and replace with higher-resolution originals where available.
 - **Social and domain:** add final social URLs and, when going live on a custom domain, add a `CNAME` file and update the canonical/OG/Twitter/JSON-LD/sitemap/robots URLs in `index.html`, `sitemap.xml` and `robots.txt`.
+
+## Image Credits
+
+These images used by the Amazing Uganda Facts and Safari Animal Facts modals were sourced from Wikimedia Commons under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The modal displays the cropped image with its author and license credit; retain that attribution and license when reusing the files.
+
+| Local file | Subject | Author | Source | License | Changes |
+| --- | --- | --- | --- | --- | --- |
+| `assets/images/facts/mountain-gorilla-bwindi.jpg` | A mountain gorilla in Bwindi Impenetrable | Thomas Fuhrmann | <https://commons.wikimedia.org/wiki/File:A_Mountain_gorilla_(Gorilla_beringei_beringei)_in_Bwindi_Impenetrable_02.jpg> | CC BY-SA 4.0 | Cropped for display |
+| `assets/images/facts/murchison-falls-nile.jpg` | Murchison Falls on the Victoria Nile | Jedesto | <https://commons.wikimedia.org/wiki/File:Murchison_Falls_(19615).jpg> | CC BY-SA 4.0 | Cropped for display |
 
 ## Deploying to GitHub Pages
 
