@@ -473,7 +473,7 @@ window.TEHILLAH_DATA = {
     {
       "thumb": "assets/images/lodge/1200x800/lodge-view.jpg",
       "full": "assets/images/lodge/1200x800/lodge-view.jpg",
-      "caption": "The view from Kakyeera Farm Lodge",
+      "caption": "The view from Nshara Lodge",
       "category": "scenery",
       "categoryLabel": "Landscapes & Vistas"
     },
@@ -490,6 +490,62 @@ window.TEHILLAH_DATA = {
       "caption": "Luxury thatched cottages",
       "category": "accommodation",
       "categoryLabel": "Lodge & Living"
+    },
+    {
+      "thumb": "assets/images/nshara/lodge-exterior.jpg",
+      "full": "assets/images/nshara/lodge-exterior.jpg",
+      "caption": "Nshara Lodge main house",
+      "category": "accommodation",
+      "categoryLabel": "Lodge & Living"
+    },
+    {
+      "thumb": "assets/images/nshara/lake-view.jpg",
+      "full": "assets/images/nshara/lake-view.jpg",
+      "caption": "Lake Kakyeera from the lodge grounds",
+      "category": "scenery",
+      "categoryLabel": "Landscapes & Vistas"
+    },
+    {
+      "thumb": "assets/images/nshara/lodge-driveway.jpg",
+      "full": "assets/images/nshara/lodge-driveway.jpg",
+      "caption": "Arrival drive above Lake Kakyeera",
+      "category": "scenery",
+      "categoryLabel": "Landscapes & Vistas"
+    },
+    {
+      "thumb": "assets/images/nshara/ankole-herd-lake.jpg",
+      "full": "assets/images/nshara/ankole-herd-lake.jpg",
+      "caption": "Ankole cattle at the water’s edge",
+      "category": "farm",
+      "categoryLabel": "Farm Life"
+    },
+    {
+      "thumb": "assets/images/nshara/ankole-herd.jpg",
+      "full": "assets/images/nshara/ankole-herd.jpg",
+      "caption": "Prized Ankole longhorns",
+      "category": "farm",
+      "categoryLabel": "Farm Life"
+    },
+    {
+      "thumb": "assets/images/nshara/herding-cattle.jpg",
+      "full": "assets/images/nshara/herding-cattle.jpg",
+      "caption": "Herding Ankole cattle on the farm",
+      "category": "farm",
+      "categoryLabel": "Farm Life"
+    },
+    {
+      "thumb": "assets/images/nshara/herding-cattle-2.jpg",
+      "full": "assets/images/nshara/herding-cattle-2.jpg",
+      "caption": "Morning move across the grasslands",
+      "category": "farm",
+      "categoryLabel": "Farm Life"
+    },
+    {
+      "thumb": "assets/images/nshara/goat-enclosure.jpg",
+      "full": "assets/images/nshara/goat-enclosure.jpg",
+      "caption": "The farm’s goat flock",
+      "category": "farm",
+      "categoryLabel": "Farm Life"
     }
   ]
 };

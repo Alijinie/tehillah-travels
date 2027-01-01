@@ -19,15 +19,15 @@
     const WAYPOINTS = [
       {
         id: 'kakyeera-lodge',
-        name: 'Kakyeera Farm Lodge',
-        subtitle: 'Flagship Eco-Lodge · Lake Kakyeera Peninsula',
+        name: 'Nshara Lodge',
+        subtitle: 'Partner of Tehillah Travels · Lake Kakyeera Peninsula',
         coords: [-0.5589, 31.1318],
         type: 'lodge',
         badge: 'Basecamp',
-        iconLabel: 'KF',
+        iconLabel: 'NL',
         circuits: ['all', 'western'],
-        image: 'assets/images/cottages.jpg',
-        summary: 'Luxury thatched cottages surrounded by zebras, elands, hippos & 100+ bird species, 30 min off Masaka–Mbarara Hwy.',
+        image: 'assets/images/nshara/lodge-exterior.jpg',
+        summary: 'Lakeside cottages and a working farm with zebras, Ankole cattle, hippos & 100+ bird species, 30 min off Masaka–Mbarara Hwy.',
         detailKind: 'lodge',
         detailId: 'lodge',
         bookKind: 'lodge',
@@ -214,7 +214,7 @@
     }
 
     function enquiryLabel(wp) {
-      if (wp.bookKind === 'lodge') return 'a Kakyeera Farm Lodge stay';
+      if (wp.bookKind === 'lodge') return 'a stay at Nshara Lodge';
       if (wp.bookKind === 'rwenzori') return `the ${findTrek(wp.bookId)?.name || wp.name}`;
       return `the ${findSafari(wp.bookId)?.title || wp.name}`;
     }

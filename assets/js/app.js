@@ -669,7 +669,7 @@
     const select = $('booking-item');
     if (!select) return;
     const groups = [];
-    groups.push(`<optgroup label="Kakyeera Farm Lodge"><option value="lodge" data-interest="lodge">Kakyeera Farm Lodge — Cottage Stay</option></optgroup>`);
+    groups.push(`<optgroup label="Nshara Lodge"><option value="lodge" data-interest="lodge">Nshara Lodge — Cottage Stay</option></optgroup>`);
     groups.push(`<optgroup label="Safari Packages">${DATA.safaris.map((item) => `<option value="safari:${esc(item.id)}" data-interest="safari">${esc(item.title)} (${esc(item.duration)})</option>`).join('')}</optgroup>`);
     groups.push(`<optgroup label="Rwenzori Routes">${DATA.rwenzori.map((item) => `<option value="rwenzori:${esc(item.id)}" data-interest="rwenzori">${esc(item.name)} (${esc(item.days)})</option>`).join('')}</optgroup>`);
     select.innerHTML = `<option value="">Not sure yet — help me choose</option>${groups.join('')}`;
@@ -679,7 +679,7 @@
 
   function prefillForKind(kind, id) {
     if (kind === 'lodge') {
-      return { interest: 'lodge', itemKey: 'lodge', title: 'Kakyeera Farm Lodge — Cottage Stay' };
+      return { interest: 'lodge', itemKey: 'lodge', title: 'Nshara Lodge — Cottage Stay' };
     }
     const item = findItem(kind, id);
     if (!item) return null;
@@ -1251,15 +1251,15 @@
     const WAYPOINTS = [
       {
         id: 'kakyeera-lodge',
-        name: 'Kakyeera Farm Lodge',
-        subtitle: 'Flagship Eco-Lodge · Lake Kakyeera Peninsula',
+        name: 'Nshara Lodge',
+        subtitle: 'Partner of Tehillah Travels · Lake Kakyeera Peninsula',
         coords: [-0.5589, 31.1318],
         type: 'lodge',
         badge: 'Basecamp',
         iconLabel: '🏕',
         circuits: ['all', 'western'],
-        image: 'assets/images/cottages.jpg',
-        summary: 'Luxury thatched cottages surrounded by zebras, elands, hippos & 100+ bird species, 30 min off Masaka–Mbarara Hwy.',
+        image: 'assets/images/nshara/lodge-exterior.jpg',
+        summary: 'Lakeside cottages and a working farm with zebras, Ankole cattle, hippos & 100+ bird species, 30 min off Masaka–Mbarara Hwy.',
         detailKind: 'lodge',
         detailId: 'lodge',
         bookKind: 'lodge',

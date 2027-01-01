@@ -1,6 +1,6 @@
-# Tehillah Travels Website
+# Nshara Lodge Website
 
-Static, single-page website for **Tehillah Travels** and **Kakyeera Farm Lodge** — Lake Kakyeera Peninsula, South Western Uganda.
+Static, single-page website for **Nshara Lodge** — a working farm and lakeside retreat on the Lake Kakyeera Peninsula, South Western Uganda — presented in partnership with **Tehillah Travels**, which arranges safaris and Rwenzori treks.
 
 - **Staging URL:** https://alijinie.github.io/tehillah-travels/
 - **Repository:** https://github.com/Alijinie/tehillah-travels
@@ -14,14 +14,14 @@ The site is a single-page app with four hash-routed page chapters:
 | --- | --- | --- |
 | Home | `#home` | Hero carousel, interactive expedition atlas, Amazing Uganda facts, FAQ |
 | Safaris & Treks | `#safaris` | Searchable/filterable safari packages and Rwenzori trekking routes (internal Packages / Rwenzori tabs), plus a shared Safari Field Guide with weather, animal facts and conservation FAQs |
-| Kakyeera Farm Lodge | `#lodge` | Cottages, wildlife, dining, farm experiences, unique experiences, filterable gallery |
-| About & Contact | `#about` | Story, mission/vision, values, contact details, enquiry form |
+| Nshara Lodge | `#lodge` | Cottages, wildlife, dining, farm experiences, unique experiences, filterable gallery, manager welcome teaser |
+| About & Contact | `#about` | Word from the Manager, story, mission/vision, values, contact details, enquiry form |
 
 Other features:
 
 - Booking modal with WhatsApp or email submission; no backend or payment collection.
 - Enquiry form that opens WhatsApp or the visitor's email app with a pre-filled message.
-- Safari search/category filters and 15-image gallery with lightbox and keyboard controls.
+- Safari search/category filters and 23-image Nshara Lodge gallery (including farm-life photos) with lightbox and keyboard controls.
 - Desktop page tabs and a fixed mobile dock, plus a premium full-screen hamburger menu (page image previews, quick links, concierge contact, My Trip handoff, swipe-to-dismiss, Escape/cancel handling and focus return).
 - Native `<dialog>` menu and ARIA tabs with keyboard support; route changes update the title, meta description, focus target and screen-reader announcement. Deep links, aliases, back/forward and manual scroll restoration are handled by the router in `index.html`.
 - Route transitions use the View Transitions API with a reduced-motion-aware fallback. Without JavaScript, all four chapters, both Safari views and the enquiry form remain visible; the menu button and dock stay hidden.
@@ -45,7 +45,7 @@ Other features:
 │   ├── js/data.js              # Safari packages, Rwenzori routes, gallery items
 │   ├── js/map.js               # Lazy-initialized Leaflet expedition atlas
 │   ├── js/app.js               # Rendering, sliders, modals, forms, filters, lightbox
-│   ├── images/                 # Downloaded real imagery used across the site
+│   ├── images/                 # Site imagery, including nshara/ owner-supplied lodge photos and manager portrait
 │   └── placeholders/           # Branded SVGs for missing original photos
 └── README.md
 ```
@@ -62,8 +62,9 @@ Then open <http://localhost:8000/>. Use a local server rather than opening `inde
 
 ## Editing Content
 
-- **Safari packages, Rwenzori routes and gallery items:** edit `assets/js/data.js` (`window.TEHILLAH_DATA`). Keep `id`, `category`, image paths and array order consistent; cards, filters, modals and gallery render from this file.
+- **Safari packages, Rwenzori routes and gallery items:** edit `assets/js/data.js` (`window.TEHILLAH_DATA`). Keep `id`, `category`, image paths and array order consistent; cards, filters, modals and gallery render from this file. The gallery uses `wildlife`, `farm`, `accommodation` and `scenery` categories, and the “All” count is populated from the array length.
 - **Page copy, anchors, routing aliases, menu and contact details:** edit `index.html`.
+- **Nshara Lodge photos & manager welcome:** owner-supplied photos live in `assets/images/nshara/` (`manager.jpg` is the portrait used in the “Word from the Manager” section on About and its teaser on the Lodge page; the other files are the farm, lake, herd and lodge-exterior gallery images). The manager message and signature are static markup inside `#manager-word` on the About page. Update the manager copy and photo alt text together if they change.
 - **Amazing Uganda facts:** card summaries and no-JavaScript links live inside `#uganda-facts` on Home. Expanded modal copy lives in the `FACTS` object in the inline script near the end of `index.html`; each card's `data-fact` key must match a `FACTS` entry, including its `image`, `imageAlt`, optional `credit`, and `cta`. Update Uganda Wildlife Authority figures in both places, and keep each CTA aligned with the related package anchors.
 - **FAQ:** static markup lives inside `#faq` on Home. Keep FAQ answers aligned with package durations, Rwenzori grades, transfer arrangements and booking terms elsewhere in the site.
 - **Safari Field Guide weather:** markup and iframe URL live in `#uganda-weather` inside `#safaris`. The live map is a third-party Windy embed and needs an internet connection; update the iframe coordinates/overlay and the matching `windy.com` fallback link together. Seasonal notes sit alongside it and should stay consistent with the Uganda climate description and safari itineraries. If Windy is unavailable, the external link remains usable.
@@ -71,7 +72,7 @@ Then open <http://localhost:8000/>. Use a local server rather than opening `inde
 - **Safari FAQ:** static markup lives inside `#safari-faq` and covers parks, reserves, conservation areas, permits, wildlife, community conservancies, visitor rules and conservation funding. Keep it aligned with current Uganda Wildlife Authority figures and the itinerary descriptions in `assets/js/data.js`; do not add exact permit prices, visa, health or medical advice unless those details are verified and maintained. The shared sections are visible in both Packages and Rwenzori views, so update them in one place rather than duplicating them per view.
 - **Phones, WhatsApp number and email:** contact data is repeated in `assets/js/app.js` (`CONTACT`), `index.html` (links/labels), `404.html` and the SEO/JSON-LD block. Update every occurrence if the numbers change.
 - **Social links:** the footer has three placeholder social anchors (Facebook, Instagram, X/Twitter) with `href="#"` and `data-placeholder-social="..."`. In the current build, clicking them opens a "coming soon" toast. Replace `href` with the real profile URL and **remove** the `data-placeholder-social` attribute so the click handler no longer intercepts it.
-- **Contact details to confirm:** `+256 774 147 056` (WhatsApp/phone), `info@tehillahtravels.com`, Kakyeera Farm Lodge, Lake Kakyeera Peninsula, South Western Uganda.
+- **Contact details to confirm:** `+256 774 147 056` (WhatsApp/phone), `info@tehillahtravels.com`, Nshara Lodge, Lake Kakyeera Peninsula, South Western Uganda.
 
 ## Forms
 
