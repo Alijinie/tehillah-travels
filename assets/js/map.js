@@ -19,12 +19,12 @@
     const WAYPOINTS = [
       {
         id: 'kakyeera-lodge',
-        name: 'Nshara Lodge',
+        name: 'Nshara Bay Resort',
         subtitle: 'Partner of Tehillah Travels · Lake Kakyeera Peninsula',
         coords: [-0.5589, 31.1318],
         type: 'lodge',
         badge: 'Basecamp',
-        iconLabel: 'NL',
+        iconLabel: 'NB',
         circuits: ['all', 'western'],
         image: 'assets/images/nshara/lodge-exterior.jpg',
         summary: 'Lakeside cottages and a working farm with zebras, Ankole cattle, hippos & 100+ bird species, 30 min off Masaka–Mbarara Hwy.',
@@ -214,7 +214,7 @@
     }
 
     function enquiryLabel(wp) {
-      if (wp.bookKind === 'lodge') return 'a stay at Nshara Lodge';
+      if (wp.bookKind === 'lodge') return 'a stay at Nshara Bay Resort';
       if (wp.bookKind === 'rwenzori') return `the ${findTrek(wp.bookId)?.name || wp.name}`;
       return `the ${findSafari(wp.bookId)?.title || wp.name}`;
     }

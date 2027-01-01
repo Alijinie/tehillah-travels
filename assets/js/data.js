@@ -473,7 +473,7 @@ window.TEHILLAH_DATA = {
     {
       "thumb": "assets/images/lodge/1200x800/lodge-view.jpg",
       "full": "assets/images/lodge/1200x800/lodge-view.jpg",
-      "caption": "The view from Nshara Lodge",
+      "caption": "The view from Nshara Bay Resort",
       "category": "scenery",
       "categoryLabel": "Landscapes & Vistas"
     },
@@ -494,7 +494,7 @@ window.TEHILLAH_DATA = {
     {
       "thumb": "assets/images/nshara/lodge-exterior.jpg",
       "full": "assets/images/nshara/lodge-exterior.jpg",
-      "caption": "Nshara Lodge main house",
+      "caption": "Nshara Bay Resort main house",
       "category": "accommodation",
       "categoryLabel": "Lodge & Living"
     },
