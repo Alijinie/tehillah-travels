@@ -14,12 +14,12 @@ The site is a single-page app with four hash-routed page chapters:
 | --- | --- | --- |
 | Home | `#home` | Hero carousel, interactive expedition atlas, Amazing Uganda facts, FAQ |
 | Safaris & Treks | `#safaris` | Searchable/filterable safari packages and Rwenzori trekking routes (internal Packages / Rwenzori tabs), plus a shared Safari Field Guide with weather, animal facts and conservation FAQs |
-| Nshara Lodge | `#lodge` | Cottages, wildlife, dining, farm experiences, unique experiences, filterable gallery, manager welcome teaser |
+| Nshara Lodge | `#lodge` | Cottages, wildlife, dining, farm experiences, unique experiences, filterable gallery, manager welcome teaser, cottage availability request dialog |
 | About & Contact | `#about` | Word from the Manager, story, mission/vision, values, contact details, enquiry form |
 
 Other features:
 
-- Booking modal with WhatsApp or email submission; no backend or payment collection.
+- Nshara Lodge availability-request dialog with optional flexible dates, guest/cottage preference checks, a stable request reference, WhatsApp/email handoff and copy fallback; no backend, instant confirmation or payment collection. Booking aliases `#booking`, `#book-lodge`, `#lodge-booking`, `#check-availability` and `#availability` open the dialog on `#lodge`.
 - Enquiry form that opens WhatsApp or the visitor's email app with a pre-filled message.
 - Safari search/category filters and 23-image Nshara Lodge gallery (including farm-life photos) with lightbox and keyboard controls.
 - Desktop page tabs and a fixed mobile dock, plus a premium full-screen hamburger menu (page image previews, quick links, concierge contact, My Trip handoff, swipe-to-dismiss, Escape/cancel handling and focus return).
@@ -42,9 +42,9 @@ Other features:
 ├── sitemap.xml
 ├── assets/
 │   ├── css/custom.css          # Custom utilities, sheets, drawer, gallery, buttons
-│   ├── js/data.js              # Safari packages, Rwenzori routes, gallery items
+│   ├── js/data.js              # Safari packages, Rwenzori routes, gallery items, lodge booking config
 │   ├── js/map.js               # Lazy-initialized Leaflet expedition atlas
-│   ├── js/app.js               # Rendering, sliders, modals, forms, filters, lightbox
+│   ├── js/app.js               # Legacy/dormant helpers used by index1.html only
 │   ├── images/                 # Site imagery, including nshara/ owner-supplied lodge photos and manager portrait
 │   └── placeholders/           # Branded SVGs for missing original photos
 └── README.md
@@ -63,6 +63,7 @@ Then open <http://localhost:8000/>. Use a local server rather than opening `inde
 ## Editing Content
 
 - **Safari packages, Rwenzori routes and gallery items:** edit `assets/js/data.js` (`window.TEHILLAH_DATA`). Keep `id`, `category`, image paths and array order consistent; cards, filters, modals and gallery render from this file. The gallery uses `wildlife`, `farm`, `accommodation` and `scenery` categories, and the “All” count is populated from the array length.
+- **Nshara Lodge availability request:** configured by the `lodge` object in `assets/js/data.js` (`whatsapp`, `email`, `minNights`, `maxNights`, `maxGuests`, `rateNote`, `transferNote` and `roomPreferences`). The active dialog markup, validation, summary, WhatsApp/email/copy handoff and route aliases are inline in `index.html`. Preferences restore from `localStorage` key `nshara-lodge-stay-v1` and store only non-sensitive stay fields (dates, flexibility, guests, cottage preference, transfer interest) — never contact details or notes. There is no online payment or instant confirmation; rates are confirmed with availability.
 - **Page copy, anchors, routing aliases, menu and contact details:** edit `index.html`.
 - **Nshara Lodge photos & manager welcome:** owner-supplied photos live in `assets/images/nshara/` (`manager.jpg` is the portrait used in the “Word from the Manager” section on About and its teaser on the Lodge page; the other files are the farm, lake, herd and lodge-exterior gallery images). The manager message and signature are static markup inside `#manager-word` on the About page. Update the manager copy and photo alt text together if they change.
 - **Amazing Uganda facts:** card summaries and no-JavaScript links live inside `#uganda-facts` on Home. Expanded modal copy lives in the `FACTS` object in the inline script near the end of `index.html`; each card's `data-fact` key must match a `FACTS` entry, including its `image`, `imageAlt`, optional `credit`, and `cta`. Update Uganda Wildlife Authority figures in both places, and keep each CTA aligned with the related package anchors.
@@ -76,12 +77,11 @@ Then open <http://localhost:8000/>. Use a local server rather than opening `inde
 
 ## Forms
 
-There is no server-side form handler. Both forms validate in the browser and then:
+There is no server-side form handler. The active forms validate in the browser and hand off a pre-filled message:
 
-- **WhatsApp:** opens `https://wa.me/256774147056` with the composed message.
-- **Email:** opens a `mailto:info@tehillahtravels.com` compose window.
-
-To connect a real backend or form service later, replace the logic in `submitBooking()` and `submitEnquiry()` in `assets/js/app.js` (roughly the booking/enquiry section).
+- **Nshara Lodge availability request:** the native `<dialog id="lodge-booking-dialog">` in `index.html` validates stay dates (unless “I’m flexible on dates” is selected), guest limits and contact details, then lets the visitor send via `https://wa.me/256774147056` or `mailto:info@tehillahtravels.com`, or copy the request text. The status message makes clear nothing is sent until the visitor presses Send in WhatsApp or their email app. Rates are confirmed with availability and no payment is taken online. The dialog opens from the Lodge CTA, the booking route aliases, or the direct-WhatsApp fallback when JavaScript is unavailable.
+- **Custom expedition enquiry:** the About form opens WhatsApp or the visitor’s email app with a pre-filled message.
+- **Dormant legacy forms:** `submitBooking()` and `submitEnquiry()` in `assets/js/app.js` belong to `index1.html` and are not loaded by the active `index.html`. Replace the active inline logic when connecting a real backend or form service.
 
 ## Missing Assets and Placeholders
 

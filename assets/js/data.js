@@ -547,5 +547,21 @@ window.TEHILLAH_DATA = {
       "category": "farm",
       "categoryLabel": "Farm Life"
     }
-  ]
+  ],
+  "lodge": {
+    "whatsapp": "256774147056",
+    "email": "info@tehillahtravels.com",
+    "minNights": 1,
+    "maxNights": 30,
+    "maxGuests": 12,
+    "rateNote": "Rates are confirmed with availability.",
+    "transferNote": "Airport or lodge transfers can be arranged on request.",
+    "roomPreferences": [
+      { "value": "no-preference", "label": "No preference — best available" },
+      { "value": "lake-view", "label": "Lake-view terrace cottage" },
+      { "value": "en-suite", "label": "En-suite cottage" },
+      { "value": "family", "label": "Family / group configuration" },
+      { "value": "unsure", "label": "Not sure — please advise" }
+    ]
+  }
 };

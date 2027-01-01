@@ -35,7 +35,8 @@
         safaris: 'safaris', expeditions: 'safaris', 'safari-packages': 'safaris', rwenzori: 'safaris', 'rwenzori-routes': 'safaris',
         'uganda-weather': 'safaris', 'safari-weather': 'safaris', 'animal-facts': 'safaris', 'safari-faq': 'safaris', 'park-faq': 'safaris',
         lodge: 'lodge', gallery: 'lodge', cottages: 'lodge', experiences: 'lodge', wildlife: 'lodge', 'farm-experiences': 'lodge', tours: 'lodge',
-        about: 'about', contact: 'about', 'enquiry-section': 'about', booking: 'about'
+        booking: 'lodge', 'book-lodge': 'lodge', 'lodge-booking': 'lodge', 'check-availability': 'lodge', availability: 'lodge',
+        about: 'about', contact: 'about', 'enquiry-section': 'about'
       };
       var raw = (location.hash || '').replace(/^#/, '').toLowerCase();
       var root = document.documentElement;
@@ -569,6 +570,139 @@
   @media (max-height: 560px) {
     .fact-modal-media { height: 8.5rem; }
     .fact-modal-body { padding-top: 1rem; }
+  }
+
+  .lodge-booking {
+    position: fixed; inset: 0; width: min(44rem, calc(100% - 2rem)); max-height: 92dvh;
+    margin: auto; padding: 0; border: 0; background: transparent; color: var(--ivory);
+    overflow: visible; overscroll-behavior: contain; color-scheme: dark;
+  }
+  .lodge-booking[open] { display: flex; }
+  .lodge-booking::backdrop {
+    background: rgba(2, 6, 4, 0.8);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    overflow: hidden; overscroll-behavior: contain;
+  }
+  .lodge-booking-shell {
+    display: flex; flex: 1 1 auto; flex-direction: column; min-height: 0; width: 100%; max-height: 92dvh;
+    overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 1.5rem;
+    background: #0B1612;
+    box-shadow: 0 32px 90px -24px rgba(0, 0, 0, 0.88), 0 0 0 1px rgba(0, 0, 0, 0.35);
+  }
+  .lodge-booking-form { display: flex; flex: 1 1 auto; flex-direction: column; min-height: 0; margin: 0; }
+  .lodge-booking-head {
+    position: relative; flex: none; padding: 1.4rem 1.5rem 1.15rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    background: radial-gradient(circle at 100% 0%, rgba(217, 107, 39, 0.16) 0%, transparent 48%), #0D1914;
+  }
+  .lodge-booking-kicker {
+    font-family: "JetBrains Mono", monospace; font-size: 0.61rem; letter-spacing: 0.18em;
+    text-transform: uppercase; color: #F0A16A;
+  }
+  .lodge-booking-title {
+    margin-top: 0.4rem; padding-right: 3.25rem; font-family: "Syne", sans-serif;
+    font-size: clamp(1.5rem, 4vw, 2rem); font-weight: 800; line-height: 1.05;
+    letter-spacing: -0.035em; color: #fff; text-wrap: balance;
+  }
+  .lodge-booking-lead {
+    margin-top: 0.55rem; max-width: 34rem; font-size: 0.8rem; line-height: 1.6;
+    color: rgba(242, 237, 225, 0.7);
+  }
+  .lodge-booking-close {
+    position: absolute; top: 0.75rem; right: 0.75rem; display: grid; place-items: center;
+    width: 48px; height: 48px; padding: 0; border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 999px; background: rgba(7, 16, 12, 0.74); color: #FAF8F3; cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+  }
+  .lodge-booking-close:hover { background: rgba(217, 107, 39, 0.94); border-color: rgba(240, 161, 106, 0.9); transform: scale(1.04); }
+  .lodge-booking-close svg { display: block; width: 17px; height: 17px; }
+  .lodge-booking-body {
+    flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain;
+    display: grid; gap: 1.25rem; padding: 1.2rem 1.5rem;
+    background: linear-gradient(155deg, #0D1914 0%, #09100D 74%);
+    scrollbar-width: thin; scrollbar-color: rgba(217, 107, 39, 0.45) transparent;
+  }
+  .lodge-fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+  .lodge-section-title {
+    display: block; padding: 0; font-family: "JetBrains Mono", monospace; font-size: 0.6rem;
+    letter-spacing: 0.17em; text-transform: uppercase; color: rgba(240, 161, 106, 0.92);
+  }
+  .lodge-grid { display: grid; gap: 0.85rem; margin-top: 0.7rem; }
+  @media (min-width: 560px) { .lodge-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .lodge-field { min-width: 0; }
+  .lodge-field > label,
+  .lodge-field > .lodge-label {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 0.75rem;
+    margin-bottom: 0.35rem; font-size: 0.76rem; font-weight: 600; line-height: 1.4; color: rgba(242, 237, 225, 0.9);
+  }
+  .lodge-label-optional { font-family: "JetBrains Mono", monospace; font-size: 0.57rem; font-weight: 400; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(242, 237, 225, 0.42); }
+  .lodge-input {
+    display: block; width: 100%; min-height: 48px; padding: 0.65rem 0.85rem;
+    border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 0.85rem;
+    background: #07100C; color: #FAF8F3; font-family: inherit; font-size: 1rem; line-height: 1.4;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  .lodge-input::placeholder { color: rgba(242, 237, 225, 0.35); }
+  .lodge-input:focus { outline: none; border-color: rgba(240, 161, 106, 0.9); box-shadow: 0 0 0 3px rgba(217, 107, 39, 0.2); }
+  .lodge-input[aria-invalid="true"] { border-color: #F87171; background-color: rgba(248, 113, 113, 0.06); }
+  select.lodge-input {
+    appearance: none; padding-right: 2.25rem;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none'%3E%3Cpath d='M1 1.5 6 6.5l5-5' stroke='%23F0A16A' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: right 0.85rem center;
+  }
+  textarea.lodge-input { min-height: 5.25rem; resize: vertical; }
+  .lodge-hint { margin-top: 0.35rem; font-size: 0.68rem; line-height: 1.5; color: rgba(242, 237, 225, 0.48); }
+  .lodge-error { display: none; margin-top: 0.35rem; font-size: 0.72rem; line-height: 1.45; color: #FCA5A5; }
+  .lodge-error.is-visible { display: block; }
+  .lodge-check { display: flex; align-items: flex-start; gap: 0.65rem; min-height: 48px; font-size: 0.8rem; line-height: 1.5; color: rgba(242, 237, 225, 0.82); cursor: pointer; }
+  .lodge-check input { flex: none; width: 1.1rem; height: 1.1rem; margin: 0.12rem 0 0; accent-color: #D96B27; }
+  .lodge-check small { display: block; margin-top: 0.15rem; font-size: 0.68rem; line-height: 1.5; color: rgba(242, 237, 225, 0.48); }
+  .lodge-summary {
+    padding: 0.95rem 1rem; border: 1px solid rgba(240, 161, 106, 0.24); border-radius: 1rem;
+    background: linear-gradient(150deg, rgba(217, 107, 39, 0.12) 0%, rgba(15, 26, 21, 0.78) 68%);
+  }
+  .lodge-summary-list { display: grid; gap: 0.42rem; margin-top: 0.6rem; }
+  .lodge-summary-row { display: flex; align-items: baseline; justify-content: space-between; gap: 0.85rem; font-size: 0.77rem; line-height: 1.45; }
+  .lodge-summary-row dt { flex: none; color: rgba(242, 237, 225, 0.52); }
+  .lodge-summary-row dd { margin: 0; text-align: right; color: #FAF8F3; }
+  .lodge-summary-ref {
+    margin-top: 0.7rem; padding-top: 0.6rem; border-top: 1px solid rgba(255, 255, 255, 0.08);
+    font-family: "JetBrains Mono", monospace; font-size: 0.64rem; letter-spacing: 0.05em;
+    color: rgba(240, 161, 106, 0.86);
+  }
+  .lodge-booking-foot {
+    flex: none; display: grid; gap: 0.65rem; padding: 1rem 1.5rem 1.15rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1); background: #09100D;
+  }
+  .lodge-actions { display: grid; gap: 0.55rem; }
+  @media (min-width: 520px) {
+    .lodge-actions { grid-template-columns: 1.15fr 1fr; }
+    .lodge-btn-copy { grid-column: 1 / -1; }
+  }
+  .lodge-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+    min-height: 48px; padding: 0.7rem 1rem; border: 1px solid transparent; border-radius: 999px;
+    font-family: inherit; font-size: 0.82rem; font-weight: 700; line-height: 1.3; text-align: center;
+    text-decoration: none; cursor: pointer; transition: transform 0.2s ease, filter 0.2s ease, background-color 0.2s ease;
+  }
+  .lodge-btn:active { transform: translateY(1px); }
+  .lodge-btn:focus-visible { outline: 2px solid #F0A16A; outline-offset: 2px; }
+  .lodge-btn-primary { background: linear-gradient(135deg, #E27A35, #C85F1F); color: #fff; box-shadow: 0 14px 28px -16px rgba(217, 107, 39, 0.8); }
+  .lodge-btn-primary:hover { filter: brightness(1.08); }
+  .lodge-btn-secondary { border-color: rgba(255, 255, 255, 0.18); background: rgba(255, 255, 255, 0.08); color: #FAF8F3; }
+  .lodge-btn-secondary:hover { background: rgba(255, 255, 255, 0.14); }
+  .lodge-btn-copy { border-color: rgba(255, 255, 255, 0.14); background: transparent; color: rgba(242, 237, 225, 0.78); }
+  .lodge-btn-copy:hover { border-color: rgba(240, 161, 106, 0.6); color: #fff; }
+  .lodge-status { min-height: 1.35rem; font-size: 0.74rem; line-height: 1.5; color: rgba(242, 237, 225, 0.66); }
+  .lodge-status.is-error { color: #FCA5A5; }
+  .lodge-status.is-ready { color: #F0A16A; }
+  .lodge-disclaimer { font-family: "JetBrains Mono", monospace; font-size: 0.59rem; line-height: 1.55; letter-spacing: 0.02em; color: rgba(242, 237, 225, 0.42); }
+  @media (max-width: 639px) {
+    .lodge-booking { width: 100%; max-height: 94dvh; margin: auto 0 0; }
+    .lodge-booking-shell { max-height: 94dvh; border-radius: 1.25rem 1.25rem 0 0; border-bottom: 0; }
+    .lodge-booking-head, .lodge-booking-body, .lodge-booking-foot { padding-left: 1rem; padding-right: 1rem; }
+    .lodge-booking-body { padding-top: 1rem; padding-bottom: 1rem; }
   }
 
   .faq-item {
@@ -1783,11 +1917,11 @@
             </div>
 
             <div class="flex flex-wrap gap-3 pt-2">
-              <button onclick="togglePin('lodge-stay')" id="lodgePinBtn" class="px-6 py-3 rounded-full bg-ember hover:bg-ember-hover text-white font-semibold text-sm shadow-lg shadow-ember/25 transition">
-                + Pin Lodge Stay to My Trip
-              </button>
-              <a href="https://wa.me/256774147056?text=Hello%20Tehillah%20Travels%2C%20I%27d%20like%20to%20check%20availability%20at%20Nshara%20Lodge%20on%20Lake%20Kakyeera." target="_blank" rel="noopener" class="px-6 py-3 rounded-full border border-basecamp-950/20 hover:bg-basecamp-950 hover:text-white font-semibold text-sm transition">
-                Check Cottage Dates
+              <a href="https://wa.me/256774147056?text=Hello%20Tehillah%20Travels%2C%20I%27d%20like%20to%20check%20availability%20at%20Nshara%20Lodge%20on%20Lake%20Kakyeera." onclick="openLodgeBooking(event)" class="px-6 py-3 rounded-full bg-ember hover:bg-ember-hover text-white font-semibold text-sm shadow-lg shadow-ember/25 transition">
+                Check Availability
+              </a>
+              <a href="https://wa.me/256774147056?text=Hello%20Nshara%20Lodge%2C%20I%27d%20like%20to%20ask%20about%20a%20stay%20on%20Lake%20Kakyeera." target="_blank" rel="noopener" class="px-6 py-3 rounded-full border border-basecamp-950/20 hover:bg-basecamp-950 hover:text-white font-semibold text-sm transition">
+                WhatsApp the Lodge
               </a>
             </div>
           </div>
@@ -2095,15 +2229,122 @@
     </div>
   </dialog>
 
+  <dialog id="lodge-booking-dialog" class="lodge-booking" closedby="any" aria-labelledby="lodge-booking-title" aria-describedby="lodge-booking-lead">
+    <div class="lodge-booking-shell">
+      <form id="lodge-booking-form" class="lodge-booking-form" aria-labelledby="lodge-booking-title" novalidate>
+        <header class="lodge-booking-head">
+          <div class="lodge-booking-kicker">Reservations · Nshara Lodge</div>
+          <h1 id="lodge-booking-title" class="lodge-booking-title">Check cottage availability</h1>
+          <p id="lodge-booking-lead" class="lodge-booking-lead">Tell us who’s travelling and when. We’ll reply with cottage options and rates confirmed with availability. No payment is taken online.</p>
+          <button type="button" class="lodge-booking-close" data-lodge-close aria-label="Close availability request">
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </button>
+        </header>
+
+        <div class="lodge-booking-body">
+          <fieldset class="lodge-fieldset">
+            <legend class="lodge-section-title">Your stay</legend>
+            <div class="lodge-grid lodge-grid-2">
+              <div class="lodge-field">
+                <label for="lodge-checkin">Check-in <span class="lodge-label-optional">Required unless flexible</span></label>
+                <input id="lodge-checkin" name="checkin" type="date" class="lodge-input" autocomplete="off" required autofocus>
+                <p class="lodge-error" id="lodge-checkin-error"></p>
+              </div>
+              <div class="lodge-field">
+                <label for="lodge-checkout">Check-out <span class="lodge-label-optional">Required unless flexible</span></label>
+                <input id="lodge-checkout" name="checkout" type="date" class="lodge-input" autocomplete="off" required>
+                <p class="lodge-error" id="lodge-checkout-error"></p>
+              </div>
+            </div>
+            <div class="lodge-grid">
+              <label class="lodge-check" for="lodge-flexible">
+                <input id="lodge-flexible" name="flexible" type="checkbox">
+                <span>I’m flexible on dates<small>Leave the dates blank and we’ll suggest the best available nights.</small></span>
+              </label>
+            </div>
+            <div class="lodge-grid lodge-grid-2">
+              <div class="lodge-field">
+                <label for="lodge-adults">Adults <span class="lodge-label-optional">Required</span></label>
+                <input id="lodge-adults" name="adults" type="number" class="lodge-input" min="1" max="12" step="1" value="2" inputmode="numeric" required>
+                <p class="lodge-error" id="lodge-adults-error"></p>
+              </div>
+              <div class="lodge-field">
+                <label for="lodge-children">Children <span class="lodge-label-optional">Optional</span></label>
+                <input id="lodge-children" name="children" type="number" class="lodge-input" min="0" max="11" step="1" value="0" inputmode="numeric">
+                <p class="lodge-error" id="lodge-children-error"></p>
+              </div>
+            </div>
+            <div class="lodge-grid">
+              <div class="lodge-field">
+                <label for="lodge-preference">Cottage preference <span class="lodge-label-optional">Required</span></label>
+                <select id="lodge-preference" name="preference" class="lodge-input" aria-describedby="lodge-preference-hint" required>
+                  <option value="no-preference">No preference — best available</option>
+                </select>
+                <p class="lodge-hint" id="lodge-preference-hint">We’ll confirm the best match when we reply.</p>
+                <p class="lodge-error" id="lodge-preference-error"></p>
+              </div>
+              <label class="lodge-check" for="lodge-transfer">
+                <input id="lodge-transfer" name="transfer" type="checkbox">
+                <span>I’d like help arranging a transfer<small id="lodge-transfer-note">Airport or lodge transfers can be arranged on request.</small></span>
+              </label>
+            </div>
+          </fieldset>
+
+          <section class="lodge-summary" aria-labelledby="lodge-summary-heading">
+            <h2 id="lodge-summary-heading" class="lodge-section-title">Request summary</h2>
+            <dl class="lodge-summary-list">
+              <div class="lodge-summary-row"><dt>Stay</dt><dd id="lodge-summary-dates"></dd></div>
+              <div class="lodge-summary-row"><dt>Guests</dt><dd id="lodge-summary-guests"></dd></div>
+              <div class="lodge-summary-row"><dt>Cottage</dt><dd id="lodge-summary-room"></dd></div>
+              <div class="lodge-summary-row"><dt>Transfer</dt><dd id="lodge-summary-extra"></dd></div>
+            </dl>
+            <p class="lodge-summary-ref">Reference: <span id="lodge-summary-ref"></span></p>
+          </section>
+
+          <fieldset class="lodge-fieldset">
+            <legend class="lodge-section-title">Contact details</legend>
+            <div class="lodge-grid lodge-grid-2">
+              <div class="lodge-field">
+                <label for="lodge-name">Full name <span class="lodge-label-optional">Required</span></label>
+                <input id="lodge-name" name="name" type="text" class="lodge-input" autocomplete="name" maxlength="80" required>
+                <p class="lodge-error" id="lodge-name-error"></p>
+              </div>
+              <div class="lodge-field">
+                <label for="lodge-email">Email <span class="lodge-label-optional">Required</span></label>
+                <input id="lodge-email" name="email" type="email" class="lodge-input" autocomplete="email" autocorrect="off" autocapitalize="none" spellcheck="false" maxlength="120" required>
+                <p class="lodge-error" id="lodge-email-error"></p>
+              </div>
+            </div>
+            <div class="lodge-grid">
+              <div class="lodge-field">
+                <label for="lodge-phone">Phone / WhatsApp <span class="lodge-label-optional">Optional</span></label>
+                <input id="lodge-phone" name="phone" type="tel" class="lodge-input" autocomplete="tel" autocorrect="off" autocapitalize="none" spellcheck="false" maxlength="32">
+                <p class="lodge-error" id="lodge-phone-error"></p>
+              </div>
+              <div class="lodge-field">
+                <label for="lodge-notes">Anything we should know? <span class="lodge-label-optional">Optional</span></label>
+                <textarea id="lodge-notes" name="notes" class="lodge-input" rows="3" maxlength="600" placeholder="Arrival time, dietary needs, celebration, or questions"></textarea>
+                <p class="lodge-error" id="lodge-notes-error"></p>
+              </div>
+            </div>
+          </fieldset>
+        </div>
+
+        <footer class="lodge-booking-foot">
+          <div class="lodge-actions">
+            <button type="submit" name="channel" value="whatsapp" data-lodge-submit="whatsapp" class="lodge-btn lodge-btn-primary">Send request via WhatsApp</button>
+            <button type="submit" name="channel" value="email" data-lodge-submit="email" class="lodge-btn lodge-btn-secondary">Send request via Email</button>
+            <button type="button" class="lodge-btn lodge-btn-copy" data-lodge-copy>Copy request details</button>
+          </div>
+          <p id="lodge-booking-status" class="lodge-status" role="status" aria-live="polite"></p>
+          <p class="lodge-disclaimer">Request only — no booking is confirmed and no payment is taken until we reply.</p>
+        </footer>
+      </form>
+    </div>
+  </dialog>
+
   <script>
     const DATA = window.TEHILLAH_DATA || { safaris: [], rwenzori: [], gallery: [] };
-    const LODGE_ITEM = {
-      id: 'lodge-stay',
-      title: 'Nshara Lodge Retreat',
-      duration: 'Flexible Nights',
-      image: 'assets/images/cottages.jpg',
-      type: 'lodge'
-    };
 
     const HERO_SLIDES = [
       {
@@ -2415,7 +2656,6 @@
     function closeLightbox() { document.getElementById('lightbox').classList.add('hidden'); }
 
     function findItemById(id) {
-      if (id === 'lodge-stay') return LODGE_ITEM;
       const s = DATA.safaris.find(x => x.id === id);
       if (s) return { id: s.id, title: s.title, duration: s.duration, image: s.image, type: 'safari' };
       const r = DATA.rwenzori.find(x => x.id === id);
@@ -2434,21 +2674,12 @@
       document.getElementById('tripCountBadge').textContent = tripBag.length;
       document.querySelectorAll('[data-menu-trip-count]').forEach(el => { el.textContent = tripBag.length; });
 
-      const lodgeBtn = document.getElementById('lodgePinBtn');
-      if (lodgeBtn) {
-        const pinned = tripBag.includes('lodge-stay');
-        lodgeBtn.textContent = pinned ? '✓ Lodge Stay Pinned to Trip' : '+ Pin Lodge Stay to My Trip';
-        lodgeBtn.className = pinned
-          ? 'px-6 py-3 rounded-full bg-emeraldbrand text-white font-semibold text-sm shadow-lg transition'
-          : 'px-6 py-3 rounded-full bg-ember hover:bg-ember-hover text-white font-semibold text-sm shadow-lg shadow-ember/25 transition';
-      }
-
       const list = document.getElementById('tripItemsList');
       const gearBox = document.getElementById('gearBox');
       const gearList = document.getElementById('gearList');
 
       if (!tripBag.length) {
-        list.innerHTML = `<div class="p-6 text-center rounded-2xl border border-dashed border-white/15 text-sm text-savannah-200/70">No expeditions pinned yet. Tap <strong>+ Pin to Trip</strong> on any Safari, Rwenzori Trek, or Nshara Lodge stay.</div>`;
+        list.innerHTML = `<div class="p-6 text-center rounded-2xl border border-dashed border-white/15 text-sm text-savannah-200/70">No expeditions pinned yet. Tap <strong>+ Pin to Trip</strong> on any Safari or Rwenzori Trek.</div>`;
         gearBox.classList.add('hidden');
         return;
       }
@@ -2522,6 +2753,538 @@
     const galleryAllBtn = document.getElementById('galleryAllBtn');
     if (galleryAllBtn) galleryAllBtn.textContent = 'All (' + DATA.gallery.length + ')';
     updateTripUI();
+
+    (function initLodgeBooking() {
+      const dialog = document.getElementById('lodge-booking-dialog');
+      const form = document.getElementById('lodge-booking-form');
+      if (!dialog || !form) return;
+
+      const LODGE = Object.assign({
+        whatsapp: '256774147056',
+        email: 'info@tehillahtravels.com',
+        minNights: 1,
+        maxNights: 30,
+        maxGuests: 12,
+        rateNote: 'Rates are confirmed with availability.',
+        transferNote: 'Airport or lodge transfers can be arranged on request.',
+        roomPreferences: [{ value: 'no-preference', label: 'No preference — best available' }]
+      }, DATA.lodge || {});
+
+      const STORAGE_KEY = 'nshara-lodge-stay-v1';
+      const BOOKING_ALIASES = ['booking', 'book-lodge', 'lodge-booking', 'check-availability', 'availability'];
+      const ERROR_KEYS = ['checkin', 'checkout', 'adults', 'children', 'preference', 'name', 'email', 'phone', 'notes'];
+      const fields = {
+        checkin: document.getElementById('lodge-checkin'),
+        checkout: document.getElementById('lodge-checkout'),
+        flexible: document.getElementById('lodge-flexible'),
+        adults: document.getElementById('lodge-adults'),
+        children: document.getElementById('lodge-children'),
+        preference: document.getElementById('lodge-preference'),
+        transfer: document.getElementById('lodge-transfer'),
+        name: document.getElementById('lodge-name'),
+        email: document.getElementById('lodge-email'),
+        phone: document.getElementById('lodge-phone'),
+        notes: document.getElementById('lodge-notes')
+      };
+      if (Object.keys(fields).some(key => !fields[key])) return;
+
+      const errorEls = {};
+      ERROR_KEYS.forEach(key => {
+        errorEls[key] = document.getElementById('lodge-' + key + '-error');
+      });
+      const summaryDates = document.getElementById('lodge-summary-dates');
+      const summaryGuests = document.getElementById('lodge-summary-guests');
+      const summaryRoom = document.getElementById('lodge-summary-room');
+      const summaryExtra = document.getElementById('lodge-summary-extra');
+      const summaryRef = document.getElementById('lodge-summary-ref');
+      const statusEl = document.getElementById('lodge-booking-status');
+      const closeBtn = dialog.querySelector('[data-lodge-close]');
+      const transferNote = document.getElementById('lodge-transfer-note');
+      const copyBtn = dialog.querySelector('[data-lodge-copy]');
+      let currentReference = '';
+
+      if (transferNote) transferNote.textContent = LODGE.transferNote;
+      fields.adults.max = String(LODGE.maxGuests);
+      fields.children.max = String(Math.max(0, LODGE.maxGuests - 1));
+      fields.preference.replaceChildren();
+      LODGE.roomPreferences.forEach(pref => {
+        const option = document.createElement('option');
+        option.value = pref.value;
+        option.textContent = pref.label;
+        fields.preference.appendChild(option);
+      });
+      ERROR_KEYS.forEach(key => fields[key].setAttribute('aria-invalid', 'false'));
+
+      function pad2(value) { return String(value).padStart(2, '0'); }
+
+      function parseDate(value) {
+        const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(value || ''));
+        if (!match) return null;
+        const year = Number(match[1]);
+        const month = Number(match[2]);
+        const day = Number(match[3]);
+        const date = new Date(Date.UTC(year, month - 1, day));
+        if (date.getUTCFullYear() !== year || date.getUTCMonth() !== month - 1 || date.getUTCDate() !== day) return null;
+        return date;
+      }
+
+      function todayDate() {
+        const now = new Date();
+        return new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()));
+      }
+
+      function toIsoDate(date) {
+        return date.getUTCFullYear() + '-' + pad2(date.getUTCMonth() + 1) + '-' + pad2(date.getUTCDate());
+      }
+
+      function addDays(date, days) {
+        const next = new Date(date.getTime());
+        next.setUTCDate(next.getUTCDate() + days);
+        return next;
+      }
+
+      function differenceInDays(start, end) {
+        return Math.round((end.getTime() - start.getTime()) / 86400000);
+      }
+
+      function formatDate(value) {
+        const date = parseDate(value);
+        if (!date) return '';
+        return date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+      }
+
+      function nightsLabel(count) {
+        return count + ' night' + (count === 1 ? '' : 's');
+      }
+
+      function setFieldError(key, message) {
+        const field = fields[key];
+        const errorEl = errorEls[key];
+        if (!field || !errorEl) return;
+        const errorId = 'lodge-' + key + '-error';
+        errorEl.textContent = message || '';
+        errorEl.classList.toggle('is-visible', Boolean(message));
+        if (message) {
+          field.setAttribute('aria-invalid', 'true');
+          const ids = (field.getAttribute('aria-describedby') || '').split(/\s+/).filter(id => id && id !== errorId);
+          ids.push(errorId);
+          field.setAttribute('aria-describedby', ids.join(' '));
+        } else {
+          field.setAttribute('aria-invalid', 'false');
+          const ids = (field.getAttribute('aria-describedby') || '').split(/\s+/).filter(id => id && id !== errorId);
+          if (ids.length) field.setAttribute('aria-describedby', ids.join(' '));
+          else field.removeAttribute('aria-describedby');
+        }
+      }
+
+      function setStatus(message, tone) {
+        statusEl.textContent = message || '';
+        statusEl.className = 'lodge-status' + (tone ? ' is-' + tone : '');
+      }
+
+      function syncDateBounds() {
+        const today = todayDate();
+        fields.checkin.min = toIsoDate(today);
+        const checkin = parseDate(fields.checkin.value);
+        if (checkin) {
+          const minCheckout = addDays(checkin, 1);
+          fields.checkout.min = toIsoDate(minCheckout);
+          fields.checkout.max = toIsoDate(addDays(checkin, LODGE.maxNights));
+          if (!fields.checkout.value) {
+            fields.checkout.value = toIsoDate(minCheckout);
+          } else {
+            const checkout = parseDate(fields.checkout.value);
+            if (!checkout || checkout <= checkin) fields.checkout.value = toIsoDate(minCheckout);
+            else if (differenceInDays(checkin, checkout) > LODGE.maxNights) fields.checkout.value = toIsoDate(addDays(checkin, LODGE.maxNights));
+          }
+        } else {
+          fields.checkout.min = toIsoDate(addDays(today, 1));
+          fields.checkout.removeAttribute('max');
+        }
+      }
+
+      function syncFlexibleState() {
+        const flexible = fields.flexible.checked;
+        fields.checkin.required = !flexible;
+        fields.checkout.required = !flexible;
+      }
+
+      function getPreferenceLabel() {
+        const option = fields.preference.options[fields.preference.selectedIndex];
+        return option ? option.textContent : 'No preference — best available';
+      }
+
+      function getStayDescription() {
+        const flexible = fields.flexible.checked;
+        const checkinVal = fields.checkin.value;
+        const checkoutVal = fields.checkout.value;
+        const checkin = parseDate(checkinVal);
+        const checkout = parseDate(checkoutVal);
+        if (flexible) {
+          if (checkinVal || checkoutVal) {
+            const start = checkin ? formatDate(checkinVal) : 'flexible start';
+            const end = checkout ? formatDate(checkoutVal) : 'flexible end';
+            return start + ' → ' + end + ' (flexible)';
+          }
+          return 'Flexible dates — we’ll suggest options';
+        }
+        if (checkin && checkout && checkout > checkin) {
+          return formatDate(checkinVal) + ' → ' + formatDate(checkoutVal) + ' (' + nightsLabel(differenceInDays(checkin, checkout)) + ')';
+        }
+        if (checkin) return 'Check-in ' + formatDate(checkinVal) + ' · add check-out';
+        if (checkout) return 'Check-out ' + formatDate(checkoutVal) + ' · add check-in';
+        return 'Choose dates or select flexible';
+      }
+
+      function getGuestDescription() {
+        const adultRaw = fields.adults.value.trim();
+        const childRaw = fields.children.value.trim();
+        const parts = [];
+        if (adultRaw !== '' && Number.isInteger(Number(adultRaw))) {
+          const adults = Number(adultRaw);
+          parts.push(adults + (adults === 1 ? ' adult' : ' adults'));
+        } else {
+          parts.push('Add adults');
+        }
+        if (childRaw !== '' && Number.isInteger(Number(childRaw))) {
+          const children = Number(childRaw);
+          if (children > 0) parts.push(children + (children === 1 ? ' child' : ' children'));
+        } else {
+          parts.push('add children');
+        }
+        return parts.join(' · ');
+      }
+
+      function updateSummary() {
+        const transferText = fields.transfer.checked ? 'Transfer help requested' : 'No transfer requested';
+        summaryDates.textContent = getStayDescription();
+        summaryGuests.textContent = getGuestDescription();
+        summaryRoom.textContent = getPreferenceLabel();
+        summaryExtra.textContent = transferText;
+      }
+
+      function collectErrors() {
+        const errors = {};
+        const flexible = fields.flexible.checked;
+        const checkinVal = fields.checkin.value;
+        const checkoutVal = fields.checkout.value;
+        const checkin = parseDate(checkinVal);
+        const checkout = parseDate(checkoutVal);
+        const today = todayDate();
+
+        if (!flexible && !checkinVal) errors.checkin = 'Choose a check-in date, or tick “I’m flexible on dates”.';
+        else if (checkinVal && !checkin) errors.checkin = 'Enter a valid check-in date.';
+        else if (checkin && checkin < today) errors.checkin = 'Check-in cannot be in the past.';
+
+        if (!flexible && !checkoutVal) errors.checkout = 'Choose a check-out date, or tick “I’m flexible on dates”.';
+        else if (checkoutVal && !checkout) errors.checkout = 'Enter a valid check-out date.';
+        else if (checkout && !checkin && checkout < today) errors.checkout = 'Check-out cannot be in the past.';
+        else if (checkin && checkout) {
+          if (checkout <= checkin) {
+            errors.checkout = 'Check-out must be after check-in.';
+          } else {
+            const nights = differenceInDays(checkin, checkout);
+            if (nights < LODGE.minNights) errors.checkout = 'Stays must be at least ' + nightsLabel(LODGE.minNights) + '.';
+            else if (nights > LODGE.maxNights) errors.checkout = 'Stays can be up to ' + LODGE.maxNights + ' nights. For longer stays, message us on WhatsApp.';
+          }
+        }
+
+        const adultRaw = fields.adults.value.trim();
+        const childRaw = fields.children.value.trim();
+        const adults = Number(adultRaw);
+        const children = childRaw === '' ? 0 : Number(childRaw);
+        if (!adultRaw) errors.adults = 'Enter the number of adults.';
+        else if (!Number.isInteger(adults) || adults < 1) errors.adults = 'Enter at least 1 adult.';
+        else if (adults > LODGE.maxGuests) errors.adults = 'For parties larger than ' + LODGE.maxGuests + ', message us on WhatsApp so we can help.';
+        if (childRaw !== '' && (!Number.isInteger(children) || children < 0)) errors.children = 'Enter 0 or more children.';
+        if (!errors.adults && !errors.children && Number.isInteger(adults) && Number.isInteger(children) && adults + children > LODGE.maxGuests) {
+          errors.children = 'Your party totals ' + (adults + children) + '. For parties larger than ' + LODGE.maxGuests + ', message us on WhatsApp so we can help.';
+        }
+
+        const preferenceValid = LODGE.roomPreferences.some(pref => pref.value === fields.preference.value);
+        if (!preferenceValid) errors.preference = 'Choose a cottage preference, or select “Not sure — please advise”.';
+
+        const name = fields.name.value.trim();
+        if (!name) errors.name = 'Enter your full name.';
+        else if (name.length < 2) errors.name = 'Enter your full name (at least 2 characters).';
+        else if (name.length > 80) errors.name = 'Keep your name to 80 characters or fewer.';
+
+        const email = fields.email.value.trim();
+        if (!email) errors.email = 'Enter your email address.';
+        else if (email.length > 120 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) errors.email = 'Enter an email address in the format you@example.com.';
+
+        const phone = fields.phone.value.trim();
+        if (phone) {
+          const digits = phone.replace(/\D/g, '');
+          if (!/^[+\d()\s.-]+$/.test(phone) || digits.length < 7 || digits.length > 15) {
+            errors.phone = 'Enter a phone or WhatsApp number with country code (7–15 digits), or leave it blank.';
+          }
+        }
+
+        if (fields.notes.value.trim().length > 600) errors.notes = 'Keep your note to 600 characters or fewer.';
+        return errors;
+      }
+
+      function validateAll() {
+        const errors = collectErrors();
+        ERROR_KEYS.forEach(key => setFieldError(key, errors[key] || ''));
+        return ERROR_KEYS.filter(key => errors[key]);
+      }
+
+      function focusFirstInvalid(keys) {
+        if (!keys || !keys.length) return;
+        const field = fields[keys[0]];
+        if (field && typeof field.focus === 'function') field.focus();
+      }
+
+      function clearResolvedErrors(key) {
+        const errors = collectErrors();
+        let group = [key];
+        if (key === 'checkin' || key === 'checkout' || key === 'flexible') group = ['checkin', 'checkout'];
+        if (key === 'adults' || key === 'children') group = ['adults', 'children'];
+        group.forEach(name => {
+          if (!errors[name] && errorEls[name] && errorEls[name].classList.contains('is-visible')) setFieldError(name, '');
+        });
+      }
+
+      function handleFieldEdited(key) {
+        fields[key].dataset.edited = 'true';
+        if (key === 'checkin') syncDateBounds();
+        if (key === 'flexible') syncFlexibleState();
+        updateSummary();
+        saveStay();
+        clearResolvedErrors(key);
+        if (statusEl.textContent) setStatus('', '');
+      }
+
+      function handleFieldBlur(key) {
+        if (fields[key].dataset.edited !== 'true') return;
+        const errors = collectErrors();
+        if (key === 'adults' || key === 'children') {
+          setFieldError('adults', errors.adults || '');
+          setFieldError('children', errors.children || '');
+        } else {
+          setFieldError(key, errors[key] || '');
+        }
+      }
+
+      function readStoredStay() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return null;
+          const data = JSON.parse(raw);
+          return data && typeof data === 'object' ? data : null;
+        } catch (err) {
+          return null;
+        }
+      }
+
+      function saveStay() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            checkin: fields.checkin.value || '',
+            checkout: fields.checkout.value || '',
+            flexible: fields.flexible.checked,
+            adults: fields.adults.value,
+            children: fields.children.value,
+            preference: fields.preference.value,
+            transfer: fields.transfer.checked
+          }));
+        } catch (err) {}
+      }
+
+      function restoreStay() {
+        const saved = readStoredStay();
+        if (!saved) return;
+        fields.flexible.checked = Boolean(saved.flexible);
+        const preferenceValid = LODGE.roomPreferences.some(pref => pref.value === saved.preference);
+        fields.preference.value = preferenceValid ? saved.preference : 'no-preference';
+        if (/^\d+$/.test(String(saved.adults))) fields.adults.value = String(Math.min(Math.max(Number(saved.adults), 1), LODGE.maxGuests));
+        if (/^\d+$/.test(String(saved.children))) fields.children.value = String(Math.min(Math.max(Number(saved.children), 0), Math.max(0, LODGE.maxGuests - 1)));
+        const today = todayDate();
+        const checkin = parseDate(saved.checkin);
+        const checkout = parseDate(saved.checkout);
+        if (checkin && checkin >= today) fields.checkin.value = saved.checkin;
+        if (checkout && checkout >= today) fields.checkout.value = saved.checkout;
+        fields.transfer.checked = Boolean(saved.transfer);
+      }
+
+      function newReference() {
+        const now = new Date();
+        const datePart = now.getFullYear() + pad2(now.getMonth() + 1) + pad2(now.getDate());
+        const alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+        let token = '';
+        if (window.crypto && typeof window.crypto.getRandomValues === 'function') {
+          const bytes = new Uint8Array(4);
+          window.crypto.getRandomValues(bytes);
+          for (let i = 0; i < 4; i++) token += alphabet[bytes[i] % alphabet.length];
+        } else {
+          for (let i = 0; i < 4; i++) token += alphabet[Math.floor(Math.random() * alphabet.length)];
+        }
+        return 'NL-' + datePart + '-' + token;
+      }
+
+      function ensureReference() {
+        if (!currentReference) {
+          currentReference = newReference();
+          summaryRef.textContent = currentReference;
+        }
+        return currentReference;
+      }
+
+      function buildRequest() {
+        const reference = ensureReference();
+        const lines = [
+          'Hello Nshara Lodge / Tehillah Travels,',
+          '',
+          'I’d like to request cottage availability:',
+          'Reference: ' + reference,
+          'Stay: ' + getStayDescription(),
+          'Guests: ' + getGuestDescription(),
+          'Cottage preference: ' + getPreferenceLabel(),
+          'Transfer: ' + (fields.transfer.checked ? 'Please help arrange a transfer' : 'Not needed'),
+          '',
+          'Name: ' + fields.name.value.trim(),
+          'Email: ' + fields.email.value.trim(),
+          'Phone / WhatsApp: ' + (fields.phone.value.trim() || 'Not provided'),
+          'Notes: ' + (fields.notes.value.trim() || 'None'),
+          '',
+          LODGE.rateNote + ' This is an availability request only — no booking is confirmed and no payment is taken online.'
+        ];
+        return { reference: reference, message: lines.join('\n') };
+      }
+
+      function openExternalLink(url) {
+        const link = document.createElement('a');
+        link.href = url;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+      }
+
+      function handleSubmit(event) {
+        event.preventDefault();
+        const invalidKeys = validateAll();
+        if (invalidKeys.length) {
+          setStatus('Please fix the highlighted fields before sending your request.', 'error');
+          focusFirstInvalid(invalidKeys);
+          return;
+        }
+        const channel = event.submitter && event.submitter.dataset.lodgeSubmit ? event.submitter.dataset.lodgeSubmit : 'whatsapp';
+        const request = buildRequest();
+        if (channel === 'email') {
+          const subject = encodeURIComponent('Nshara Lodge availability request — ' + request.reference);
+          const body = encodeURIComponent(request.message);
+          setStatus('Opening your email app with your request details. Press Send there to deliver it — nothing has been sent yet.', 'ready');
+          window.location.href = 'mailto:' + LODGE.email + '?subject=' + subject + '&body=' + body;
+          return;
+        }
+        const whatsapp = String(LODGE.whatsapp).replace(/\D/g, '');
+        const url = 'https://wa.me/' + whatsapp + '?text=' + encodeURIComponent(request.message);
+        setStatus('Opening WhatsApp with your request details. Press Send there to deliver it — nothing has been sent yet.', 'ready');
+        openExternalLink(url);
+      }
+
+      function legacyCopy(text, done, fail) {
+        const area = document.createElement('textarea');
+        area.value = text;
+        area.setAttribute('readonly', '');
+        area.style.position = 'fixed';
+        area.style.top = '-1000px';
+        area.style.opacity = '0';
+        document.body.appendChild(area);
+        area.select();
+        let ok = false;
+        try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
+        area.remove();
+        if (ok) done();
+        else fail();
+      }
+
+      function handleCopy() {
+        const invalidKeys = validateAll();
+        if (invalidKeys.length) {
+          setStatus('Please fix the highlighted fields before copying your request.', 'error');
+          focusFirstInvalid(invalidKeys);
+          return;
+        }
+        const request = buildRequest();
+        const done = () => setStatus('Request details copied. Paste them into WhatsApp or email when you’re ready — nothing has been sent yet.', 'ready');
+        const fail = () => setStatus('Could not copy automatically. Select the request details and copy them manually, or use the WhatsApp or email button.', 'error');
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+          navigator.clipboard.writeText(request.message).then(done).catch(() => legacyCopy(request.message, done, fail));
+        } else {
+          legacyCopy(request.message, done, fail);
+        }
+      }
+
+      function openBooking(event) {
+        if (event && typeof event.preventDefault === 'function') event.preventDefault();
+        ensureReference();
+        updateSummary();
+        if (!dialog.open) {
+          if (typeof dialog.showModal === 'function') dialog.showModal();
+          else dialog.setAttribute('open', '');
+        }
+        return false;
+      }
+
+      function rewriteAliasHash() {
+        const raw = String(location.hash || '').replace(/^#/, '').toLowerCase();
+        if (BOOKING_ALIASES.indexOf(raw) === -1) return;
+        history.replaceState(history.state, '', location.pathname + location.search + '#lodge');
+        if (typeof window.tehillahGoTo === 'function') {
+          window.tehillahGoTo('#lodge', { push: false, scroll: false, keepFocus: true });
+        }
+      }
+
+      ERROR_KEYS.forEach(key => {
+        fields[key].addEventListener('input', () => handleFieldEdited(key));
+        fields[key].addEventListener('change', () => handleFieldEdited(key));
+        fields[key].addEventListener('blur', () => handleFieldBlur(key));
+      });
+      fields.flexible.addEventListener('change', () => handleFieldEdited('flexible'));
+      fields.transfer.addEventListener('change', () => handleFieldEdited('transfer'));
+
+      form.addEventListener('submit', handleSubmit);
+      if (copyBtn) copyBtn.addEventListener('click', handleCopy);
+      if (closeBtn) closeBtn.addEventListener('click', () => { if (dialog.open) dialog.close(); });
+
+      dialog.addEventListener('close', () => {
+        currentReference = '';
+        summaryRef.textContent = '';
+        setStatus('', '');
+        ERROR_KEYS.forEach(key => setFieldError(key, ''));
+        rewriteAliasHash();
+      });
+
+      document.addEventListener('tehillah:route', event => {
+        if (!dialog.open) return;
+        const detail = event.detail || {};
+        if (detail.page !== 'lodge' || detail.dialog !== 'lodge-booking') dialog.close();
+      });
+
+      if (!('closedBy' in HTMLDialogElement.prototype)) {
+        let pressedOutside = false;
+        const isOutside = event => {
+          const rect = dialog.getBoundingClientRect();
+          return event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom;
+        };
+        dialog.addEventListener('pointerdown', event => { pressedOutside = isOutside(event); });
+        dialog.addEventListener('pointerup', event => {
+          if (pressedOutside && isOutside(event)) dialog.close();
+        });
+      }
+
+      window.openLodgeBooking = openBooking;
+      syncFlexibleState();
+      restoreStay();
+      syncDateBounds();
+      syncFlexibleState();
+      updateSummary();
+    })();
   </script>
 
   <script>
@@ -2586,10 +3349,14 @@
         wildlife: { page: 'lodge', view: 'packages', target: 'cottages' },
         'farm-experiences': { page: 'lodge', view: 'packages', target: 'cottages' },
         tours: { page: 'lodge', view: 'packages', target: 'cottages' },
+        booking: { page: 'lodge', view: 'packages', target: null, dialog: 'lodge-booking' },
+        'book-lodge': { page: 'lodge', view: 'packages', target: null, dialog: 'lodge-booking' },
+        'lodge-booking': { page: 'lodge', view: 'packages', target: null, dialog: 'lodge-booking' },
+        'check-availability': { page: 'lodge', view: 'packages', target: null, dialog: 'lodge-booking' },
+        availability: { page: 'lodge', view: 'packages', target: null, dialog: 'lodge-booking' },
         about: { page: 'about', view: 'packages', target: null },
         contact: { page: 'about', view: 'packages', target: null },
         'enquiry-section': { page: 'about', view: 'packages', target: 'enquiry-section' },
-        booking: { page: 'about', view: 'packages', target: 'enquiry-section' },
         'expedition-map-section': { page: 'home', view: 'packages', target: 'expedition-map-section' },
         'uganda-facts': { page: 'home', view: 'packages', target: 'uganda-facts' },
         facts: { page: 'home', view: 'packages', target: 'uganda-facts' },
@@ -2630,7 +3397,7 @@
       }
 
       function routeFrom(value) {
-        return { page: value.page, view: value.view, target: value.target };
+        return { page: value.page, view: value.view, target: value.target, dialog: value.dialog || null };
       }
 
       function normalizeRoute(value) {
@@ -2638,7 +3405,12 @@
         var page = PAGE_ROOT[value.page] ? value.page : 'home';
         var view = (page === 'safaris' && value.view === 'rwenzori') ? 'rwenzori' : 'packages';
         var targetEl = value.target ? document.getElementById(value.target) : null;
-        return { page: page, view: view, target: targetEl ? value.target : null };
+        return {
+          page: page,
+          view: view,
+          target: targetEl ? value.target : null,
+          dialog: value.dialog === 'lodge-booking' ? 'lodge-booking' : null
+        };
       }
 
       function setCurrentLinks(page) {
@@ -2777,7 +3549,7 @@
         if (!route) return false;
 
         document.dispatchEvent(new CustomEvent('tehillah:navigate', {
-          detail: { page: route.page, view: route.view, target: route.target }
+          detail: { page: route.page, view: route.view, target: route.target, dialog: route.dialog }
         }));
 
         var token = ++navToken;
@@ -2804,11 +3576,14 @@
           if (token !== navToken) return;
           syncTabIndicator();
           if (!opts.initial) {
-            if (!opts.keepFocus) focusDestination(route);
+            if (!route.dialog && !opts.keepFocus) focusDestination(route);
             announceRoute(route);
           }
+          if (route.dialog === 'lodge-booking' && typeof window.openLodgeBooking === 'function') {
+            window.openLodgeBooking();
+          }
           document.dispatchEvent(new CustomEvent('tehillah:route', {
-            detail: { page: route.page, view: route.view, target: route.target }
+            detail: { page: route.page, view: route.view, target: route.target, dialog: route.dialog }
           }));
         }
 
