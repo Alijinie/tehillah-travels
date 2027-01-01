@@ -19,8 +19,8 @@
 
       var clean = route.replace(/\.html$/, '');
       var routes = {
-        '': '#home',
-        'index': '#home',
+        '': '#lodge',
+        'index': '#lodge',
         'home': '#home',
         'lodge': '#lodge',
         'about': '#about',
@@ -261,7 +261,7 @@
 </head>
 <body>
   <div class="wrap">
-    <a class="brand" id="brand-home" href="/tehillah-travels/#home" aria-label="Nshara Bay Resort — Adventure">
+    <a class="brand" id="brand-home" href="/tehillah-travels/#lodge" aria-label="Nshara Bay Resort — home">
       <span class="brand-mark" aria-hidden="true">NB</span>
       <span>
         <span class="brand-name">NSHARA</span>
@@ -302,7 +302,7 @@
       var base = segments[0] === 'tehillah-travels' ? '/tehillah-travels/' : '/';
       var brand = document.getElementById('brand-home');
       var home = document.getElementById('home-link');
-      if (brand) brand.setAttribute('href', base + '#home');
+      if (brand) brand.setAttribute('href', base + '#lodge');
       if (home) home.setAttribute('href', base + '#home');
       var links = document.querySelectorAll('[data-route]');
       for (var i = 0; i < links.length; i += 1) {

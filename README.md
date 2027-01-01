@@ -8,7 +8,7 @@ Static, single-page website for **Nshara Bay Resort** — a working farm and lak
 
 ## Pages and Features
 
-The site is a single-page app with four hash-routed page chapters:
+The site is a single-page app with four hash-routed page chapters. The root URL defaults to **Nshara Bay Resort** (`#lodge`); explicit `#home` links still open Adventure.
 
 | Tab | Hash | Highlights |
 | --- | --- | --- |
