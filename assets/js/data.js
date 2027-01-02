@@ -546,6 +546,69 @@ window.TEHILLAH_DATA = {
       "caption": "The farm’s goat flock",
       "category": "farm",
       "categoryLabel": "Farm Life"
+    },
+    {
+      "thumb": "assets/images/nshara/gallery/ankole-herd-lake-2.jpg",
+      "full": "assets/images/nshara/gallery/ankole-herd-lake-2.jpg",
+      "caption": "Herdsman moving Ankole cattle beside Lake Kakyeera",
+      "category": "farm",
+      "categoryLabel": "Farm Life"
+    },
+    {
+      "thumb": "assets/images/nshara/gallery/goat-flock-2.jpg",
+      "full": "assets/images/nshara/gallery/goat-flock-2.jpg",
+      "caption": "The farm’s goat flock at feeding time",
+      "category": "farm",
+      "categoryLabel": "Farm Life"
+    },
+    {
+      "thumb": "assets/images/nshara/gallery/ankole-herd-lake-3.jpg",
+      "full": "assets/images/nshara/gallery/ankole-herd-lake-3.jpg",
+      "caption": "Ankole longhorns at the lake’s edge",
+      "category": "farm",
+      "categoryLabel": "Farm Life"
+    },
+    {
+      "thumb": "assets/images/nshara/gallery/ankole-herd-lake-4.jpg",
+      "full": "assets/images/nshara/gallery/ankole-herd-lake-4.jpg",
+      "caption": "Longhorn cattle grazing above the lake",
+      "category": "farm",
+      "categoryLabel": "Farm Life"
+    },
+    {
+      "thumb": "assets/images/nshara/gallery/lodge-main-house.jpg",
+      "full": "assets/images/nshara/gallery/lodge-main-house.jpg",
+      "caption": "The main house and fountain at Nshara Bay Resort",
+      "category": "accommodation",
+      "categoryLabel": "Lodge & Living"
+    },
+    {
+      "thumb": "assets/images/nshara/gallery/herding-cattle-3.jpg",
+      "full": "assets/images/nshara/gallery/herding-cattle-3.jpg",
+      "caption": "Guiding the herd across the peninsula",
+      "category": "farm",
+      "categoryLabel": "Farm Life"
+    },
+    {
+      "thumb": "assets/images/nshara/gallery/lake-view-2.jpg",
+      "full": "assets/images/nshara/gallery/lake-view-2.jpg",
+      "caption": "Lake Kakyeera from the lodge lawn",
+      "category": "scenery",
+      "categoryLabel": "Landscapes & Vistas"
+    },
+    {
+      "thumb": "assets/images/nshara/gallery/lodge-driveway-2.jpg",
+      "full": "assets/images/nshara/gallery/lodge-driveway-2.jpg",
+      "caption": "The approach drive down to Lake Kakyeera",
+      "category": "scenery",
+      "categoryLabel": "Landscapes & Vistas"
+    },
+    {
+      "thumb": "assets/images/nshara/gallery/herding-cattle-4.jpg",
+      "full": "assets/images/nshara/gallery/herding-cattle-4.jpg",
+      "caption": "Morning herding on the lakeside pasture",
+      "category": "farm",
+      "categoryLabel": "Farm Life"
     }
   ],
   "lodge": {
@@ -558,10 +621,395 @@ window.TEHILLAH_DATA = {
     "transferNote": "Airport or lodge transfers can be arranged on request.",
     "roomPreferences": [
       { "value": "no-preference", "label": "No preference — best available" },
+      { "value": "luxury", "label": "Luxury cottage" },
+      { "value": "family", "label": "Family cottage" },
+      { "value": "economy", "label": "Economy room" },
       { "value": "lake-view", "label": "Lake-view terrace cottage" },
       { "value": "en-suite", "label": "En-suite cottage" },
-      { "value": "family", "label": "Family / group configuration" },
       { "value": "unsure", "label": "Not sure — please advise" }
+    ],
+    "roomGroups": [
+      {
+        "id": "luxury",
+        "label": "Luxury",
+        "kicker": "Space to unwind",
+        "description": "Private thatched cottages with lake-facing terraces, plush interiors and thoughtful detail for a restful stay."
+      },
+      {
+        "id": "family",
+        "label": "Family",
+        "kicker": "Room to gather",
+        "description": "Flexible cottages with sitting space and extra beds for families, friends and small groups travelling together."
+      },
+      {
+        "id": "economy",
+        "label": "Economy",
+        "kicker": "Simple & comfortable",
+        "description": "Comfortable rooms for solo travellers, couples and guests who plan to spend their days out on the farm and lake."
+      }
+    ],
+    "rooms": [
+      {
+        "id": "lakeview-signature-cottage",
+        "category": "Luxury",
+        "categoryId": "luxury",
+        "name": "Lakeview Signature Cottage",
+        "summary": "Private thatched cottage with panoramic lake and garden views.",
+        "image": "assets/images/cottages/600x400/cottage-view.jpg",
+        "imageAlt": "Lakeview Signature Cottage terrace overlooking the gardens",
+        "caption": "Lakeview Signature Cottage · Lake Kakyeera",
+        "stat": "Sleeps 2",
+        "preference": "luxury",
+        "lead": "A private thatched cottage angled towards the water, with a shaded terrace for slow mornings and sunset views over Lake Kakyeera.",
+        "details": [
+          "The cottage pairs a plush king-size bed with cool thatched ceilings, warm lighting and a modern en-suite bathroom. Open the doors to your own terrace and watch zebras and Ankole cattle move across the grassland below.",
+          "Breakfast is prepared with farm-fresh ingredients and can be served on the terrace or in the main dining room. Solar lighting and thoughtful details keep the cottage comfortable through the evening."
+        ],
+        "facts": [
+          { "label": "Sleeps", "value": "2 guests" },
+          { "label": "Bed", "value": "King-size" },
+          { "label": "View", "value": "Lake & garden" },
+          { "label": "Bathroom", "value": "En-suite" }
+        ],
+        "amenities": [
+          "King-size bed with quality linens",
+          "En-suite bathroom with hot shower",
+          "Private terrace with seating",
+          "Lake and garden views",
+          "Solar lighting and charging point",
+          "Farm-to-table breakfast"
+        ],
+        "notes": [
+          "Rates are confirmed with availability when you send a request.",
+          "Ask about private dinners or a celebratory set-up on the terrace."
+        ]
+      },
+      {
+        "id": "thatched-en-suite-cottage",
+        "category": "Luxury",
+        "categoryId": "luxury",
+        "name": "Thatched En-Suite Cottage",
+        "summary": "Cool thatched roof, plush interiors and modern en-suite comfort.",
+        "image": "assets/images/cottages/600x400/cottage-interior.jpg",
+        "imageAlt": "Interior of the Thatched En-Suite Cottage",
+        "caption": "Thatched En-Suite Cottage · Plush interiors under thatch",
+        "stat": "Sleeps 2",
+        "preference": "luxury",
+        "lead": "A quiet cottage with a cool thatched roof, soft lighting and a plush bed—designed for deep rest after a day of safari trails and farm walks.",
+        "details": [
+          "The open, comfortable interior gives you room to unpack and settle in, with a small seating corner for reading or planning tomorrow’s adventure. The en-suite bathroom is finished for practical comfort with a spacious shower and fresh towels.",
+          "Step outside for garden views and birdsong, or take a short walk to the main house for meals and the lakeside lawns."
+        ],
+        "facts": [
+          { "label": "Sleeps", "value": "2 guests" },
+          { "label": "Bed", "value": "King-size" },
+          { "label": "View", "value": "Garden & partial lake" },
+          { "label": "Bathroom", "value": "En-suite" }
+        ],
+        "amenities": [
+          "Plush king-size bed",
+          "En-suite bathroom with modern fittings",
+          "Seating corner and writing desk",
+          "Thatched roof and garden shade",
+          "Solar lighting and charging point",
+          "Farm-to-table breakfast"
+        ],
+        "notes": [
+          "Rates are confirmed with availability when you send a request.",
+          "Let us know if you would like a quiet, garden-facing room."
+        ]
+      },
+      {
+        "id": "family-longhorn-cottage",
+        "category": "Family",
+        "categoryId": "family",
+        "name": "Family Longhorn Cottage",
+        "summary": "Spacious cottage with a sitting area for families and small groups.",
+        "image": "assets/images/gallery/full/lodge-5.jpg",
+        "imageAlt": "Seating area inside the Family Longhorn Cottage",
+        "caption": "Family Longhorn Cottage · Sitting area",
+        "stat": "Sleeps 4",
+        "preference": "family",
+        "lead": "A roomy cottage built for shared mornings and easy evenings, with a separate sitting area and space for two adults and two children.",
+        "details": [
+          "The cottage offers a comfortable double bed and two single beds, plus a sitting area where the family can gather between farm walks and lake outings. The en-suite bathroom makes busy mornings simple.",
+          "Children can explore the gardens and lawns under your eye, and the main house is just a short walk away for meals and the manager’s team on hand to help plan each day."
+        ],
+        "facts": [
+          { "label": "Sleeps", "value": "4 guests" },
+          { "label": "Beds", "value": "1 double + 2 singles" },
+          { "label": "View", "value": "Garden & lake glimpses" },
+          { "label": "Bathroom", "value": "En-suite" }
+        ],
+        "amenities": [
+          "Double bed and two single beds",
+          "Separate sitting area",
+          "En-suite bathroom",
+          "Space for a cot or extra bed on request",
+          "Garden and lawn access",
+          "Family breakfast in the main house"
+        ],
+        "notes": [
+          "Tell us the ages of children when you enquire so we can prepare the room.",
+          "Extra beds and connecting options depend on availability."
+        ]
+      },
+      {
+        "id": "two-bedroom-lakeside-cottage",
+        "category": "Family",
+        "categoryId": "family",
+        "name": "Two-Bedroom Lakeside Cottage",
+        "summary": "Two-bedroom cottage for larger families and friends travelling together.",
+        "image": "assets/images/gallery/full/lodge-1.jpg",
+        "imageAlt": "Warm ambient lighting inside the Two-Bedroom Lakeside Cottage",
+        "caption": "Two-Bedroom Lakeside Cottage · Warm evenings",
+        "stat": "Sleeps 6",
+        "preference": "family",
+        "lead": "Two bedrooms and a shared living space give larger families and close friends room to spread out while staying steps from the lake views.",
+        "details": [
+          "Each bedroom is comfortably furnished, and the shared sitting area is ideal for board games, afternoon tea or planning the next day’s boat cruise. The cottage is finished in warm, natural tones with soft lighting for evenings.",
+          "With two bathrooms and plenty of space to unpack, it works well for two families travelling together or a group of friends exploring western Uganda."
+        ],
+        "facts": [
+          { "label": "Sleeps", "value": "6 guests" },
+          { "label": "Beds", "value": "2 double + 2 singles" },
+          { "label": "View", "value": "Garden & lake" },
+          { "label": "Bathroom", "value": "2 en-suite" }
+        ],
+        "amenities": [
+          "Two separate bedrooms",
+          "Shared sitting room",
+          "Two en-suite bathrooms",
+          "Extra bed or cot on request",
+          "Private outdoor seating",
+          "Farm-to-table breakfast"
+        ],
+        "notes": [
+          "Ideal for two families or a group of friends.",
+          "For parties larger than 12 guests, message us on WhatsApp so we can help."
+        ]
+      },
+      {
+        "id": "garden-twin-room",
+        "category": "Economy",
+        "categoryId": "economy",
+        "name": "Garden Twin Room",
+        "summary": "Comfortable twin room opening onto the lodge gardens.",
+        "image": "assets/images/gallery/full/lodge-2.jpg",
+        "imageAlt": "Bed in the Garden Twin Room",
+        "caption": "Garden Twin Room · Simple comfort",
+        "stat": "Sleeps 2",
+        "preference": "economy",
+        "lead": "A bright, comfortable twin room for friends or colleagues, with garden views and easy access to the main house and lakeside paths.",
+        "details": [
+          "Two single beds, fresh linens and a private en-suite bathroom give you everything you need for a restful night. The room opens towards the gardens, where birdsong and the smell of the farm greet you in the morning.",
+          "It is a practical base for guests who plan to spend most of the day on activities and return for a hot shower and a good meal."
+        ],
+        "facts": [
+          { "label": "Sleeps", "value": "2 guests" },
+          { "label": "Beds", "value": "2 singles" },
+          { "label": "View", "value": "Garden" },
+          { "label": "Bathroom", "value": "En-suite" }
+        ],
+        "amenities": [
+          "Two comfortable single beds",
+          "Private en-suite bathroom",
+          "Garden-facing windows",
+          "Storage for luggage",
+          "Access to main house dining",
+          "Solar lighting"
+        ],
+        "notes": [
+          "A simple, comfortable choice for friends or colleagues.",
+          "Ask about converting to a double bed when you enquire."
+        ]
+      },
+      {
+        "id": "travellers-double-room",
+        "category": "Economy",
+        "categoryId": "economy",
+        "name": "Traveller’s Double Room",
+        "summary": "Compact double room for solo travellers and couples on the move.",
+        "image": "assets/images/gallery/full/lodge-6.jpg",
+        "imageAlt": "Coffee table and seating in the Traveller’s Double Room",
+        "caption": "Traveller’s Double Room · Compact comfort",
+        "stat": "Sleeps 2",
+        "preference": "economy",
+        "lead": "A neat double room with everything a couple or solo traveller needs—comfortable, quiet and close to the heart of the lodge.",
+        "details": [
+          "The room includes a comfortable double bed, a small table and chair, and a private bathroom with hot water. It is a smart choice if you are arriving late, heading out early or simply want a quiet, affordable base for your Nshara Bay stay.",
+          "Guests share the same access to the gardens, lakeside lawns and main house meals as everyone else, with the manager’s team nearby to help arrange activities."
+        ],
+        "facts": [
+          { "label": "Sleeps", "value": "2 guests" },
+          { "label": "Bed", "value": "Double" },
+          { "label": "View", "value": "Garden courtyard" },
+          { "label": "Bathroom", "value": "En-suite" }
+        ],
+        "amenities": [
+          "Comfortable double bed",
+          "Private en-suite bathroom",
+          "Small table and chair",
+          "Luggage storage",
+          "Main house dining access",
+          "Solar lighting"
+        ],
+        "notes": [
+          "A good fit for short stays and travellers on a schedule.",
+          "Rates are confirmed with availability when you send a request."
+        ]
+      }
+    ],
+    "highlights": [
+      {
+        "id": "savanna-grazers",
+        "kicker": "Savanna Grazers",
+        "title": "Zebras, Elands & Kobs",
+        "summary": "Unfenced wildlife roaming freely across the peninsula slopes—visible right from your cottage terrace.",
+        "image": "assets/images/experiences/1200x800/zebras-grazing.jpg",
+        "imageAlt": "Zebras grazing at Nshara Bay Resort",
+        "caption": "Zebras grazing on the Lake Kakyeera Peninsula",
+        "stat": "Wild neighbours",
+        "lead": "Unfenced wildlife roams freely across the peninsula slopes, often within sight of your cottage terrace.",
+        "details": [
+          "Plains zebras, elands and small antelope such as the Uganda kob graze the same grasslands as the farm’s Ankole cattle, especially in the cool early morning and late afternoon.",
+          "Because there are no fences between the lodge grounds and the peninsula, sightings happen naturally from the terrace, the lawns and the lakeside paths.",
+          "Our guides can point out recent grazing patterns and the quietest spots for photographs without disturbing the animals."
+        ],
+        "notes": [
+          "Bring binoculars and a zoom lens",
+          "Dawn and golden hour offer the most active sightings",
+          "Keep a respectful distance and stay with your guide on farm walks"
+        ],
+        "whatsappMessage": "Hello Nshara Bay Resort, I'd like to know more about the wildlife around the lodge."
+      },
+      {
+        "id": "lakeside-ecology",
+        "kicker": "Lakeside Ecology",
+        "title": "Hippos & 100+ Bird Species",
+        "summary": "Hippos surfacing at dusk, African Fish Eagles, Kingfishers, and rare wetland species along Lake Kakyeera.",
+        "image": "assets/images/experiences/1200x800/hippos-lake.jpg",
+        "imageAlt": "Hippos in Lake Kakyeera",
+        "caption": "Hippos surfacing on Lake Kakyeera",
+        "stat": "100+ species",
+        "lead": "Lake Kakyeera is alive with birdlife and hippos, from fish eagles overhead to pods surfacing at dusk.",
+        "details": [
+          "The lake and its wetland edges support hippos, African fish eagles, kingfishers, herons and egrets among more than 100 recorded bird species.",
+          "Boat cruises and shoreline walks give guests a closer look at the reeds and shallows where birds gather and hippos surface as the light fades.",
+          "Our team follows quiet, low-impact viewing practices so wildlife stays undisturbed and every encounter feels unhurried."
+        ],
+        "notes": [
+          "Best birding is early morning",
+          "Hippo sightings are most reliable at dusk",
+          "Boat trips include life jackets and a guide"
+        ],
+        "whatsappMessage": "Hello Nshara Bay Resort, I'd like to know more about the lake's wildlife and birdlife."
+      },
+      {
+        "id": "harmony-in-nature",
+        "kicker": "Agritourism & Dining",
+        "title": "Harmony in Nature",
+        "summary": "Ankole cattle grazing beside wild zebras on our working farm—plus fresh farm-to-table produce.",
+        "image": "assets/images/experiences/1200x800/coexistence-grazing.jpg",
+        "imageAlt": "Ankole cattle and zebras grazing together",
+        "caption": "Ankole cattle and zebras sharing the grasslands",
+        "stat": "Working farm",
+        "lead": "Ankole cattle graze beside wild zebras on our working farm, and fresh farm-to-table produce reaches your plate.",
+        "details": [
+          "Nshara Bay is a working farm: Ankole longhorns, goats and small crops share the land with wild herbivores.",
+          "Guests are welcome to join guided farm walks, learn how the herd is managed and see where meals are grown.",
+          "Meals are prepared from farm-fresh ingredients and served with views over Lake Kakyeera."
+        ],
+        "notes": [
+          "Farm walks run morning and evening",
+          "Tell us about dietary needs when booking",
+          "Ask about seasonal produce and tastings"
+        ],
+        "whatsappMessage": "Hello Nshara Bay Resort, I'd like to know more about the farm and dining at the lodge."
+      }
+    ],
+    "activities": [
+      {
+        "id": "boat-cruise",
+        "kicker": "Lake Kakyeera · Guided boat trip",
+        "title": "Boat Cruise",
+        "summary": "Sunset or sunrise cruise past reed beds, birdlife and hippo pools with a local guide.",
+        "image": "assets/images/nshara/gallery/lake-view-2.jpg",
+        "imageAlt": "View across Lake Kakyeera from the resort lawns",
+        "caption": "Lake Kakyeera · Calm water and open skies",
+        "stat": "1.5–2 hrs",
+        "lead": "Glide out on Lake Kakyeera at sunrise or sunset for a slow, guided cruise past reed beds, birdlife and hippo pools.",
+        "details": [
+          "Our skipper and guide take small groups onto the calm water, following the shoreline where African fish eagles and kingfishers hunt and hippos surface at a safe distance.",
+          "Trips are timed for the soft light of early morning or golden hour, with plenty of quiet moments for photography and stories about the lake and the peninsula."
+        ],
+        "facts": [
+          { "label": "Duration", "value": "1.5–2 hours" },
+          { "label": "Best time", "value": "Sunrise or sunset" },
+          { "label": "Group size", "value": "Small groups" },
+          { "label": "Included", "value": "Guide, boat & life jackets" }
+        ],
+        "notes": [
+          "Book a day ahead where possible",
+          "Bring a hat, sunscreen and a light layer for early mornings",
+          "Trips depend on lake conditions and are confirmed with the lodge"
+        ],
+        "whatsappMessage": "Hello Nshara Bay Resort, I'd like to plan a Boat Cruise on Lake Kakyeera."
+      },
+      {
+        "id": "ankole-ranch-immersion",
+        "kicker": "Working farm · Guided experience",
+        "title": "Ankole Ranch Immersion",
+        "summary": "Walk with the Ankole longhorn herd, meet the herdsmen and taste farm-to-table produce.",
+        "image": "assets/images/nshara/gallery/herding-cattle-4.jpg",
+        "imageAlt": "Herdsman guiding Ankole cattle across the lakeside pasture",
+        "caption": "Morning herding on the lakeside pasture",
+        "stat": "2–3 hrs",
+        "lead": "Step onto a working farm and spend a morning or evening with the Ankole longhorn herd, the herdsmen and the land they share.",
+        "details": [
+          "Walk with the herd as it moves across the peninsula grasslands, learn how Ankole cattle are cared for and hear why their long, sweeping horns are prized across western Uganda.",
+          "Your guide introduces the rhythms of farm life—from grazing and herding to milk and farm-to-table food—with time to ask questions and take photographs."
+        ],
+        "facts": [
+          { "label": "Duration", "value": "2–3 hours" },
+          { "label": "Best time", "value": "Morning or late afternoon" },
+          { "label": "Group size", "value": "Small groups" },
+          { "label": "Included", "value": "Farm guide, walk & tasting" }
+        ],
+        "notes": [
+          "Wear closed shoes and neutral colours",
+          "Children are welcome with an adult",
+          "Ask about cheese, milk and seasonal produce tastings"
+        ],
+        "whatsappMessage": "Hello Nshara Bay Resort, I'd like to plan an Ankole Ranch Immersion."
+      },
+      {
+        "id": "hippo-watching",
+        "kicker": "Lakeside wildlife · Guided outing",
+        "title": "Hippo Watching",
+        "summary": "Watch hippos surface at dawn or dusk from a quiet, safe viewpoint on Lake Kakyeera.",
+        "image": "assets/images/experiences/1200x800/hippos-lake.jpg",
+        "imageAlt": "Hippos surfacing in Lake Kakyeera",
+        "caption": "Hippos surfacing at Lake Kakyeera",
+        "stat": "1–2 hrs",
+        "lead": "Watch hippos surface at dawn or dusk from a quiet, guided viewpoint on Lake Kakyeera.",
+        "details": [
+          "With a guide, settle into a safe shoreline or boat-side spot and watch hippo pods rise, breathe and retreat into the water as the light changes.",
+          "The outing also takes in the lake’s birdlife and wetland edge, with plenty of time for photography and questions about hippo behaviour and safety on the peninsula."
+        ],
+        "facts": [
+          { "label": "Duration", "value": "1–2 hours" },
+          { "label": "Best time", "value": "Dawn or dusk" },
+          { "label": "Group size", "value": "Small groups" },
+          { "label": "Included", "value": "Guide, safety briefing & viewing" }
+        ],
+        "notes": [
+          "Always stay with your guide and keep a respectful distance",
+          "Bring binoculars and a camera with a zoom lens",
+          "Hippo activity varies with the season and water level"
+        ],
+        "whatsappMessage": "Hello Nshara Bay Resort, I'd like to plan a Hippo Watching outing."
+      }
     ]
   }
 };

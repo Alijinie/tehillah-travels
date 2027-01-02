@@ -34,7 +34,7 @@
         'expedition-map-section': 'home',
         safaris: 'safaris', expeditions: 'safaris', 'safari-packages': 'safaris', rwenzori: 'safaris', 'rwenzori-routes': 'safaris',
         'uganda-weather': 'safaris', 'safari-weather': 'safaris', 'animal-facts': 'safaris', 'safari-faq': 'safaris', 'park-faq': 'safaris',
-        lodge: 'lodge', gallery: 'lodge', cottages: 'lodge', experiences: 'lodge', wildlife: 'lodge', 'farm-experiences': 'lodge', tours: 'lodge',
+        lodge: 'lodge', gallery: 'lodge', cottages: 'lodge', rooms: 'lodge', experiences: 'lodge', activities: 'lodge', wildlife: 'lodge', 'farm-experiences': 'lodge', tours: 'lodge',
         booking: 'lodge', 'book-lodge': 'lodge', 'lodge-booking': 'lodge', 'check-availability': 'lodge', availability: 'lodge',
         about: 'about', contact: 'about', 'enquiry-section': 'about'
       };
@@ -701,6 +701,146 @@
     .lodge-booking-shell { max-height: 94dvh; border-radius: 1.25rem 1.25rem 0 0; border-bottom: 0; }
     .lodge-booking-head, .lodge-booking-body, .lodge-booking-foot { padding-left: 1rem; padding-right: 1rem; }
     .lodge-booking-body { padding-top: 1rem; padding-bottom: 1rem; }
+  }
+
+  /* Nshara Bay Resort rooms, highlights, activities */
+  .lodge-room-header {
+    display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
+    gap: 0.75rem 1.5rem; margin-bottom: 1rem; padding-bottom: 0.85rem;
+    border-bottom: 1px solid rgba(9, 16, 13, 0.12);
+  }
+  .lodge-room-header h3 { font-family: "Syne", sans-serif; font-weight: 800; font-size: clamp(1.35rem, 2.5vw, 1.75rem); line-height: 1.1; color: #09100D; }
+  .lodge-room-header p { max-width: 42rem; font-size: 0.84rem; line-height: 1.65; color: rgba(23, 40, 32, 0.72); }
+  .lodge-room-count {
+    flex: none; padding: 0.35rem 0.7rem; border-radius: 999px; border: 1px solid rgba(9, 16, 13, 0.12);
+    background: rgba(255, 255, 255, 0.65); font-family: "JetBrains Mono", monospace; font-size: 0.58rem;
+    letter-spacing: 0.12em; text-transform: uppercase; color: rgba(23, 40, 32, 0.62);
+  }
+  .lodge-card {
+    position: relative; display: flex; flex-direction: column; overflow: hidden; border-radius: 1.25rem;
+    border: 1px solid #E2D9C5; background: #fff;
+    box-shadow: 0 20px 45px -34px rgba(9, 16, 13, 0.55);
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease, box-shadow 0.35s ease;
+  }
+  .lodge-card:hover, .lodge-card:focus-within {
+    border-color: rgba(217, 107, 39, 0.55); transform: translateY(-3px);
+    box-shadow: 0 26px 52px -30px rgba(9, 16, 13, 0.6);
+  }
+  .lodge-card-media { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: #07100C; }
+  .lodge-card-media img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
+  .lodge-card:hover .lodge-card-media img, .lodge-card:focus-within .lodge-card-media img { transform: scale(1.05); }
+  .lodge-card-tag {
+    position: absolute; top: 0.7rem; left: 0.7rem; z-index: 1; padding: 0.3rem 0.65rem; border-radius: 999px;
+    background: rgba(9, 16, 13, 0.82); border: 1px solid rgba(255, 255, 255, 0.16);
+    font-family: "JetBrains Mono", monospace; font-size: 0.55rem; letter-spacing: 0.12em; text-transform: uppercase; color: #FAF8F3;
+  }
+  .lodge-card-body { display: flex; flex: 1 1 auto; flex-direction: column; gap: 0.4rem; padding: 1.05rem 1.1rem 1.15rem; }
+  .lodge-card-kicker {
+    font-family: "JetBrains Mono", monospace; font-size: 0.58rem; font-weight: 600;
+    letter-spacing: 0.16em; text-transform: uppercase; color: #C85F1F;
+  }
+  .lodge-card-title { font-family: "Syne", sans-serif; font-size: 1.15rem; font-weight: 700; line-height: 1.2; color: #09100D; }
+  .lodge-card-text { font-size: 0.82rem; line-height: 1.62; color: rgba(23, 40, 32, 0.74); }
+  .lodge-card-meta {
+    display: flex; flex-wrap: wrap; gap: 0.3rem 0.75rem; margin-top: auto; padding-top: 0.7rem;
+    font-family: "JetBrains Mono", monospace; font-size: 0.58rem; letter-spacing: 0.07em; text-transform: uppercase;
+    color: rgba(23, 40, 32, 0.55);
+  }
+  .lodge-card-more {
+    display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.74rem; font-weight: 600;
+    color: #09100D; text-decoration: underline; text-decoration-color: rgba(217, 107, 39, 0.7); text-underline-offset: 4px;
+  }
+  .lodge-card:hover .lodge-card-more, .lodge-card:focus-within .lodge-card-more { color: #C85F1F; }
+  .lodge-card-trigger {
+    position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; padding: 0;
+    border: 0; border-radius: inherit; background: transparent; cursor: pointer;
+  }
+  .lodge-card-trigger:focus-visible { outline: 2px solid #D96B27; outline-offset: 3px; }
+
+  .lodge-detail-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); gap: 0.55rem; margin-top: 1rem; }
+  .lodge-detail-facts:empty { display: none; }
+  .lodge-detail-fact { min-width: 0; padding: 0.7rem 0.8rem; border: 1px solid rgba(255, 255, 255, 0.11); border-radius: 0.85rem; background: rgba(255, 255, 255, 0.035); }
+  .lodge-detail-fact dt {
+    font-family: "JetBrains Mono", monospace; font-size: 0.54rem; letter-spacing: 0.15em;
+    text-transform: uppercase; color: rgba(240, 161, 106, 0.88);
+  }
+  .lodge-detail-fact dd { margin: 0.25rem 0 0; font-size: 0.82rem; line-height: 1.45; color: #FAF8F3; overflow-wrap: anywhere; }
+  .lodge-detail-section { margin-top: 1.05rem; }
+  .lodge-detail-section-label {
+    font-family: "JetBrains Mono", monospace; font-size: 0.57rem; letter-spacing: 0.17em;
+    text-transform: uppercase; color: #F0A16A;
+  }
+  .lodge-detail-list { display: grid; gap: 0.4rem; margin-top: 0.55rem; padding: 0; list-style: none; }
+  .lodge-detail-list li { position: relative; padding-left: 1rem; font-size: 0.82rem; line-height: 1.55; color: rgba(242, 237, 225, 0.76); }
+  .lodge-detail-list li::before {
+    content: ""; position: absolute; left: 0; top: 0.58em; width: 5px; height: 5px;
+    border-radius: 999px; background: #D96B27;
+  }
+  .lodge-detail-footer { flex-wrap: wrap; gap: 0.65rem; }
+  .lodge-detail-secondary {
+    display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0.65rem 1.2rem;
+    border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 999px; color: #FAF8F3;
+    font-size: 0.78rem; font-weight: 600; text-decoration: none;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+  }
+  .lodge-detail-secondary:hover { background: rgba(255, 255, 255, 0.08); border-color: rgba(240, 161, 106, 0.6); }
+  .lodge-detail-secondary[hidden] { display: none; }
+
+  /* Gallery: infinite scrolling reel + grid + lightbox */
+  .gal-marquee {
+    position: relative; overflow: hidden;
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%);
+  }
+  .gal-marquee-track { display: flex; width: max-content; will-change: transform; animation: gal-marquee-scroll var(--gal-marquee-duration, 58s) linear infinite; }
+  .gal-marquee-set { display: flex; flex: none; gap: 0.75rem; padding-right: 0.75rem; }
+  .gal-marquee:hover .gal-marquee-track,
+  .gal-marquee:focus-within .gal-marquee-track,
+  .gal-marquee.is-paused .gal-marquee-track { animation-play-state: paused; }
+  @keyframes gal-marquee-scroll {
+    from { transform: translate3d(0, 0, 0); }
+    to { transform: translate3d(-50%, 0, 0); }
+  }
+  .gal-marquee-item {
+    position: relative; flex: none; width: clamp(12rem, 23vw, 18rem); aspect-ratio: 4 / 3; padding: 0;
+    border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 1rem; overflow: hidden;
+    background: #07100C; cursor: pointer; text-align: left;
+    transition: border-color 0.25s ease, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .gal-marquee-item:hover, .gal-marquee-item:focus-visible { border-color: rgba(240, 161, 106, 0.65); transform: translateY(-2px); }
+  .gal-marquee-item img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
+  .gal-marquee-item:hover img { transform: scale(1.05); }
+  .gal-marquee-caption {
+    position: absolute; inset: auto 0 0 0; padding: 1.7rem 0.75rem 0.65rem;
+    background: linear-gradient(to top, rgba(5, 11, 8, 0.92), rgba(5, 11, 8, 0.25) 70%, transparent);
+  }
+  .gal-marquee-caption span { display: block; font-family: "JetBrains Mono", monospace; font-size: 0.5rem; letter-spacing: 0.13em; text-transform: uppercase; color: #F0A16A; }
+  .gal-marquee-caption strong { display: block; margin-top: 0.15rem; font-size: 0.73rem; font-weight: 500; line-height: 1.35; color: #fff; }
+  .gal-marquee-toggle {
+    display: inline-flex; align-items: center; gap: 0.4rem; min-height: 36px; padding: 0.35rem 0.75rem;
+    border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 999px; background: rgba(255, 255, 255, 0.05);
+    color: #FAF8F3; font-family: inherit; font-size: 0.68rem; font-weight: 600; cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+  }
+  .gal-marquee-toggle:hover { background: rgba(255, 255, 255, 0.1); border-color: rgba(240, 161, 106, 0.55); }
+  .gal-marquee-toggle:focus-visible, .gal-pill:focus-visible, .gal-grid-card:focus-visible {
+    outline: 2px solid #F0A16A; outline-offset: 2px;
+  }
+  .gal-grid-card {
+    position: relative; display: block; width: 100%; aspect-ratio: 4 / 3; padding: 0; overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 1rem; background: #07100C;
+    text-align: left; cursor: pointer; transition: border-color 0.25s ease, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .gal-grid-card:hover { border-color: rgba(240, 161, 106, 0.55); transform: translateY(-2px); }
+  .gal-grid-card img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1); }
+  .gal-grid-card:hover img { transform: scale(1.06); }
+  .gal-grid-meta { position: absolute; inset: auto 0 0 0; padding: 1.6rem 0.8rem 0.7rem; background: linear-gradient(to top, rgba(5, 11, 8, 0.92), rgba(5, 11, 8, 0.3) 68%, transparent); }
+  .gal-grid-meta span { display: block; font-family: "JetBrains Mono", monospace; font-size: 0.52rem; letter-spacing: 0.12em; text-transform: uppercase; color: #4B9A5D; }
+  .gal-grid-meta strong { display: block; margin-top: 0.15rem; font-size: 0.76rem; font-weight: 500; line-height: 1.35; color: #fff; }
+  @media (prefers-reduced-motion: reduce) {
+    .gal-marquee { overflow-x: auto; -webkit-mask-image: none; mask-image: none; padding-bottom: 0.35rem; }
+    .gal-marquee-track { animation: none !important; }
+    .gal-marquee-set[aria-hidden="true"] { display: none; }
   }
 
   .faq-item {
@@ -1923,31 +2063,31 @@
           </div>
         </div>
 
-        <div class="grid md:grid-cols-3 gap-6">
-          <div class="rounded-2xl overflow-hidden bg-white border border-savannah-200 shadow-sm">
-            <img src="assets/images/experiences/1200x800/zebras-grazing.jpg" alt="Zebras grazing at Nshara Bay Resort" class="w-full h-48 object-cover" />
-            <div class="p-5">
-              <span class="font-mono text-[10px] uppercase tracking-wider text-emeraldbrand font-bold">Savanna Grazers</span>
-              <h3 class="font-display text-lg font-bold mt-1">Zebras, Elands & Kobs</h3>
-              <p class="text-sm text-basecamp-800/75 mt-2">Unfenced wildlife roaming freely across the peninsula slopes—visible right from your cottage terrace.</p>
-            </div>
+        <div id="rooms" class="mb-16 scroll-mt-24">
+          <div class="max-w-3xl mb-8">
+            <span class="font-mono text-xs tracking-[0.2em] uppercase text-ember font-semibold">Cottages &amp; Rooms</span>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-basecamp-950 mt-1">Choose your stay</h2>
+            <p class="text-basecamp-800/75 mt-3 leading-relaxed">Three ways to settle in at Nshara Bay Resort—from private lakeview cottages to comfortable rooms for travellers on the move. Tap any card for full details and to check availability.</p>
           </div>
-          <div class="rounded-2xl overflow-hidden bg-white border border-savannah-200 shadow-sm">
-            <img src="assets/images/experiences/1200x800/hippos-lake.jpg" alt="Hippos in Lake Kakyeera" class="w-full h-48 object-cover" />
-            <div class="p-5">
-              <span class="font-mono text-[10px] uppercase tracking-wider text-emeraldbrand font-bold">Lakeside Ecology</span>
-              <h3 class="font-display text-lg font-bold mt-1">Hippos & 100+ Bird Species</h3>
-              <p class="text-sm text-basecamp-800/75 mt-2">Hippos surfacing at dusk, African Fish Eagles, Kingfishers, and rare wetland species along Lake Kakyeera.</p>
-            </div>
+          <div id="lodgeRoomGroups" class="space-y-10"></div>
+        </div>
+
+        <div id="lodgeHighlights" class="mb-4 scroll-mt-24">
+          <div class="max-w-3xl mb-8">
+            <span class="font-mono text-xs tracking-[0.2em] uppercase text-ember font-semibold">The Nshara Bay Story</span>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-basecamp-950 mt-1">Wildlife, lake &amp; farm life</h2>
+            <p class="text-basecamp-800/75 mt-3 leading-relaxed">Tap a card to read more about the wildlife that roams the peninsula, the lake ecology at our doorstep and the working farm behind every meal.</p>
           </div>
-          <div class="rounded-2xl overflow-hidden bg-white border border-savannah-200 shadow-sm">
-            <img src="assets/images/experiences/1200x800/coexistence-grazing.jpg" alt="Ankole cattle and zebras grazing together" class="w-full h-48 object-cover" />
-            <div class="p-5">
-              <span class="font-mono text-[10px] uppercase tracking-wider text-emeraldbrand font-bold">Agritourism & Dining</span>
-              <h3 class="font-display text-lg font-bold mt-1">Harmony in Nature</h3>
-              <p class="text-sm text-basecamp-800/75 mt-2">Ankole cattle grazing beside wild zebras on our working farm—plus fresh farm-to-table produce.</p>
-            </div>
+          <div id="lodgeHighlightGrid" class="grid md:grid-cols-3 gap-6"></div>
+        </div>
+
+        <div id="activities" class="mt-16 scroll-mt-24">
+          <div class="max-w-3xl mb-8">
+            <span class="font-mono text-xs tracking-[0.2em] uppercase text-ember font-semibold">Resort Activities</span>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-basecamp-950 mt-1">Days on the water &amp; the farm</h2>
+            <p class="text-basecamp-800/75 mt-3 leading-relaxed">Guided experiences arranged by the lodge team. Tap any activity for timings, what’s included and to plan it on WhatsApp.</p>
           </div>
+          <div id="lodgeActivityGrid" class="grid md:grid-cols-3 gap-6"></div>
         </div>
 
         <div class="mt-12 p-8 rounded-3xl bg-basecamp-950 text-white flex flex-col md:flex-row md:items-center gap-6 justify-between">
@@ -1967,21 +2107,35 @@
     <!-- FULL NSHARA BAY RESORT FIELD GALLERY -->
     <section id="gallery" class="py-20 bg-basecamp-900 border-t border-white/10">
       <div class="max-w-7xl mx-auto px-4 sm:px-6">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
           <div>
             <span class="font-mono text-xs tracking-[0.2em] uppercase text-ember">Field Dispatches</span>
             <h2 class="font-display text-3xl font-bold text-white mt-1">Moments Captured</h2>
+            <p class="text-sm text-savannah-200/65 mt-2">A moving reel of life on the peninsula, plus the full filterable gallery. Tap any photo to open it full-screen.</p>
           </div>
-          <div class="flex flex-wrap gap-2">
-            <button onclick="filterGallery('all')" id="galleryAllBtn" data-gcat="all" class="gal-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-ember text-white">All (23)</button>
-            <button onclick="filterGallery('wildlife')" data-gcat="wildlife" class="gal-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/5 text-savannah-200">Wildlife</button>
-            <button onclick="filterGallery('farm')" data-gcat="farm" class="gal-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/5 text-savannah-200">Farm Life</button>
-            <button onclick="filterGallery('accommodation')" data-gcat="accommodation" class="gal-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/5 text-savannah-200">Lodge &amp; Living</button>
-            <button onclick="filterGallery('scenery')" data-gcat="scenery" class="gal-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/5 text-savannah-200">Landscapes &amp; Vistas</button>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" id="galleryMarqueeToggle" class="gal-marquee-toggle" aria-pressed="false" aria-controls="galleryMarquee">
+              <span aria-hidden="true">❚❚</span> Pause reel
+            </button>
+            <span id="galleryCount" class="font-mono text-[11px] uppercase tracking-wider text-savannah-200/60" aria-live="polite"></span>
           </div>
         </div>
 
-        <div id="galleryGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3"></div>
+        <div id="galleryMarquee" class="gal-marquee mb-6" aria-label="Scrolling gallery highlights">
+          <div id="galleryMarqueeTrack" class="gal-marquee-track"></div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+          <div class="flex flex-wrap gap-2" role="group" aria-label="Filter gallery by category">
+            <button type="button" onclick="filterGallery('all')" id="galleryAllBtn" data-gcat="all" data-glabel="All" class="gal-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-ember text-white">All</button>
+            <button type="button" onclick="filterGallery('wildlife')" data-gcat="wildlife" data-glabel="Wildlife" class="gal-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/5 text-savannah-200">Wildlife</button>
+            <button type="button" onclick="filterGallery('farm')" data-gcat="farm" data-glabel="Farm Life" class="gal-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/5 text-savannah-200">Farm Life</button>
+            <button type="button" onclick="filterGallery('accommodation')" data-gcat="accommodation" data-glabel="Lodge & Living" class="gal-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/5 text-savannah-200">Lodge &amp; Living</button>
+            <button type="button" onclick="filterGallery('scenery')" data-gcat="scenery" data-glabel="Landscapes & Vistas" class="gal-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/5 text-savannah-200">Landscapes &amp; Vistas</button>
+          </div>
+        </div>
+
+        <div id="galleryGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4"></div>
       </div>
     </section>
 
@@ -2169,18 +2323,53 @@
   </div>
 
   <!-- LIGHTBOX MODAL WITH NEXT / PREV -->
-  <div id="lightbox" class="hidden fixed inset-0 z-50 bg-black/95 flex flex-col items-center justify-center p-4">
-    <button onclick="closeLightbox()" class="absolute top-5 right-5 px-3.5 py-1.5 rounded-full bg-white/15 hover:bg-white/25 text-white text-sm">✕ Close</button>
-    <div class="relative flex items-center justify-center max-w-5xl w-full gap-3">
-      <button onclick="stepLightbox(-1)" class="p-3 rounded-full bg-white/10 hover:bg-white/25 text-white shrink-0">←</button>
-      <img id="lightboxImg" src="" alt="" class="max-h-[78vh] max-w-full rounded-2xl shadow-2xl object-contain" />
-      <button onclick="stepLightbox(1)" class="p-3 rounded-full bg-white/10 hover:bg-white/25 text-white shrink-0">→</button>
+  <div id="lightbox" class="hidden fixed inset-0 z-50 bg-black/95 flex flex-col items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="Gallery image viewer" aria-hidden="true">
+    <button type="button" id="lightboxClose" onclick="closeLightbox()" class="absolute top-5 right-5 px-4 py-2 rounded-full bg-white/15 hover:bg-white/25 text-white text-sm min-h-[44px]">✕ Close</button>
+    <div class="relative flex items-center justify-center max-w-5xl w-full gap-2 sm:gap-3">
+      <button type="button" id="lightboxPrev" onclick="stepLightbox(-1)" class="p-3 rounded-full bg-white/10 hover:bg-white/25 text-white shrink-0 min-w-[44px] min-h-[44px]" aria-label="Previous photo">←</button>
+      <img id="lightboxImg" src="" alt="" class="max-h-[74vh] max-w-full rounded-2xl shadow-2xl object-contain select-none" draggable="false" />
+      <button type="button" id="lightboxNext" onclick="stepLightbox(1)" class="p-3 rounded-full bg-white/10 hover:bg-white/25 text-white shrink-0 min-w-[44px] min-h-[44px]" aria-label="Next photo">→</button>
     </div>
-    <div class="mt-4 text-center">
+    <div class="mt-4 text-center px-4">
       <p id="lightboxCaption" class="text-sm text-white font-medium"></p>
       <p id="lightboxMeta" class="text-xs font-mono text-savannah-200/60 mt-1"></p>
     </div>
   </div>
+
+  <!-- LODGE DETAIL MODAL (ROOMS, HIGHLIGHTS, ACTIVITIES) -->
+  <dialog id="lodge-detail-dialog" class="fact-modal lodge-detail" closedby="any" aria-labelledby="lodge-detail-title" aria-describedby="lodge-detail-lead">
+    <div class="fact-modal-shell">
+      <figure class="fact-modal-media" id="lodge-detail-media">
+        <img id="lodge-detail-image" alt="" width="1200" height="800" decoding="async">
+        <figcaption class="fact-modal-caption">
+          <span class="fact-modal-caption-text" id="lodge-detail-caption"></span>
+        </figcaption>
+      </figure>
+      <form method="dialog" class="fact-modal-close-form">
+        <button type="submit" class="fact-modal-close" aria-label="Close details" autofocus>
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+      </form>
+      <div class="fact-modal-body" id="lodge-detail-body" role="region" aria-label="Details" tabindex="0">
+        <div class="fact-modal-topline">
+          <span class="fact-modal-kicker" id="lodge-detail-kicker"></span>
+          <span class="fact-modal-stat" id="lodge-detail-stat"></span>
+        </div>
+        <h2 class="fact-modal-title" id="lodge-detail-title"></h2>
+        <p class="fact-modal-lead" id="lodge-detail-lead"></p>
+        <dl class="lodge-detail-facts" id="lodge-detail-facts"></dl>
+        <div class="fact-modal-details" id="lodge-detail-details"></div>
+        <div class="fact-modal-notes" id="lodge-detail-notes-wrap">
+          <p class="fact-modal-notes-label" id="lodge-detail-notes-label">Good to know</p>
+          <ul id="lodge-detail-notes"></ul>
+        </div>
+        <div class="fact-modal-footer lodge-detail-footer">
+          <a class="fact-modal-cta" id="lodge-detail-cta" href="#"></a>
+          <a class="lodge-detail-secondary" id="lodge-detail-secondary" href="#"></a>
+        </div>
+      </div>
+    </div>
+  </dialog>
 
   <dialog id="fact-modal" class="fact-modal" closedby="any" aria-labelledby="fact-modal-title" aria-describedby="fact-modal-lead">
     <div class="fact-modal-shell">
@@ -2602,6 +2791,337 @@
       document.getElementById('cottageCaption').textContent = caption;
     }
 
+    /* ------------------------------------------------------------------ */
+    /* Lodge rooms, highlights & activities                                */
+    /* ------------------------------------------------------------------ */
+    const LODGE_DATA = (DATA.lodge && typeof DATA.lodge === 'object') ? DATA.lodge : {};
+    const LODGE_WHATSAPP = String(LODGE_DATA.whatsapp || '256774147056').replace(/\D/g, '');
+
+    function escapeLodgeHtml(value) {
+      return String(value == null ? '' : value).replace(/[&<>"']/g, ch => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[ch]));
+    }
+
+    function lodgeWhatsAppUrl(message) {
+      return 'https://wa.me/' + LODGE_WHATSAPP + '?text=' + encodeURIComponent(message);
+    }
+
+    function lodgeCardMarkup(opts) {
+      const meta = (opts.meta || []).map(item => `<span>${escapeLodgeHtml(item)}</span>`).join('');
+      return `
+        <article class="lodge-card">
+          <div class="lodge-card-media">
+            ${opts.tag ? `<span class="lodge-card-tag">${escapeLodgeHtml(opts.tag)}</span>` : ''}
+            <img src="${escapeLodgeHtml(opts.image)}" alt="${escapeLodgeHtml(opts.imageAlt || opts.title)}" loading="lazy" decoding="async" />
+          </div>
+          <div class="lodge-card-body">
+            <span class="lodge-card-kicker">${escapeLodgeHtml(opts.kicker)}</span>
+            <h3 class="lodge-card-title">${escapeLodgeHtml(opts.title)}</h3>
+            <p class="lodge-card-text">${escapeLodgeHtml(opts.summary)}</p>
+            ${meta ? `<div class="lodge-card-meta">${meta}</div>` : ''}
+            <span class="lodge-card-more" aria-hidden="true">${escapeLodgeHtml(opts.more)} <span>→</span></span>
+          </div>
+          <button type="button" class="lodge-card-trigger" onclick="openLodgeDetail('${opts.kind}', '${opts.id}', this)" aria-label="${escapeLodgeHtml(opts.ariaLabel || ('View details: ' + opts.title))}"></button>
+        </article>`;
+    }
+
+    function renderLodgeRooms() {
+      const wrap = document.getElementById('lodgeRoomGroups');
+      if (!wrap) return;
+      const rooms = Array.isArray(LODGE_DATA.rooms) ? LODGE_DATA.rooms : [];
+      const groups = Array.isArray(LODGE_DATA.roomGroups) && LODGE_DATA.roomGroups.length
+        ? LODGE_DATA.roomGroups
+        : ['Luxury', 'Family', 'Economy'].map(label => ({ id: label.toLowerCase(), label, kicker: '', description: '' }));
+      wrap.innerHTML = groups.map(group => {
+        const items = rooms.filter(room => room.categoryId === group.id || String(room.category).toLowerCase() === String(group.label).toLowerCase());
+        if (!items.length) return '';
+        return `
+          <section class="lodge-room-group" aria-labelledby="room-group-${escapeLodgeHtml(group.id)}">
+            <div class="lodge-room-header">
+              <div>
+                <span class="font-mono text-[10px] tracking-[0.18em] uppercase text-ember font-semibold">${escapeLodgeHtml(group.kicker || 'Stay category')}</span>
+                <h3 id="room-group-${escapeLodgeHtml(group.id)}">${escapeLodgeHtml(group.label)}</h3>
+                <p>${escapeLodgeHtml(group.description)}</p>
+              </div>
+              <span class="lodge-room-count">${items.length} ${items.length === 1 ? 'stay' : 'stays'}</span>
+            </div>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+              ${items.map(room => {
+                const bedFact = (room.facts || []).find(fact => /^beds?$/i.test(fact.label));
+                return lodgeCardMarkup({
+                  kind: 'room', id: room.id, tag: room.category, kicker: 'Cottage / Room',
+                  title: room.name, summary: room.summary, image: room.image, imageAlt: room.imageAlt,
+                  meta: [room.stat, bedFact ? bedFact.value : '', room.facts && room.facts.find(f => /bathroom/i.test(f.label))?.value].filter(Boolean),
+                  more: 'View room details', ariaLabel: 'View details for ' + room.name
+                });
+              }).join('')}
+            </div>
+          </section>`;
+      }).join('');
+    }
+
+    function renderLodgeHighlights() {
+      const grid = document.getElementById('lodgeHighlightGrid');
+      if (!grid) return;
+      const items = Array.isArray(LODGE_DATA.highlights) ? LODGE_DATA.highlights : [];
+      grid.innerHTML = items.map(item => lodgeCardMarkup({
+        kind: 'highlight', id: item.id, kicker: item.kicker, title: item.title, summary: item.summary,
+        image: item.image, imageAlt: item.imageAlt, meta: [item.stat], more: 'Read more',
+        ariaLabel: 'Read more: ' + item.title
+      })).join('');
+    }
+
+    function renderLodgeActivities() {
+      const grid = document.getElementById('lodgeActivityGrid');
+      if (!grid) return;
+      const items = Array.isArray(LODGE_DATA.activities) ? LODGE_DATA.activities : [];
+      grid.innerHTML = items.map(item => lodgeCardMarkup({
+        kind: 'activity', id: item.id, tag: item.stat, kicker: item.kicker, title: item.title,
+        summary: item.summary, image: item.image, imageAlt: item.imageAlt,
+        meta: (item.facts || []).slice(0, 2).map(fact => fact.value), more: 'Plan this activity',
+        ariaLabel: 'View activity details: ' + item.title
+      })).join('');
+    }
+
+    const lodgeDetailState = { kind: null, item: null, trigger: null, actions: {} };
+
+    function openLodgeDetail(kind, id, trigger) {
+      const collections = {
+        room: Array.isArray(LODGE_DATA.rooms) ? LODGE_DATA.rooms : [],
+        highlight: Array.isArray(LODGE_DATA.highlights) ? LODGE_DATA.highlights : [],
+        activity: Array.isArray(LODGE_DATA.activities) ? LODGE_DATA.activities : []
+      };
+      const item = (collections[kind] || []).find(entry => entry.id === id);
+      const dialog = document.getElementById('lodge-detail-dialog');
+      if (!item || !dialog) return;
+
+      const isRoom = kind === 'room';
+      const isActivity = kind === 'activity';
+      const title = isRoom ? item.name : item.title;
+      const kicker = isRoom ? ('Cottages & Rooms · ' + item.category) : (item.kicker || 'Nshara Bay Resort');
+      const lead = item.lead || item.summary || '';
+      const image = document.getElementById('lodge-detail-image');
+      const media = document.getElementById('lodge-detail-media');
+      document.getElementById('lodge-detail-kicker').textContent = kicker;
+      document.getElementById('lodge-detail-stat').textContent = item.stat || '';
+      document.getElementById('lodge-detail-title').textContent = title;
+      document.getElementById('lodge-detail-lead').textContent = lead;
+      document.getElementById('lodge-detail-caption').textContent = item.caption || title;
+      image.alt = item.imageAlt || title;
+      image.onerror = () => { media.hidden = true; };
+      image.onload = () => { media.hidden = false; };
+      image.src = item.image || '';
+      media.hidden = false;
+
+      const factsWrap = document.getElementById('lodge-detail-facts');
+      factsWrap.replaceChildren();
+      (item.facts || []).forEach(fact => {
+        const cell = document.createElement('div');
+        cell.className = 'lodge-detail-fact';
+        const dt = document.createElement('dt');
+        dt.textContent = fact.label;
+        const dd = document.createElement('dd');
+        dd.textContent = fact.value;
+        cell.append(dt, dd);
+        factsWrap.appendChild(cell);
+      });
+
+      const detailsWrap = document.getElementById('lodge-detail-details');
+      detailsWrap.replaceChildren();
+      (item.details || [item.summary]).filter(Boolean).forEach(text => {
+        const paragraph = document.createElement('p');
+        paragraph.textContent = text;
+        detailsWrap.appendChild(paragraph);
+      });
+      if (Array.isArray(item.amenities) && item.amenities.length) {
+        const section = document.createElement('div');
+        section.className = 'lodge-detail-section';
+        const label = document.createElement('p');
+        label.className = 'lodge-detail-section-label';
+        label.textContent = 'Amenities';
+        const list = document.createElement('ul');
+        list.className = 'lodge-detail-list';
+        item.amenities.forEach(entry => {
+          const li = document.createElement('li');
+          li.textContent = entry;
+          list.appendChild(li);
+        });
+        section.append(label, list);
+        detailsWrap.appendChild(section);
+      }
+
+      const notesWrap = document.getElementById('lodge-detail-notes-wrap');
+      const notesList = document.getElementById('lodge-detail-notes');
+      notesList.replaceChildren();
+      (item.notes || []).forEach(text => {
+        const li = document.createElement('li');
+        li.textContent = text;
+        notesList.appendChild(li);
+      });
+      document.getElementById('lodge-detail-notes-label').textContent = isRoom ? 'Good to know' : (isActivity ? 'Before you go' : 'Field notes');
+      notesWrap.hidden = !(item.notes && item.notes.length);
+
+      const cta = document.getElementById('lodge-detail-cta');
+      const secondary = document.getElementById('lodge-detail-secondary');
+      const waMessage = item.whatsappMessage || ('Hello Nshara Bay Resort, I\'d like to ask about ' + title + '.');
+      const waUrl = lodgeWhatsAppUrl(waMessage);
+
+      if (isRoom) {
+        lodgeDetailState.actions = {
+          primary: { type: 'booking', preference: item.preference || 'no-preference' },
+          secondary: { type: 'external', href: waUrl }
+        };
+        cta.textContent = 'Check availability';
+        cta.href = '#booking';
+        cta.removeAttribute('target');
+        cta.removeAttribute('rel');
+        secondary.textContent = 'Ask on WhatsApp →';
+        secondary.href = waUrl;
+        secondary.target = '_blank';
+        secondary.rel = 'noopener';
+        secondary.hidden = false;
+      } else if (isActivity) {
+        lodgeDetailState.actions = {
+          primary: { type: 'external', href: waUrl },
+          secondary: { type: 'booking', preference: 'no-preference' }
+        };
+        cta.textContent = 'Plan this activity →';
+        cta.href = waUrl;
+        cta.target = '_blank';
+        cta.rel = 'noopener';
+        secondary.textContent = 'Check stay availability';
+        secondary.href = '#booking';
+        secondary.removeAttribute('target');
+        secondary.removeAttribute('rel');
+        secondary.hidden = false;
+      } else {
+        lodgeDetailState.actions = {
+          primary: { type: 'external', href: waUrl },
+          secondary: { type: 'link', href: '#gallery' }
+        };
+        cta.textContent = 'Ask the lodge →';
+        cta.href = waUrl;
+        cta.target = '_blank';
+        cta.rel = 'noopener';
+        secondary.textContent = 'See the gallery';
+        secondary.href = '#gallery';
+        secondary.removeAttribute('target');
+        secondary.removeAttribute('rel');
+        secondary.hidden = false;
+      }
+
+      lodgeDetailState.kind = kind;
+      lodgeDetailState.item = item;
+      lodgeDetailState.trigger = trigger || document.activeElement;
+      dialog.dataset.kind = kind;
+      dialog.dataset.id = id;
+      document.getElementById('lodge-detail-body').scrollTop = 0;
+      if (!dialog.open) {
+        if (typeof dialog.showModal === 'function') dialog.showModal();
+        else dialog.setAttribute('open', '');
+      }
+    }
+
+    function setLodgeBookingPreference(preference) {
+      const select = document.getElementById('lodge-preference');
+      if (!select || !preference) return;
+      const exists = Array.prototype.some.call(select.options, option => option.value === preference);
+      if (!exists) return;
+      select.value = preference;
+      select.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+
+    function handleLodgeDetailAction(event, which) {
+      const action = lodgeDetailState.actions && lodgeDetailState.actions[which];
+      const dialog = document.getElementById('lodge-detail-dialog');
+      if (!action) { event.preventDefault(); return; }
+      if (action.type === 'booking') {
+        event.preventDefault();
+        if (dialog && dialog.open) dialog.close();
+        setLodgeBookingPreference(action.preference);
+        if (typeof window.openLodgeBooking === 'function') window.openLodgeBooking(event);
+        return;
+      }
+      if (action.type === 'link') {
+        if (dialog && dialog.open) dialog.close();
+        return;
+      }
+      if (action.type === 'external') {
+        if (dialog && dialog.open) dialog.close();
+      }
+    }
+
+    function initLodgeDetailDialog() {
+      const dialog = document.getElementById('lodge-detail-dialog');
+      if (!dialog) return;
+      const cta = document.getElementById('lodge-detail-cta');
+      const secondary = document.getElementById('lodge-detail-secondary');
+      if (cta) cta.addEventListener('click', event => handleLodgeDetailAction(event, 'primary'));
+      if (secondary) secondary.addEventListener('click', event => handleLodgeDetailAction(event, 'secondary'));
+      dialog.addEventListener('close', () => {
+        const bookingDialog = document.getElementById('lodge-booking-dialog');
+        if (bookingDialog && bookingDialog.open) return;
+        const returnFocus = lodgeDetailState.trigger;
+        if (returnFocus && document.contains(returnFocus)) {
+          try { returnFocus.focus({ preventScroll: true }); } catch (err) { /* ignore */ }
+        }
+      });
+      document.addEventListener('tehillah:route', () => { if (dialog.open) dialog.close(); });
+      if (!('closedBy' in HTMLDialogElement.prototype)) {
+        let pressedOutside = false;
+        const isOutside = event => {
+          const rect = dialog.getBoundingClientRect();
+          return event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom;
+        };
+        dialog.addEventListener('pointerdown', event => { pressedOutside = isOutside(event); });
+        dialog.addEventListener('pointerup', event => {
+          if (pressedOutside && isOutside(event)) dialog.close();
+        });
+      }
+    }
+
+    /* ------------------------------------------------------------------ */
+    /* Gallery: infinite marquee reel, filter grid & lightbox              */
+    /* ------------------------------------------------------------------ */
+    let lightboxTrigger = null;
+    let lightboxTouchStartX = null;
+
+    function renderGalleryMarquee() {
+      const track = document.getElementById('galleryMarqueeTrack');
+      if (!track || !Array.isArray(DATA.gallery) || !DATA.gallery.length) return;
+      const buildSet = clone => DATA.gallery.map((g, index) => `
+        <button type="button" class="gal-marquee-item" onclick="openLightboxFromGallery(${index}, this)"
+          ${clone ? 'tabindex="-1" aria-hidden="true"' : ''}
+          aria-label="Open photo: ${escapeLodgeHtml(g.caption)}">
+          <img src="${escapeLodgeHtml(g.thumb)}" alt="" loading="lazy" draggable="false" />
+          <span class="gal-marquee-caption">
+            <span>${escapeLodgeHtml(g.categoryLabel)}</span>
+            <strong>${escapeLodgeHtml(g.caption)}</strong>
+          </span>
+        </button>`).join('');
+      track.style.setProperty('--gal-marquee-duration', Math.max(34, DATA.gallery.length * 2.2).toFixed(1) + 's');
+      track.innerHTML = `
+        <div class="gal-marquee-set">${buildSet(false)}</div>
+        <div class="gal-marquee-set" aria-hidden="true">${buildSet(true)}</div>`;
+    }
+
+    function openLightboxFromGallery(globalIndex, trigger) {
+      currentGalleryList = DATA.gallery;
+      openLightbox(globalIndex, trigger);
+    }
+
+    function updateGalleryCounts() {
+      const countEl = document.getElementById('galleryCount');
+      if (countEl) countEl.textContent = `${currentGalleryList.length} of ${DATA.gallery.length} photos`;
+      document.querySelectorAll('.gal-pill').forEach(btn => {
+        const cat = btn.dataset.gcat;
+        const total = cat === 'all' ? DATA.gallery.length : DATA.gallery.filter(g => g.category === cat).length;
+        const label = btn.dataset.glabel || btn.textContent.replace(/\s*\(\d+\)$/, '');
+        btn.textContent = `${label} (${total})`;
+      });
+    }
+
     function filterGallery(cat) {
       activeGalCat = cat;
       document.querySelectorAll('.gal-pill').forEach(btn => {
@@ -2609,38 +3129,95 @@
         btn.className = active
           ? 'gal-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-ember text-white'
           : 'gal-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/5 text-savannah-200 hover:bg-white/10';
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
       });
       currentGalleryList = DATA.gallery.filter(g => cat === 'all' || g.category === cat);
-      document.getElementById('galleryGrid').innerHTML = currentGalleryList.map((g, i) => `
-        <button onclick="openLightbox(${i})" class="group relative h-40 sm:h-48 rounded-2xl overflow-hidden border border-white/10 text-left">
-          <img src="${g.thumb}" alt="${g.caption}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
-          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-80 group-hover:opacity-100 transition"></div>
-          <div class="absolute bottom-2.5 left-3 right-3">
-            <div class="font-mono text-[9px] uppercase text-emeraldbrand-light">${g.categoryLabel}</div>
-            <div class="text-xs font-medium text-white truncate">${g.caption}</div>
-          </div>
+      const grid = document.getElementById('galleryGrid');
+      grid.innerHTML = currentGalleryList.length ? currentGalleryList.map((g, i) => `
+        <button type="button" class="gal-grid-card" onclick="openLightbox(${i}, this)" aria-label="Open photo: ${escapeLodgeHtml(g.caption)}">
+          <img src="${escapeLodgeHtml(g.thumb)}" alt="${escapeLodgeHtml(g.caption)}" loading="lazy" decoding="async" />
+          <span class="gal-grid-meta">
+            <span>${escapeLodgeHtml(g.categoryLabel)}</span>
+            <strong>${escapeLodgeHtml(g.caption)}</strong>
+          </span>
         </button>
-      `).join('');
+      `).join('') : '<p class="col-span-full py-10 text-center text-sm text-savannah-200/60">No photos in this category yet.</p>';
+      updateGalleryCounts();
     }
 
-    function openLightbox(idx) {
-      lightboxIndex = idx;
+    function openLightbox(idx, trigger) {
+      if (!currentGalleryList || !currentGalleryList.length) return;
+      lightboxIndex = ((idx % currentGalleryList.length) + currentGalleryList.length) % currentGalleryList.length;
+      lightboxTrigger = trigger || document.activeElement;
       renderLightbox();
-      document.getElementById('lightbox').classList.remove('hidden');
+      const lightbox = document.getElementById('lightbox');
+      lightbox.classList.remove('hidden');
+      lightbox.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+      setTimeout(() => {
+        const closeBtn = document.getElementById('lightboxClose');
+        if (closeBtn) closeBtn.focus({ preventScroll: true });
+      }, 40);
     }
+
     function stepLightbox(dir) {
+      if (!currentGalleryList || currentGalleryList.length < 2) return;
       lightboxIndex = (lightboxIndex + dir + currentGalleryList.length) % currentGalleryList.length;
       renderLightbox();
     }
+
     function renderLightbox() {
       const g = currentGalleryList[lightboxIndex];
       if (!g) return;
-      document.getElementById('lightboxImg').src = g.full;
-      document.getElementById('lightboxImg').alt = g.caption;
+      const img = document.getElementById('lightboxImg');
+      img.src = g.full;
+      img.alt = g.caption;
       document.getElementById('lightboxCaption').textContent = g.caption;
       document.getElementById('lightboxMeta').textContent = `${g.categoryLabel} · ${lightboxIndex + 1} / ${currentGalleryList.length}`;
+      const prev = document.getElementById('lightboxPrev');
+      const next = document.getElementById('lightboxNext');
+      if (prev) prev.disabled = currentGalleryList.length < 2;
+      if (next) next.disabled = currentGalleryList.length < 2;
     }
-    function closeLightbox() { document.getElementById('lightbox').classList.add('hidden'); }
+
+    function closeLightbox() {
+      const lightbox = document.getElementById('lightbox');
+      if (!lightbox || lightbox.classList.contains('hidden')) return;
+      lightbox.classList.add('hidden');
+      lightbox.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+      if (lightboxTrigger && document.contains(lightboxTrigger)) {
+        try { lightboxTrigger.focus({ preventScroll: true }); } catch (err) { /* ignore */ }
+      }
+    }
+
+    function initGalleryInteractions() {
+      const toggle = document.getElementById('galleryMarqueeToggle');
+      if (toggle) {
+        toggle.addEventListener('click', () => {
+          const marquee = document.getElementById('galleryMarquee');
+          if (!marquee) return;
+          const paused = marquee.classList.toggle('is-paused');
+          toggle.setAttribute('aria-pressed', paused ? 'true' : 'false');
+          toggle.innerHTML = paused ? '<span aria-hidden="true">▶</span> Play reel' : '<span aria-hidden="true">❚❚</span> Pause reel';
+        });
+      }
+      const lightbox = document.getElementById('lightbox');
+      if (lightbox) {
+        lightbox.addEventListener('click', event => {
+          if (event.target === lightbox) closeLightbox();
+        });
+        lightbox.addEventListener('touchstart', event => {
+          lightboxTouchStartX = event.changedTouches && event.changedTouches.length ? event.changedTouches[0].clientX : null;
+        }, { passive: true });
+        lightbox.addEventListener('touchend', event => {
+          if (lightboxTouchStartX == null || !event.changedTouches || !event.changedTouches.length) return;
+          const deltaX = event.changedTouches[0].clientX - lightboxTouchStartX;
+          lightboxTouchStartX = null;
+          if (Math.abs(deltaX) > 45) stepLightbox(deltaX < 0 ? 1 : -1);
+        }, { passive: true });
+      }
+    }
 
     function findItemById(id) {
       const s = DATA.safaris.find(x => x.id === id);
@@ -2728,17 +3305,31 @@
 
     document.addEventListener('keydown', e => {
       if (e.key === 'Escape') { closeLightbox(); closeTripDrawer(); closeDossier(); }
-      if (!document.getElementById('lightbox').classList.contains('hidden')) {
+      const lightboxOpen = !document.getElementById('lightbox').classList.contains('hidden');
+      if (lightboxOpen) {
         if (e.key === 'ArrowRight') stepLightbox(1);
         if (e.key === 'ArrowLeft') stepLightbox(-1);
+        if (e.key === 'Tab') {
+          const focusables = [document.getElementById('lightboxClose'), document.getElementById('lightboxPrev'), document.getElementById('lightboxNext')].filter(Boolean);
+          if (focusables.length) {
+            const first = focusables[0];
+            const last = focusables[focusables.length - 1];
+            if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+            else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+          }
+        }
       }
     });
 
     renderSafaris();
     renderRwenzori(2, 0);
+    renderLodgeRooms();
+    renderLodgeHighlights();
+    renderLodgeActivities();
+    initLodgeDetailDialog();
+    renderGalleryMarquee();
+    initGalleryInteractions();
     filterGallery('all');
-    const galleryAllBtn = document.getElementById('galleryAllBtn');
-    if (galleryAllBtn) galleryAllBtn.textContent = 'All (' + DATA.gallery.length + ')';
     updateTripUI();
 
     (function initLodgeBooking() {
@@ -3332,10 +3923,12 @@
         lodge: { page: 'lodge', view: 'packages', target: null },
         gallery: { page: 'lodge', view: 'packages', target: 'gallery' },
         cottages: { page: 'lodge', view: 'packages', target: 'cottages' },
-        experiences: { page: 'lodge', view: 'packages', target: 'cottages' },
-        wildlife: { page: 'lodge', view: 'packages', target: 'cottages' },
-        'farm-experiences': { page: 'lodge', view: 'packages', target: 'cottages' },
-        tours: { page: 'lodge', view: 'packages', target: 'cottages' },
+        rooms: { page: 'lodge', view: 'packages', target: 'rooms' },
+        experiences: { page: 'lodge', view: 'packages', target: 'activities' },
+        activities: { page: 'lodge', view: 'packages', target: 'activities' },
+        wildlife: { page: 'lodge', view: 'packages', target: 'lodgeHighlights' },
+        'farm-experiences': { page: 'lodge', view: 'packages', target: 'activities' },
+        tours: { page: 'lodge', view: 'packages', target: 'activities' },
         booking: { page: 'lodge', view: 'packages', target: null, dialog: 'lodge-booking' },
         'book-lodge': { page: 'lodge', view: 'packages', target: null, dialog: 'lodge-booking' },
         'lodge-booking': { page: 'lodge', view: 'packages', target: null, dialog: 'lodge-booking' },
