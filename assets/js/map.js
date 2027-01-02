@@ -230,7 +230,7 @@
       return `
         <div class="font-sans text-slate-900 bg-white">
           <div class="relative h-28 bg-slate-200">
-            <img src="${wp.image}" alt="${wp.name}" class="w-full h-full object-cover" />
+            ${window.TehillahImages ? window.TehillahImages.pictureMarkup(wp.image, { alt: wp.name, className: 'w-full h-full object-cover', sizes: '260px', loading: 'lazy' }) : '<img src="' + wp.image + '" alt="' + wp.name + '" class="w-full h-full object-cover" loading="lazy" decoding="async">'}
             <span class="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-black/75 text-white text-[10px] font-mono">${wp.badge}</span>
           </div>
           <div class="p-3 space-y-1.5">

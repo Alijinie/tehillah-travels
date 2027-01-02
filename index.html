@@ -26,6 +26,8 @@
 <meta name="twitter:description" content="Nshara Bay Resort on the Lake Kakyeera Peninsula—a working farm, Ankole cattle, lakeside stays and Ugandan hospitality, with safaris and Rwenzori treks by partner Tehillah Travels." />
 <meta name="twitter:image" content="https://alijinie.github.io/tehillah-travels/og-image.jpg" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <script src="assets/js/image-manifest.js"></script>
+  <script src="assets/js/image-loader.js"></script>
   <script>
     (function () {
       var map = {
@@ -38,11 +40,20 @@
         booking: 'lodge', 'book-lodge': 'lodge', 'lodge-booking': 'lodge', 'check-availability': 'lodge', availability: 'lodge',
         about: 'about', contact: 'about', 'enquiry-section': 'about'
       };
+      var lcp = {
+        home: 'assets/images/nshara/lodge-exterior.jpg',
+        safaris: 'assets/images/safaris/queen-elizabeth.jpg',
+        lodge: 'assets/images/nshara/lodge-exterior.jpg',
+        about: 'assets/images/about-hero.jpg'
+      };
       var raw = (location.hash || '').replace(/^#/, '').toLowerCase();
       var root = document.documentElement;
       root.dataset.page = map[raw] || 'lodge';
       root.dataset.view = (raw === 'rwenzori' || raw === 'rwenzori-routes') ? 'rwenzori' : 'packages';
       root.classList.add('js');
+      if (window.TehillahImages && window.TehillahImages.preloadLcp) {
+        window.TehillahImages.preloadLcp(lcp[root.dataset.page] || lcp.lodge);
+      }
     })();
   </script>
 
@@ -99,6 +110,35 @@
     .topo-grid {
       background-image: radial-gradient(rgba(75, 154, 93, 0.14) 1px, transparent 1px);
       background-size: 24px 24px;
+    }
+    picture { display: contents; }
+    :root {
+      --tehillah-img-spinner: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='24' r='17' fill='none' stroke='%232C7A3E' stroke-opacity='.35' stroke-width='4'/%3E%3Cpath d='M24 7a17 17 0 0 1 17 17' fill='none' stroke='%23F0A16A' stroke-width='4' stroke-linecap='round'%3E%3CanimateTransform attributeName='transform' type='rotate' from='0 24 24' to='360 24 24' dur='1s' repeatCount='indefinite'/%3E%3C/path%3E%3C/svg%3E");
+    }
+    img:not([data-no-spinner]):not([src=""]):not(.leaflet-tile):not(.leaflet-marker-icon):not(.leaflet-marker-shadow):not(.img-loaded):not(.img-error) {
+      background-color: #0F1A15;
+      background-image: var(--tehillah-img-spinner);
+      background-position: center;
+      background-repeat: no-repeat;
+      background-size: clamp(1.25rem, 35%, 2.5rem);
+    }
+    img.img-error:not([data-no-spinner]) {
+      background-color: #172820;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Crect x='7' y='10' width='34' height='28' rx='4' fill='none' stroke='%23F0A16A' stroke-width='3'/%3E%3Ccircle cx='17' cy='19' r='3' fill='%23F0A16A'/%3E%3Cpath d='M11 33l9-9 6 6 5-5 6 8' fill='none' stroke='%23F0A16A' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      background-position: center;
+      background-repeat: no-repeat;
+      background-size: clamp(1.25rem, 35%, 2.5rem);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      :root {
+        --tehillah-img-spinner: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='24' r='17' fill='none' stroke='%232C7A3E' stroke-opacity='.35' stroke-width='4'/%3E%3Cpath d='M24 7a17 17 0 0 1 17 17' fill='none' stroke='%23F0A16A' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E");
+      }
+    }
+    @media (forced-colors: active) {
+      img:not([data-no-spinner]):not([src=""]):not(.leaflet-tile):not(.leaflet-marker-icon):not(.leaflet-marker-shadow):not(.img-loaded):not(.img-error),
+      img.img-error:not([data-no-spinner]) {
+        forced-color-adjust: none;
+      }
     }
   </style>
   <!-- Leaflet CSS & JS -->
@@ -1248,7 +1288,7 @@
   <header id="site-header" class="site-header">
     <div class="site-header-inner">
       <a href="#lodge" class="site-brand" aria-label="Nshara Bay Resort — home">
-        <img src="favicon.svg" alt="" class="site-brand-mark" width="40" height="40" />
+        <img src="favicon.svg" alt="" class="site-brand-mark" width="40" height="40" data-no-spinner />
         <span class="site-brand-copy">
           <span class="site-brand-title">NSHARA BAY RESORT</span>
           <span class="site-brand-sub">Tehillah Travels Partner</span>
@@ -1286,14 +1326,14 @@
     <div class="site-menu-scroller" data-menu-scroller>
       <div class="site-menu-sheet">
         <div class="site-menu-visual" aria-hidden="true">
-          <img class="menu-preview" data-menu-preview="home" src="assets/images/safaris/rwenzori-hero.jpg" alt="" width="1200" height="800" loading="lazy" decoding="async" />
-          <img class="menu-preview" data-menu-preview="safaris" src="assets/images/safaris/queen-elizabeth.jpg" alt="" width="1200" height="800" loading="lazy" decoding="async" />
-          <img class="menu-preview is-active" data-menu-preview="lodge" src="assets/images/nshara/lodge-exterior.jpg" alt="" width="1200" height="800" decoding="async" />
-          <img class="menu-preview" data-menu-preview="about" src="assets/images/about-hero.jpg" alt="" width="1200" height="800" loading="lazy" decoding="async" />
+          <picture><source type="image/avif" srcset="assets/images/opt/safaris/rwenzori-hero-480.avif 480w, assets/images/opt/safaris/rwenzori-hero-800.avif 800w, assets/images/opt/safaris/rwenzori-hero-1280.avif 1280w, assets/images/opt/safaris/rwenzori-hero-1400.avif 1400w" sizes="(min-width: 1024px) 45vw, 100vw"><source type="image/webp" srcset="assets/images/opt/safaris/rwenzori-hero-480.webp 480w, assets/images/opt/safaris/rwenzori-hero-800.webp 800w, assets/images/opt/safaris/rwenzori-hero-1280.webp 1280w, assets/images/opt/safaris/rwenzori-hero-1400.webp 1400w" sizes="(min-width: 1024px) 45vw, 100vw"><img class="menu-preview" alt="" fetchpriority="low" data-menu-preview="home" loading="lazy" decoding="async" width="1400" height="570" src="assets/images/opt/safaris/rwenzori-hero-800.jpg"></picture>
+          <picture><source type="image/avif" srcset="assets/images/opt/safaris/queen-elizabeth-480.avif 480w, assets/images/opt/safaris/queen-elizabeth-800.avif 800w, assets/images/opt/safaris/queen-elizabeth-1280.avif 1280w, assets/images/opt/safaris/queen-elizabeth-1500.avif 1500w" sizes="(min-width: 1024px) 45vw, 100vw"><source type="image/webp" srcset="assets/images/opt/safaris/queen-elizabeth-480.webp 480w, assets/images/opt/safaris/queen-elizabeth-800.webp 800w, assets/images/opt/safaris/queen-elizabeth-1280.webp 1280w, assets/images/opt/safaris/queen-elizabeth-1500.webp 1500w" sizes="(min-width: 1024px) 45vw, 100vw"><img class="menu-preview" alt="" fetchpriority="low" data-menu-preview="safaris" loading="lazy" decoding="async" width="1500" height="1000" src="assets/images/opt/safaris/queen-elizabeth-800.jpg"></picture>
+          <picture><source type="image/avif" srcset="assets/images/opt/nshara/lodge-exterior-480.avif 480w, assets/images/opt/nshara/lodge-exterior-800.avif 800w, assets/images/opt/nshara/lodge-exterior-1280.avif 1280w, assets/images/opt/nshara/lodge-exterior-1600.avif 1600w" sizes="(min-width: 1024px) 45vw, 100vw"><source type="image/webp" srcset="assets/images/opt/nshara/lodge-exterior-480.webp 480w, assets/images/opt/nshara/lodge-exterior-800.webp 800w, assets/images/opt/nshara/lodge-exterior-1280.webp 1280w, assets/images/opt/nshara/lodge-exterior-1600.webp 1600w" sizes="(min-width: 1024px) 45vw, 100vw"><img class="menu-preview is-active" alt="" fetchpriority="low" data-menu-preview="lodge" loading="lazy" decoding="async" width="1600" height="1200" src="assets/images/opt/nshara/lodge-exterior-800.jpg"></picture>
+          <picture><source type="image/avif" srcset="assets/images/opt/about-hero-800.avif 800w, assets/images/opt/about-hero-1280.avif 1280w, assets/images/opt/about-hero-1920.avif 1920w" sizes="(min-width: 1024px) 45vw, 100vw"><source type="image/webp" srcset="assets/images/opt/about-hero-800.webp 800w, assets/images/opt/about-hero-1280.webp 1280w, assets/images/opt/about-hero-1920.webp 1920w" sizes="(min-width: 1024px) 45vw, 100vw"><img class="menu-preview" alt="" fetchpriority="low" data-menu-preview="about" loading="lazy" decoding="async" width="1920" height="600" src="assets/images/opt/about-hero-800.jpg"></picture>
           <div class="menu-visual-shade"></div>
           <div class="menu-visual-content">
             <div class="menu-visual-brand">
-              <img src="favicon.svg" alt="" width="34" height="34" />
+              <img src="favicon.svg" alt="" width="34" height="34" data-no-spinner />
               <span>Nshara Bay Resort<small>Partner of Tehillah Travels · Lake Kakyeera</small></span>
             </div>
             <div class="menu-visual-quote" data-menu-quote="home" hidden>
@@ -1392,7 +1432,7 @@
     <!-- HOME · CHAPTER 01 -->
     <section id="top" class="relative min-h-[86vh] flex items-end pb-12 pt-16 overflow-hidden">
       <div class="absolute inset-0 z-0">
-        <img id="heroBackdrop" src="assets/images/nshara/lodge-exterior.jpg" alt="Nshara Bay Resort on the Lake Kakyeera Peninsula" class="w-full h-full object-cover transition-opacity duration-700" />
+        <picture><source type="image/avif" srcset="assets/images/opt/nshara/lodge-exterior-480.avif 480w, assets/images/opt/nshara/lodge-exterior-800.avif 800w, assets/images/opt/nshara/lodge-exterior-1280.avif 1280w, assets/images/opt/nshara/lodge-exterior-1600.avif 1600w" sizes="100vw"><source type="image/webp" srcset="assets/images/opt/nshara/lodge-exterior-480.webp 480w, assets/images/opt/nshara/lodge-exterior-800.webp 800w, assets/images/opt/nshara/lodge-exterior-1280.webp 1280w, assets/images/opt/nshara/lodge-exterior-1600.webp 1600w" sizes="100vw"><img id="heroBackdrop" class="w-full h-full object-cover transition-opacity duration-700" alt="Nshara Bay Resort on the Lake Kakyeera Peninsula" fetchpriority="low" loading="lazy" decoding="async" width="1600" height="1200" src="assets/images/opt/nshara/lodge-exterior-800.jpg"></picture>
         <div class="absolute inset-0 bg-gradient-to-t from-basecamp-950 via-basecamp-950/65 to-basecamp-950/35"></div>
         <div class="absolute inset-0 bg-gradient-to-r from-basecamp-950/90 via-basecamp-950/45 to-transparent"></div>
       </div>
@@ -1683,7 +1723,7 @@
     <!-- SAFARIS & TREKS · CHAPTER 02 -->
     <div id="safaris" class="site-page" data-page="safaris">
       <header class="page-masthead">
-        <img class="page-masthead-bg" src="assets/images/safaris/queen-elizabeth.jpg" alt="" width="1200" height="800" decoding="async" />
+        <picture><source type="image/avif" srcset="assets/images/opt/safaris/queen-elizabeth-480.avif 480w, assets/images/opt/safaris/queen-elizabeth-800.avif 800w, assets/images/opt/safaris/queen-elizabeth-1280.avif 1280w, assets/images/opt/safaris/queen-elizabeth-1500.avif 1500w" sizes="100vw"><source type="image/webp" srcset="assets/images/opt/safaris/queen-elizabeth-480.webp 480w, assets/images/opt/safaris/queen-elizabeth-800.webp 800w, assets/images/opt/safaris/queen-elizabeth-1280.webp 1280w, assets/images/opt/safaris/queen-elizabeth-1500.webp 1500w" sizes="100vw"><img class="page-masthead-bg" alt="" fetchpriority="low" loading="lazy" decoding="async" width="1500" height="1000" src="assets/images/opt/safaris/queen-elizabeth-800.jpg"></picture>
         <div class="page-masthead-shade" aria-hidden="true"></div>
         <div class="page-masthead-inner">
           <nav class="page-crumb" aria-label="Breadcrumb">
@@ -1814,7 +1854,7 @@
             <li>
               <article class="animal-card h-full flex flex-col rounded-2xl border border-white/10 bg-basecamp-950/70" data-animal="gorilla">
                 <figure class="animal-card-media">
-                  <img src="assets/images/facts/mountain-gorilla-bwindi.jpg" alt="A mountain gorilla sitting among dense green foliage in Bwindi Impenetrable National Park" width="1920" height="1280" loading="lazy" decoding="async" />
+                  <picture><source type="image/avif" srcset="assets/images/opt/facts/mountain-gorilla-bwindi-480.avif 480w, assets/images/opt/facts/mountain-gorilla-bwindi-800.avif 800w, assets/images/opt/facts/mountain-gorilla-bwindi-1280.avif 1280w" sizes="(min-width: 1024px) 30vw, (min-width: 640px) 46vw, 100vw"><source type="image/webp" srcset="assets/images/opt/facts/mountain-gorilla-bwindi-480.webp 480w, assets/images/opt/facts/mountain-gorilla-bwindi-800.webp 800w, assets/images/opt/facts/mountain-gorilla-bwindi-1280.webp 1280w" sizes="(min-width: 1024px) 30vw, (min-width: 640px) 46vw, 100vw"><img alt="A mountain gorilla sitting among dense green foliage in Bwindi Impenetrable National Park" loading="lazy" decoding="async" width="1920" height="1280" src="assets/images/opt/facts/mountain-gorilla-bwindi-800.jpg"></picture>
                 </figure>
                 <div class="animal-card-body">
                   <p class="animal-card-kicker">01 · Primates</p>
@@ -1827,7 +1867,7 @@
             <li>
               <article class="animal-card h-full flex flex-col rounded-2xl border border-white/10 bg-basecamp-950/70" data-animal="shoebill">
                 <figure class="animal-card-media">
-                  <img src="assets/images/safaris/mabamba-shoebill.jpg" alt="A shoebill stork standing among wetland vegetation at Mabamba Swamp" width="1200" height="851" loading="lazy" decoding="async" />
+                  <picture><source type="image/avif" srcset="assets/images/opt/safaris/mabamba-shoebill-480.avif 480w, assets/images/opt/safaris/mabamba-shoebill-800.avif 800w, assets/images/opt/safaris/mabamba-shoebill-1200.avif 1200w" sizes="(min-width: 1024px) 30vw, (min-width: 640px) 46vw, 100vw"><source type="image/webp" srcset="assets/images/opt/safaris/mabamba-shoebill-480.webp 480w, assets/images/opt/safaris/mabamba-shoebill-800.webp 800w, assets/images/opt/safaris/mabamba-shoebill-1200.webp 1200w" sizes="(min-width: 1024px) 30vw, (min-width: 640px) 46vw, 100vw"><img alt="A shoebill stork standing among wetland vegetation at Mabamba Swamp" loading="lazy" decoding="async" width="1200" height="851" src="assets/images/opt/safaris/mabamba-shoebill-800.jpg"></picture>
                 </figure>
                 <div class="animal-card-body">
                   <p class="animal-card-kicker">02 · Wetlands</p>
@@ -1840,7 +1880,7 @@
             <li>
               <article class="animal-card h-full flex flex-col rounded-2xl border border-white/10 bg-basecamp-950/70" data-animal="lion">
                 <figure class="animal-card-media">
-                  <img src="assets/images/safaris/queen-elizabeth.jpg" alt="Lionesses resting on a thick branch of a fig tree in Queen Elizabeth National Park" width="1500" height="1000" loading="lazy" decoding="async" />
+                  <picture><source type="image/avif" srcset="assets/images/opt/safaris/queen-elizabeth-480.avif 480w, assets/images/opt/safaris/queen-elizabeth-800.avif 800w, assets/images/opt/safaris/queen-elizabeth-1280.avif 1280w, assets/images/opt/safaris/queen-elizabeth-1500.avif 1500w" sizes="(min-width: 1024px) 30vw, (min-width: 640px) 46vw, 100vw"><source type="image/webp" srcset="assets/images/opt/safaris/queen-elizabeth-480.webp 480w, assets/images/opt/safaris/queen-elizabeth-800.webp 800w, assets/images/opt/safaris/queen-elizabeth-1280.webp 1280w, assets/images/opt/safaris/queen-elizabeth-1500.webp 1500w" sizes="(min-width: 1024px) 30vw, (min-width: 640px) 46vw, 100vw"><img alt="Lionesses resting on a thick branch of a fig tree in Queen Elizabeth National Park" loading="lazy" decoding="async" width="1500" height="1000" src="assets/images/opt/safaris/queen-elizabeth-800.jpg"></picture>
                 </figure>
                 <div class="animal-card-body">
                   <p class="animal-card-kicker">03 · Big cats</p>
@@ -1853,7 +1893,7 @@
             <li>
               <article class="animal-card h-full flex flex-col rounded-2xl border border-white/10 bg-basecamp-950/70" data-animal="chimpanzee">
                 <figure class="animal-card-media">
-                  <img src="assets/images/safaris/ngamba-island-chimps.jpg" alt="Chimpanzees resting and grooming in a grassy clearing at Ngamba Island Chimpanzee Sanctuary" width="1200" height="1200" loading="lazy" decoding="async" />
+                  <picture><source type="image/avif" srcset="assets/images/opt/safaris/ngamba-island-chimps-480.avif 480w, assets/images/opt/safaris/ngamba-island-chimps-800.avif 800w, assets/images/opt/safaris/ngamba-island-chimps-1200.avif 1200w" sizes="(min-width: 1024px) 30vw, (min-width: 640px) 46vw, 100vw"><source type="image/webp" srcset="assets/images/opt/safaris/ngamba-island-chimps-480.webp 480w, assets/images/opt/safaris/ngamba-island-chimps-800.webp 800w, assets/images/opt/safaris/ngamba-island-chimps-1200.webp 1200w" sizes="(min-width: 1024px) 30vw, (min-width: 640px) 46vw, 100vw"><img alt="Chimpanzees resting and grooming in a grassy clearing at Ngamba Island Chimpanzee Sanctuary" loading="lazy" decoding="async" width="1200" height="1200" src="assets/images/opt/safaris/ngamba-island-chimps-800.jpg"></picture>
                 </figure>
                 <div class="animal-card-body">
                   <p class="animal-card-kicker">04 · Rainforest</p>
@@ -1866,7 +1906,7 @@
             <li>
               <article class="animal-card h-full flex flex-col rounded-2xl border border-white/10 bg-basecamp-950/70" data-animal="hippo">
                 <figure class="animal-card-media">
-                  <img src="assets/images/experiences/1200x800/hippos-lake.jpg" alt="A hippopotamus standing at the edge of a lake while a pod wallows behind it" width="1200" height="800" loading="lazy" decoding="async" />
+                  <picture><source type="image/avif" srcset="assets/images/opt/experiences/1200x800/hippos-lake-480.avif 480w, assets/images/opt/experiences/1200x800/hippos-lake-800.avif 800w, assets/images/opt/experiences/1200x800/hippos-lake-1200.avif 1200w" sizes="(min-width: 1024px) 30vw, (min-width: 640px) 46vw, 100vw"><source type="image/webp" srcset="assets/images/opt/experiences/1200x800/hippos-lake-480.webp 480w, assets/images/opt/experiences/1200x800/hippos-lake-800.webp 800w, assets/images/opt/experiences/1200x800/hippos-lake-1200.webp 1200w" sizes="(min-width: 1024px) 30vw, (min-width: 640px) 46vw, 100vw"><img alt="A hippopotamus standing at the edge of a lake while a pod wallows behind it" loading="lazy" decoding="async" width="1200" height="800" src="assets/images/opt/experiences/1200x800/hippos-lake-800.jpg"></picture>
                 </figure>
                 <div class="animal-card-body">
                   <p class="animal-card-kicker">05 · Waterways</p>
@@ -1879,7 +1919,7 @@
             <li>
               <article class="animal-card h-full flex flex-col rounded-2xl border border-white/10 bg-basecamp-950/70" data-animal="zebra">
                 <figure class="animal-card-media">
-                  <img src="assets/images/1200x800/zebras.jpg" alt="Plains zebras grazing on lakeside grass beside a cottage on the Lake Kakyeera Peninsula" width="1200" height="800" loading="lazy" decoding="async" />
+                  <picture><source type="image/avif" srcset="assets/images/opt/1200x800/zebras-480.avif 480w, assets/images/opt/1200x800/zebras-800.avif 800w, assets/images/opt/1200x800/zebras-1200.avif 1200w" sizes="(min-width: 1024px) 30vw, (min-width: 640px) 46vw, 100vw"><source type="image/webp" srcset="assets/images/opt/1200x800/zebras-480.webp 480w, assets/images/opt/1200x800/zebras-800.webp 800w, assets/images/opt/1200x800/zebras-1200.webp 1200w" sizes="(min-width: 1024px) 30vw, (min-width: 640px) 46vw, 100vw"><img alt="Plains zebras grazing on lakeside grass beside a cottage on the Lake Kakyeera Peninsula" loading="lazy" decoding="async" width="1200" height="800" src="assets/images/opt/1200x800/zebras-800.jpg"></picture>
                 </figure>
                 <div class="animal-card-body">
                   <p class="animal-card-kicker">06 · Grasslands</p>
@@ -2006,7 +2046,7 @@
     <!-- KAKYEERA FARM LODGE · CHAPTER 03 -->
     <div id="page-lodge" class="site-page" data-page="lodge">
       <header class="page-masthead">
-        <img class="page-masthead-bg" src="assets/images/nshara/lodge-exterior.jpg" alt="" width="1200" height="800" decoding="async" />
+        <picture><source type="image/avif" srcset="assets/images/opt/nshara/lodge-exterior-480.avif 480w, assets/images/opt/nshara/lodge-exterior-800.avif 800w, assets/images/opt/nshara/lodge-exterior-1280.avif 1280w, assets/images/opt/nshara/lodge-exterior-1600.avif 1600w" sizes="100vw"><source type="image/webp" srcset="assets/images/opt/nshara/lodge-exterior-480.webp 480w, assets/images/opt/nshara/lodge-exterior-800.webp 800w, assets/images/opt/nshara/lodge-exterior-1280.webp 1280w, assets/images/opt/nshara/lodge-exterior-1600.webp 1600w" sizes="100vw"><img class="page-masthead-bg" alt="" fetchpriority="low" loading="lazy" decoding="async" width="1600" height="1200" src="assets/images/opt/nshara/lodge-exterior-800.jpg"></picture>
         <div class="page-masthead-shade" aria-hidden="true"></div>
         <div class="page-masthead-inner">
           <nav class="page-crumb" aria-label="Breadcrumb">
@@ -2055,7 +2095,7 @@
 
           <div class="lg:col-span-6">
             <div class="relative rounded-3xl overflow-hidden shadow-2xl border border-basecamp-950/10">
-              <img id="cottagePreview" src="assets/images/cottages/600x400/cottage-interior.jpg" alt="Nshara Bay Resort cottage interior" class="w-full h-80 sm:h-[420px] object-cover transition duration-500" />
+              <picture><source type="image/avif" srcset="assets/images/opt/cottages/600x400/cottage-interior-480.avif 480w, assets/images/opt/cottages/600x400/cottage-interior-600.avif 600w" sizes="(min-width: 1024px) 50vw, 100vw"><source type="image/webp" srcset="assets/images/opt/cottages/600x400/cottage-interior-480.webp 480w, assets/images/opt/cottages/600x400/cottage-interior-600.webp 600w" sizes="(min-width: 1024px) 50vw, 100vw"><img id="cottagePreview" class="w-full h-80 sm:h-[420px] object-cover transition duration-500" alt="Nshara Bay Resort cottage interior" loading="lazy" decoding="async" width="600" height="400" src="assets/images/opt/cottages/600x400/cottage-interior-600.jpg"></picture>
               <div class="absolute bottom-0 inset-x-0 p-5 bg-gradient-to-t from-black/85 via-black/45 to-transparent text-white">
                 <p id="cottageCaption" class="text-sm font-medium">Plush King-Size Bandas — cool thatched roofs with modern interiors</p>
               </div>
@@ -2092,7 +2132,7 @@
 
         <div class="mt-12 p-8 rounded-3xl bg-basecamp-950 text-white flex flex-col md:flex-row md:items-center gap-6 justify-between">
           <div class="flex items-center gap-5">
-            <img src="assets/images/nshara/manager1.jpg" alt="The Manager of Nshara Bay Resort" class="w-16 h-16 rounded-full object-cover object-[center_28%] border-2 border-ember/60" loading="lazy" />
+            <picture><source type="image/avif" srcset="assets/images/opt/nshara/manager1-160.avif 160w, assets/images/opt/nshara/manager1-480.avif 480w, assets/images/opt/nshara/manager1-800.avif 800w" sizes="64px"><source type="image/webp" srcset="assets/images/opt/nshara/manager1-160.webp 160w, assets/images/opt/nshara/manager1-480.webp 480w, assets/images/opt/nshara/manager1-800.webp 800w" sizes="64px"><img class="w-16 h-16 rounded-full object-cover object-[center_28%] border-2 border-ember/60" alt="The Manager of Nshara Bay Resort" loading="lazy" decoding="async" width="1200" height="1600" src="assets/images/opt/nshara/manager1-800.jpg"></picture>
             <div>
               <div class="font-mono text-xs tracking-[0.18em] uppercase text-ember">A word from the manager</div>
               <p class="font-display text-xl sm:text-2xl font-bold mt-1">Welcome to Nshara Bay Resort.</p>
@@ -2154,7 +2194,7 @@
     <!-- ABOUT & CONTACT · CHAPTER 04 -->
     <div id="page-about" class="site-page" data-page="about">
       <header class="page-masthead">
-        <img class="page-masthead-bg" src="assets/images/about-hero.jpg" alt="" width="1200" height="800" decoding="async" />
+        <picture><source type="image/avif" srcset="assets/images/opt/about-hero-800.avif 800w, assets/images/opt/about-hero-1280.avif 1280w, assets/images/opt/about-hero-1920.avif 1920w" sizes="100vw"><source type="image/webp" srcset="assets/images/opt/about-hero-800.webp 800w, assets/images/opt/about-hero-1280.webp 1280w, assets/images/opt/about-hero-1920.webp 1920w" sizes="100vw"><img class="page-masthead-bg" alt="" fetchpriority="low" loading="lazy" decoding="async" width="1920" height="600" src="assets/images/opt/about-hero-800.jpg"></picture>
         <div class="page-masthead-shade" aria-hidden="true"></div>
         <div class="page-masthead-inner">
           <nav class="page-crumb" aria-label="Breadcrumb">
@@ -2179,7 +2219,7 @@
           <h2 class="font-display text-3xl font-bold text-white mt-1 mb-8">Welcome to Nshara Bay Resort</h2>
           <div class="grid lg:grid-cols-12 gap-8 items-stretch">
             <figure class="lg:col-span-4 rounded-3xl overflow-hidden bg-basecamp-900 border border-white/10 flex flex-col">
-              <img src="assets/images/nshara/manager1.jpg" alt="The Manager of Nshara Bay Resort, standing on the farm at Lake Kakyeera" width="810" height="1080" loading="lazy" decoding="async" class="w-full h-80 sm:h-[420px] lg:h-full lg:min-h-[420px] object-cover object-[center_28%]" />
+              <picture><source type="image/avif" srcset="assets/images/opt/nshara/manager1-160.avif 160w, assets/images/opt/nshara/manager1-480.avif 480w, assets/images/opt/nshara/manager1-800.avif 800w" sizes="(min-width: 1024px) 32vw, 100vw"><source type="image/webp" srcset="assets/images/opt/nshara/manager1-160.webp 160w, assets/images/opt/nshara/manager1-480.webp 480w, assets/images/opt/nshara/manager1-800.webp 800w" sizes="(min-width: 1024px) 32vw, 100vw"><img class="w-full h-80 sm:h-[420px] lg:h-full lg:min-h-[420px] object-cover object-[center_28%]" alt="The Manager of Nshara Bay Resort, standing on the farm at Lake Kakyeera" loading="lazy" decoding="async" width="1200" height="1600" src="assets/images/opt/nshara/manager1-800.jpg"></picture>
               <figcaption class="p-5 border-t border-white/10">
                 <div class="font-display text-lg font-bold text-white">The Manager</div>
                 <div class="text-xs font-mono uppercase tracking-[0.14em] text-savannah-200/60 mt-1">Nshara Bay Resort · Lake Kakyeera</div>
@@ -2553,7 +2593,12 @@
 
     function setHeroSlide(idx) {
       const s = HERO_SLIDES[idx];
-      document.getElementById('heroBackdrop').src = s.img;
+      const heroBackdrop = document.getElementById('heroBackdrop');
+      if (window.TehillahImages) {
+        window.TehillahImages.updateImage(heroBackdrop, s.img, { sizes: '100vw', loading: 'eager', fetchpriority: 'high' });
+      } else {
+        heroBackdrop.src = s.img;
+      }
       document.getElementById('heroEyebrow').textContent = s.eyebrow;
       document.getElementById('heroTitle').innerHTML = s.title;
       document.getElementById('heroSubtitle').textContent = s.sub;
@@ -2613,7 +2658,7 @@
         return `
           <article class="group rounded-3xl overflow-hidden bg-basecamp-950 border border-white/10 hover:border-ember/50 transition flex flex-col">
             <div class="relative h-56 overflow-hidden cursor-pointer" onclick="openDossier(${idx})">
-              <img src="${s.image}" alt="${s.title}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+              ${window.TehillahImages.pictureMarkup(s.image, { alt: s.title, className: 'w-full h-full object-cover group-hover:scale-105 transition duration-500', sizes: '(min-width: 1024px) 30vw, (min-width: 640px) 46vw, 100vw', loading: 'lazy' })}
               <div class="absolute inset-0 bg-gradient-to-t from-basecamp-950 via-transparent to-black/30"></div>
               <div class="absolute top-3 left-3 flex gap-2">
                 <span class="px-2.5 py-1 rounded-full text-[11px] font-mono bg-black/75 text-white border border-white/15">${s.duration}</span>
@@ -2662,7 +2707,7 @@
 
       document.getElementById('dossierContent').innerHTML = `
         <div class="relative h-64">
-          <img src="${s.image}" alt="${s.title}" class="w-full h-full object-cover" />
+          ${window.TehillahImages.pictureMarkup(s.image, { alt: s.title, className: 'w-full h-full object-cover', sizes: '(min-width: 1024px) 50vw, 100vw', loading: 'eager', fetchpriority: 'high' })}
           <div class="absolute inset-0 bg-gradient-to-t from-basecamp-900 via-basecamp-900/40 to-transparent"></div>
           <button onclick="closeDossier()" class="absolute top-4 right-4 px-3 py-1.5 rounded-full bg-black/70 text-white text-xs">✕ Close</button>
           <div class="absolute bottom-4 left-6 right-6">
@@ -2739,7 +2784,7 @@
       document.getElementById('rwenzoriCockpit').innerHTML = `
         <div class="lg:col-span-5 rounded-3xl overflow-hidden bg-basecamp-900 border border-white/10">
           <div class="relative h-60">
-            <img src="${r.image}" alt="${r.name}" class="w-full h-full object-cover" />
+            ${window.TehillahImages.pictureMarkup(r.image, { alt: r.name, className: 'w-full h-full object-cover', sizes: '(min-width: 1024px) 40vw, 100vw', loading: 'lazy' })}
             <div class="absolute inset-0 bg-gradient-to-t from-basecamp-900 via-basecamp-900/30 to-transparent"></div>
             <div class="absolute top-3 left-3 flex gap-2">
               <span class="px-2.5 py-1 rounded-full text-[11px] font-mono bg-black/75 text-white">${r.days}</span>
@@ -2787,7 +2832,12 @@
     }
 
     function setCottageView(src, caption) {
-      document.getElementById('cottagePreview').src = src;
+      const preview = document.getElementById('cottagePreview');
+      if (window.TehillahImages) {
+        window.TehillahImages.updateImage(preview, src, { alt: caption, sizes: '(min-width: 1024px) 50vw, 100vw', loading: 'eager' });
+      } else {
+        preview.src = src;
+      }
       document.getElementById('cottageCaption').textContent = caption;
     }
 
@@ -2813,7 +2863,7 @@
         <article class="lodge-card">
           <div class="lodge-card-media">
             ${opts.tag ? `<span class="lodge-card-tag">${escapeLodgeHtml(opts.tag)}</span>` : ''}
-            <img src="${escapeLodgeHtml(opts.image)}" alt="${escapeLodgeHtml(opts.imageAlt || opts.title)}" loading="lazy" decoding="async" />
+            ${window.TehillahImages.pictureMarkup(opts.image, { alt: opts.imageAlt || opts.title, sizes: '(min-width: 1024px) 30vw, (min-width: 640px) 46vw, 100vw', loading: 'lazy' })}
           </div>
           <div class="lodge-card-body">
             <span class="lodge-card-kicker">${escapeLodgeHtml(opts.kicker)}</span>
@@ -2911,7 +2961,11 @@
       image.alt = item.imageAlt || title;
       image.onerror = () => { media.hidden = true; };
       image.onload = () => { media.hidden = false; };
-      image.src = item.image || '';
+      if (window.TehillahImages) {
+        window.TehillahImages.updateImage(image, item.image || '', { alt: item.imageAlt || title, sizes: '(min-width: 1024px) 50vw, 100vw', loading: 'eager' });
+      } else {
+        image.src = item.image || '';
+      }
       media.hidden = false;
 
       const factsWrap = document.getElementById('lodge-detail-facts');
@@ -3094,7 +3148,7 @@
         <button type="button" class="gal-marquee-item" onclick="openLightboxFromGallery(${index}, this)"
           ${clone ? 'tabindex="-1" aria-hidden="true"' : ''}
           aria-label="Open photo: ${escapeLodgeHtml(g.caption)}">
-          <img src="${escapeLodgeHtml(g.thumb)}" alt="" loading="lazy" draggable="false" />
+          ${window.TehillahImages.pictureMarkup(g.thumb, { alt: '', sizes: '(min-width: 1024px) 22vw, (min-width: 640px) 30vw, 50vw', loading: 'lazy', draggable: false })}
           <span class="gal-marquee-caption">
             <span>${escapeLodgeHtml(g.categoryLabel)}</span>
             <strong>${escapeLodgeHtml(g.caption)}</strong>
@@ -3135,7 +3189,7 @@
       const grid = document.getElementById('galleryGrid');
       grid.innerHTML = currentGalleryList.length ? currentGalleryList.map((g, i) => `
         <button type="button" class="gal-grid-card" onclick="openLightbox(${i}, this)" aria-label="Open photo: ${escapeLodgeHtml(g.caption)}">
-          <img src="${escapeLodgeHtml(g.thumb)}" alt="${escapeLodgeHtml(g.caption)}" loading="lazy" decoding="async" />
+          ${window.TehillahImages.pictureMarkup(g.thumb, { alt: g.caption, sizes: '(min-width: 1024px) 23vw, (min-width: 640px) 31vw, 48vw', loading: 'lazy' })}
           <span class="gal-grid-meta">
             <span>${escapeLodgeHtml(g.categoryLabel)}</span>
             <strong>${escapeLodgeHtml(g.caption)}</strong>
@@ -3170,8 +3224,12 @@
       const g = currentGalleryList[lightboxIndex];
       if (!g) return;
       const img = document.getElementById('lightboxImg');
-      img.src = g.full;
-      img.alt = g.caption;
+      if (window.TehillahImages) {
+        window.TehillahImages.updateImage(img, g.full, { alt: g.caption, sizes: '(min-width: 1024px) 80vw, 94vw', loading: 'eager' });
+      } else {
+        img.src = g.full;
+        img.alt = g.caption;
+      }
       document.getElementById('lightboxCaption').textContent = g.caption;
       document.getElementById('lightboxMeta').textContent = `${g.categoryLabel} · ${lightboxIndex + 1} / ${currentGalleryList.length}`;
       const prev = document.getElementById('lightboxPrev');
@@ -3252,7 +3310,7 @@
       list.innerHTML = items.map(item => `
         <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-basecamp-950 border border-white/10">
           <div class="flex items-center gap-3">
-            <img src="${item.image}" class="w-12 h-12 rounded-lg object-cover" alt="" />
+            ${window.TehillahImages.pictureMarkup(item.image, { alt: '', className: 'w-12 h-12 rounded-lg object-cover', sizes: '48px', loading: 'lazy' })}
             <div>
               <div class="text-sm font-semibold text-white">${item.title}</div>
               <div class="font-mono text-[11px] text-emeraldbrand-light">${item.duration}</div>
@@ -4010,11 +4068,33 @@
         if (metaDescription) metaDescription.setAttribute('content', meta.description);
       }
 
+      var PAGE_LCP = {
+        home: { selector: '#heroBackdrop', src: 'assets/images/nshara/lodge-exterior.jpg' },
+        safaris: { selector: '#safaris .page-masthead-bg', src: 'assets/images/safaris/queen-elizabeth.jpg' },
+        lodge: { selector: '#page-lodge .page-masthead-bg', src: 'assets/images/nshara/lodge-exterior.jpg' },
+        about: { selector: '#page-about .page-masthead-bg', src: 'assets/images/about-hero.jpg' }
+      };
+
+      function applyLcpPriority(page) {
+        for (var key in PAGE_LCP) {
+          if (!Object.prototype.hasOwnProperty.call(PAGE_LCP, key)) continue;
+          var img = document.querySelector(PAGE_LCP[key].selector);
+          if (!img) continue;
+          var active = key === page;
+          img.setAttribute('loading', active ? 'eager' : 'lazy');
+          img.setAttribute('fetchpriority', active ? 'high' : 'low');
+        }
+        if (window.TehillahImages && window.TehillahImages.preloadLcp && PAGE_LCP[page]) {
+          window.TehillahImages.preloadLcp(PAGE_LCP[page].src);
+        }
+      }
+
       function applyRoute(route) {
         currentPage = route.page;
         currentView = route.view;
         root.dataset.page = route.page;
         root.dataset.view = route.view;
+        applyLcpPriority(route.page);
 
         for (var page in PAGE_ROOT) {
           if (!Object.prototype.hasOwnProperty.call(PAGE_ROOT, page)) continue;
@@ -4840,8 +4920,12 @@
         source.hidden = !fact.source;
         caption.textContent = fact.imageCaption;
         media.hidden = false;
-        image.alt = fact.imageAlt;
-        image.src = fact.image;
+        if (window.TehillahImages) {
+          window.TehillahImages.updateImage(image, fact.image, { alt: fact.imageAlt, sizes: '(min-width: 1024px) 50vw, 100vw', loading: 'eager' });
+        } else {
+          image.alt = fact.imageAlt;
+          image.src = fact.image;
+        }
         renderCredit(fact.imageCredit);
         cta.href = fact.cta.href;
         cta.replaceChildren();
